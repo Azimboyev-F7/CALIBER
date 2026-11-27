@@ -59,7 +59,7 @@ function evaluateActivityImpact(desc: string) {
   return {
     score,
     label: 'Needs Metrics',
-    badgeClass: 'bg-amber-500/15 text-amber-300 border-amber-500/30',
+    badgeClass: 'bg-white/[0.03] text-amber-300 border-[var(--c-line-strong)]',
     tip: 'Add numbers, measurable outcomes, or active verbs',
     hasNumbers,
     hasVerbs,
@@ -137,15 +137,15 @@ export const ActivitiesView: React.FC<ActivitiesViewProps> = ({
   };
 
   return (
-    <div className="max-w-[1240px] mx-auto px-4 md:px-8 py-6 md:py-8 space-y-6 text-[#f1f5f9]">
+    <div className="max-w-[1240px] mx-auto px-4 md:px-8 py-6 md:py-8 space-y-6 text-[var(--c-ink)]">
       {/* Header */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-3 pb-2 border-b border-white/5">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 uppercase tracking-wider">
+            <span className="px-2.5 py-0.5 rounded text-[12.5px] font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30r">
               Common App Activity Section
             </span>
-            <span className="text-[12px] text-slate-400">
+            <span className="text-[13px] text-slate-400">
               10-Slot Portfolio &amp; Narrative Builder
             </span>
           </div>
@@ -161,7 +161,7 @@ export const ActivitiesView: React.FC<ActivitiesViewProps> = ({
         <div className="flex items-center gap-2.5 shrink-0">
           <button
             onClick={onOpenAddActivity}
-            className="px-4 py-2.5 glass-btn-primary font-bold rounded-xl text-[12.5px] flex items-center gap-1.5 cursor-pointer shadow-lg shadow-indigo-500/25 hover:scale-[1.02] transition-transform"
+            className="px-4 py-2.5 glass-btn-primary font-bold rounded-xl text-[13px] flex items-center gap-1.5 cursor-pointer transition-transform"
           >
             <span className="material-symbols-outlined text-[17px]">add</span>
             Add Activity
@@ -171,53 +171,53 @@ export const ActivitiesView: React.FC<ActivitiesViewProps> = ({
 
       {/* Summary Metrics Bar */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3.5">
-        <div className="glass-card rounded-2xl p-4 flex items-center gap-3.5 shadow-lg">
+        <div className="glass-card rounded-xl p-4 flex items-center gap-3.5">
           <div className="w-10 h-10 rounded-xl bg-indigo-500/20 border border-indigo-500/40 flex items-center justify-center shrink-0">
             <span className="material-symbols-outlined text-indigo-400 text-[20px]">timer</span>
           </div>
           <div>
             <div className="text-[19px] font-bold text-white font-mono">{totalHours} hrs/wk</div>
-            <div className="text-[11px] text-slate-400">Weekly Extracurricular Load</div>
+            <div className="text-[12.5px] text-slate-400">Weekly Extracurricular Load</div>
           </div>
         </div>
 
-        <div className="glass-card rounded-2xl p-4 flex items-center gap-3.5 shadow-lg">
+        <div className="glass-card rounded-xl p-4 flex items-center gap-3.5">
           <div className="w-10 h-10 rounded-xl bg-purple-500/20 border border-purple-500/40 flex items-center justify-center shrink-0">
             <span className="material-symbols-outlined text-purple-400 text-[20px]">military_tech</span>
           </div>
           <div>
             <div className="text-[19px] font-bold text-white font-mono">{leadershipCount} Roles</div>
-            <div className="text-[11px] text-slate-400">Officer / Captain Positions</div>
+            <div className="text-[12.5px] text-slate-400">Officer / Captain Positions</div>
           </div>
         </div>
 
-        <div className="glass-card rounded-2xl p-4 flex items-center gap-3.5 shadow-lg">
+        <div className="glass-card rounded-xl p-4 flex items-center gap-3.5">
           <div className="w-10 h-10 rounded-xl bg-rose-500/20 border border-rose-500/40 flex items-center justify-center shrink-0">
             <span className="material-symbols-outlined text-rose-400 text-[20px]">flare</span>
           </div>
           <div>
             <div className="text-[19px] font-bold text-white font-mono">{tier1Or2Count} Top-Tier</div>
-            <div className="text-[11px] text-slate-400">Tier 1 &amp; Tier 2 Distinction</div>
+            <div className="text-[12.5px] text-slate-400">Tier 1 &amp; Tier 2 Distinction</div>
           </div>
         </div>
 
-        <div className="glass-card rounded-2xl p-4 flex items-center gap-3.5 shadow-lg">
+        <div className="glass-card rounded-xl p-4 flex items-center gap-3.5">
           <div className="w-10 h-10 rounded-xl bg-sky-500/20 border border-sky-500/40 flex items-center justify-center shrink-0">
             <span className="material-symbols-outlined text-sky-400 text-[20px]">view_list</span>
           </div>
           <div>
             <div className="text-[19px] font-bold text-white font-mono">{userProfile.activities.length} / 10</div>
-            <div className="text-[11px] text-slate-400">Common App Slots Populated</div>
+            <div className="text-[12.5px] text-slate-400">Common App Slots Populated</div>
           </div>
         </div>
       </div>
 
       {/* Toolbar: View Switcher (Cards vs Common App Official Preview) */}
-      <div className="flex items-center justify-between gap-3 bg-white/[0.02] p-2.5 rounded-2xl border border-white/10 flex-wrap">
+      <div className="flex items-center justify-between gap-3 bg-white/[0.02] p-2.5 rounded-xl border border-white/10 flex-wrap">
         <div className="flex items-center bg-white/[0.04] p-1 rounded-xl border border-white/10 gap-1">
           <button
             onClick={() => setViewMode('cards')}
-            className={`px-3 py-1.5 rounded-lg text-[12px] font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
+            className={`px-3 py-1.5 rounded-lg text-[13px] font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
               viewMode === 'cards'
                 ? 'bg-indigo-600 text-white shadow-md'
                 : 'text-slate-400 hover:text-white'
@@ -229,7 +229,7 @@ export const ActivitiesView: React.FC<ActivitiesViewProps> = ({
 
           <button
             onClick={() => setViewMode('common_app_preview')}
-            className={`px-3 py-1.5 rounded-lg text-[12px] font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
+            className={`px-3 py-1.5 rounded-lg text-[13px] font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
               viewMode === 'common_app_preview'
                 ? 'bg-indigo-600 text-white shadow-md'
                 : 'text-slate-400 hover:text-white'
@@ -240,7 +240,7 @@ export const ActivitiesView: React.FC<ActivitiesViewProps> = ({
           </button>
         </div>
 
-        <div className="text-xs text-slate-400 flex items-center gap-2">
+        <div className="text-[13px] text-slate-400 flex items-center gap-2">
           <span className="material-symbols-outlined text-indigo-400 text-[16px]">info</span>
           <span>Admissions officers evaluate your top 10 activities in order of importance.</span>
         </div>
@@ -252,7 +252,7 @@ export const ActivitiesView: React.FC<ActivitiesViewProps> = ({
           {userProfile.activities.map((act, index) => {
             const tierColors: Record<number, { label: string; style: string }> = {
               1: { label: 'Tier 1 (National/Top)', style: 'bg-rose-500/20 text-rose-300 border-rose-500/30' },
-              2: { label: 'Tier 2 (State/Leadership)', style: 'bg-amber-500/20 text-amber-300 border-amber-500/30' },
+              2: { label: 'Tier 2 (State/Leadership)', style: 'bg-white/[0.03] text-amber-300 border-[var(--c-line-strong)]' },
               3: { label: 'Tier 3 (School/Local)', style: 'bg-indigo-500/20 text-indigo-300 border-indigo-500/30' },
               4: { label: 'Tier 4 (General)', style: 'bg-slate-500/20 text-slate-300 border-slate-500/30' }
             };
@@ -262,7 +262,7 @@ export const ActivitiesView: React.FC<ActivitiesViewProps> = ({
             return (
               <div
                 key={act.id}
-                className="glass-card glass-card-hover rounded-2xl p-4 md:p-5 transition-all flex flex-col md:flex-row justify-between items-start md:items-center gap-4 shadow-lg group relative"
+                className="glass-card glass-card-hover rounded-xl p-4 md:p-5 transition-all flex flex-col md:flex-row justify-between items-start md:items-center gap-4 group relative"
               >
                 <div className="flex items-start gap-3.5 flex-1 min-w-0">
                   {/* Order Rank and Up/Down Movers */}
@@ -292,25 +292,25 @@ export const ActivitiesView: React.FC<ActivitiesViewProps> = ({
                     <div className="flex flex-wrap items-center gap-2">
                       <h3 className="text-[16px] font-bold text-white truncate">{act.title}</h3>
                       <span className="text-[13px] text-slate-300 font-medium">({act.role})</span>
-                      <span className="px-2 py-0.5 rounded-full text-[10.5px] font-medium glass-pill text-slate-200">
+                      <span className="px-2 py-0.5 rounded text-[12px] font-medium glass-pill text-slate-200">
                         {act.category}
                       </span>
-                      <span className={`px-2 py-0.5 rounded-full text-[10.5px] font-medium border ${tierColors[act.tier]?.style}`}>
+                      <span className={`px-2 py-0.5 rounded text-[12px] font-medium border ${tierColors[act.tier]?.style}`}>
                         {tierColors[act.tier]?.label}
                       </span>
                       {act.isLeadership && (
-                        <span className="px-2 py-0.5 rounded-full text-[10.5px] font-semibold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 flex items-center gap-1">
-                          <span className="material-symbols-outlined text-[12px]" style={{ fontVariationSettings: "'FILL' 1" }}>star</span>
+                        <span className="px-2 py-0.5 rounded text-[12px] font-semibold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 flex items-center gap-1">
+                          <span className="material-symbols-outlined text-[13px]" style={{ fontVariationSettings: "'FILL' 1" }}>star</span>
                           Leadership
                         </span>
                       )}
 
                       {/* AI Impact Score Chip */}
                       <span
-                        className={`px-2 py-0.5 rounded-full text-[10px] font-bold border flex items-center gap-1 ${impactCritique.badgeClass}`}
+                        className={`px-2 py-0.5 rounded-full text-[12px] font-bold border flex items-center gap-1 ${impactCritique.badgeClass}`}
                         title={impactCritique.tip}
                       >
-                        <span className="material-symbols-outlined text-[12px]">auto_awesome</span>
+                        <span className="material-symbols-outlined text-[13px]">straighten</span>
                         <span>{impactCritique.label} ({impactCritique.score}%)</span>
                       </span>
                     </div>
@@ -319,7 +319,7 @@ export const ActivitiesView: React.FC<ActivitiesViewProps> = ({
                       {act.description || 'No description added yet. Use the AI Optimizer below to format for Common App.'}
                     </p>
 
-                    <div className="flex flex-wrap items-center gap-4 text-[11.5px] text-slate-400 pt-0.5">
+                    <div className="flex flex-wrap items-center gap-4 text-[12.5px] text-slate-400 pt-0.5">
                       <span className="flex items-center gap-1">
                         <span className="material-symbols-outlined text-[13px] text-indigo-400">schedule</span>
                         {act.hoursPerWeek} hours/week
@@ -338,7 +338,7 @@ export const ActivitiesView: React.FC<ActivitiesViewProps> = ({
                 <div className="flex items-center gap-2 self-end md:self-center shrink-0">
                   <button
                     onClick={() => handleOpenOptimizer(act)}
-                    className="px-3 py-1.5 glass-btn-secondary rounded-lg text-[12px] font-semibold flex items-center gap-1 cursor-pointer"
+                    className="px-3 py-1.5 glass-btn-secondary rounded-lg text-[13px] font-semibold flex items-center gap-1 cursor-pointer"
                   >
                     <span className="material-symbols-outlined text-[14px]">auto_fix_high</span>
                     AI Optimize
@@ -361,7 +361,7 @@ export const ActivitiesView: React.FC<ActivitiesViewProps> = ({
       {/* VIEW 2: Common App Official 10-Slot Visual Preview */}
       {viewMode === 'common_app_preview' && (
         <div className="space-y-4 animate-fade-in">
-          <div className="p-4 rounded-xl bg-indigo-500/10 border border-indigo-500/25 text-xs text-indigo-200 flex items-center justify-between">
+          <div className="p-4 rounded-xl bg-indigo-500/10 border border-indigo-500/25 text-[13px] text-indigo-200 flex items-center justify-between">
             <span className="flex items-center gap-2">
               <span className="material-symbols-outlined text-indigo-400 text-[18px]">visibility</span>
               <span>This is the official layout admissions committees view inside Common App portals. Maximum 150 characters per description.</span>
@@ -383,7 +383,7 @@ export const ActivitiesView: React.FC<ActivitiesViewProps> = ({
                   >
                     <div className="flex items-center gap-3">
                       <span className="font-mono font-bold text-sm w-8">#{slotNumber}</span>
-                      <span className="text-xs">Empty Activity Slot — Click to add pursuit</span>
+                      <span className="text-[13px]">Empty Activity Slot — Click to add pursuit</span>
                     </div>
                     <span className="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform">add_circle</span>
                   </div>
@@ -401,48 +401,48 @@ export const ActivitiesView: React.FC<ActivitiesViewProps> = ({
                 >
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/10 pb-2">
                     <div className="flex items-center gap-2.5">
-                      <span className="px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 font-mono font-bold text-xs">
+                      <span className="px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 font-mono font-bold text-[13px]">
                         Activity #{slotNumber}
                       </span>
-                      <span className="text-xs font-semibold text-white uppercase tracking-wider">
+                      <span className="text-[13px] font-semibold text-white">
                         {act.category}
                       </span>
                       {act.isLeadership && (
-                        <span className="text-[10px] text-amber-300 bg-amber-500/15 px-2 py-0.2 rounded font-bold">
+                        <span className="text-[12px] text-amber-300 bg-white/[0.03] px-2 py-0.2 rounded font-bold">
                           Leadership
                         </span>
                       )}
                     </div>
 
-                    <div className="flex items-center gap-3 text-xs">
+                    <div className="flex items-center gap-3 text-[13px]">
                       <span className={`font-mono font-bold ${isOverLimit ? 'text-rose-400' : 'text-slate-400'}`}>
                         {charCount}/150 chars
                       </span>
-                      <span className={`px-2 py-0.5 rounded text-[10px] font-bold border ${impact.badgeClass}`}>
+                      <span className={`px-2 py-0.5 rounded text-[12px] font-bold border ${impact.badgeClass}`}>
                         {impact.label}
                       </span>
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[13px]">
                     <div>
-                      <span className="text-slate-500 block text-[10px] uppercase font-bold">Position / Leadership (Max 50)</span>
+                      <span className="text-slate-500 block text-[12px] font-bold">Position / Leadership (Max 50)</span>
                       <span className="text-white font-semibold">{act.role || 'Member'}</span>
                     </div>
                     <div>
-                      <span className="text-slate-500 block text-[10px] uppercase font-bold">Organization Name (Max 100)</span>
+                      <span className="text-slate-500 block text-[12px] font-bold">Organization Name (Max 100)</span>
                       <span className="text-white font-semibold">{act.title}</span>
                     </div>
                   </div>
 
-                  <div className="text-xs pt-1">
-                    <span className="text-slate-500 block text-[10px] uppercase font-bold mb-0.5">Description (Max 150 Characters)</span>
-                    <p className="text-slate-200 bg-black/30 p-2.5 rounded-lg border border-white/5 font-mono text-[12px] leading-relaxed">
+                  <div className="text-[13px] pt-1">
+                    <span className="text-slate-500 block text-[12px] font-bold mb-0.5">Description (Max 150 Characters)</span>
+                    <p className="text-slate-200 bg-[var(--c-surface-2)] p-2.5 rounded-lg border border-white/5 font-mono text-[13px] leading-relaxed">
                       {act.description || <span className="text-slate-600 italic">No description</span>}
                     </p>
                   </div>
 
-                  <div className="flex items-center justify-between pt-1 text-[11px] text-slate-400">
+                  <div className="flex items-center justify-between pt-1 text-[12.5px] text-slate-400">
                     <span>Timing: {act.hoursPerWeek} hrs/week • ~{act.hoursPerWeek * 36} hrs/yr</span>
                     <button
                       onClick={() => handleOpenOptimizer(act)}
@@ -461,7 +461,7 @@ export const ActivitiesView: React.FC<ActivitiesViewProps> = ({
 
       {/* AI Optimizer Modal */}
       {selectedActivity && (
-        <div className="fixed inset-0 z-50 bg-[#020617]/80 backdrop-blur-md flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-[var(--c-bg)]/80 backdrop-blur-md flex items-center justify-center p-4">
           <div className="glass-modal max-w-lg w-full p-5 md:p-6 space-y-4 shadow-2xl animate-fade-up">
             <div className="flex items-center justify-between border-b border-white/10 pb-3">
               <div className="flex items-center gap-2">
@@ -479,7 +479,7 @@ export const ActivitiesView: React.FC<ActivitiesViewProps> = ({
             </div>
 
             <div className="space-y-2.5">
-              <label className="block text-[12px] text-slate-300 font-medium">
+              <label className="block text-[13px] text-slate-300 font-medium">
                 Current Activity Notes / Draft (Role: {selectedActivity.role}):
               </label>
               <textarea
@@ -489,7 +489,7 @@ export const ActivitiesView: React.FC<ActivitiesViewProps> = ({
                 placeholder="What did you achieve? Any numbers, leadership moments, or team wins?"
                 className="input-minimal w-full p-3 text-[13px]"
               />
-              <div className="text-[11px] text-slate-400 flex justify-between">
+              <div className="text-[12.5px] text-slate-400 flex justify-between">
                 <span>Common App standard limit: 150 characters</span>
                 <span className={draftDescription.length > 150 ? 'text-amber-400 font-semibold' : ''}>
                   {draftDescription.length} chars
@@ -501,10 +501,10 @@ export const ActivitiesView: React.FC<ActivitiesViewProps> = ({
               <button
                 onClick={handleRunAiOptimize}
                 disabled={isOptimizing}
-                className="px-4 py-2 glass-btn-primary font-bold rounded-xl text-[12px] flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+                className="px-4 py-2 glass-btn-primary font-bold rounded-xl text-[13px] flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
               >
                 <span className={`material-symbols-outlined text-[15px] ${isOptimizing ? 'animate-spin' : ''}`}>
-                  {isOptimizing ? 'sync' : 'auto_awesome'}
+                  {isOptimizing ? 'sync' : 'straighten'}
                 </span>
                 {isOptimizing ? 'Generating...' : 'Generate High-Impact Bullet'}
               </button>
@@ -513,26 +513,26 @@ export const ActivitiesView: React.FC<ActivitiesViewProps> = ({
             {aiSuggestion && (
               <div className="bg-indigo-500/10 border border-indigo-500/30 rounded-xl p-3.5 space-y-2.5 backdrop-blur-md">
                 <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-indigo-400">
+                  <span className="text-[12.5px] font-bold text-indigo-400">
                     AI Recommended Common App Description
                   </span>
-                  <span className="text-[10.5px] text-slate-400">
+                  <span className="text-[12px] text-slate-400">
                     {aiSuggestion.length} chars
                   </span>
                 </div>
-                <p className="text-[13px] text-slate-200 font-medium leading-relaxed bg-black/40 p-2.5 rounded-lg border border-white/10">
+                <p className="text-[13px] text-slate-200 font-medium leading-relaxed bg-[var(--c-surface-2)] p-2.5 rounded-lg border border-white/10">
                   {aiSuggestion}
                 </p>
                 <div className="flex justify-end gap-2">
                   <button
                     onClick={() => setAiSuggestion(null)}
-                    className="px-3 py-1 text-[11.5px] text-slate-400 hover:text-white cursor-pointer"
+                    className="px-3 py-1 text-[12.5px] text-slate-400 hover:text-white cursor-pointer"
                   >
                     Discard
                   </button>
                   <button
                     onClick={handleApplyAiSuggestion}
-                    className="px-3.5 py-1.5 glass-btn-primary text-[11.5px] font-bold rounded-lg cursor-pointer"
+                    className="px-3.5 py-1.5 glass-btn-primary text-[12.5px] font-bold rounded-lg cursor-pointer"
                   >
                     Apply to Activity
                   </button>

@@ -124,17 +124,17 @@ export const SpikeRadarChart: React.FC<SpikeRadarChartProps> = ({
       {/* Controls & Layer Toggles */}
       <div className="w-full flex items-center justify-between gap-2 mb-2 pb-2 border-b border-white/10 flex-wrap">
         <div className="flex items-center gap-2">
-          <span className="w-2.5 h-2.5 rounded-full bg-indigo-400 animate-pulse shadow-[0_0_8px_rgba(129,140,248,0.8)]"></span>
-          <span className="text-[12.5px] font-bold text-white tracking-tight">
+          <span className="w-2.5 h-2.5 rounded-full bg-indigo-400 animate-pulse"></span>
+          <span className="text-[13px] font-bold text-white tracking-tight">
             Multi-Dimensional Spike Radar
           </span>
-          <span className="text-[10px] uppercase font-bold text-indigo-300 px-1.5 py-0.2 rounded bg-indigo-500/15 border border-indigo-500/25">
+          <span className="text-[12px] font-bold text-indigo-300 px-1.5 py-0.2 rounded bg-indigo-500/15 border border-indigo-500/25">
             D3 Engine
           </span>
         </div>
 
         {/* Layer Checkboxes / Pills */}
-        <div className="flex items-center gap-1.5 text-[11px]">
+        <div className="flex items-center gap-1.5 text-[12.5px]">
           {/* Curve Mode Toggle */}
           <button
             onClick={() => setCurveStyle(curveStyle === 'spline' ? 'linear' : 'spline')}
@@ -180,20 +180,20 @@ export const SpikeRadarChart: React.FC<SpikeRadarChartProps> = ({
         <svg
           ref={svgRef}
           viewBox={`0 0 ${size} ${size}`}
-          className="w-full h-full overflow-visible drop-shadow-[0_4px_20px_rgba(0,0,0,0.5)]"
+          className="w-full h-full overflow-visible"
         >
           <defs>
             {/* Radial Gradient for Student Spike fill */}
             <radialGradient id="spikeStudentGradient" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stopColor="#818cf8" stopOpacity={0.75} />
-              <stop offset="60%" stopColor="#a855f7" stopOpacity={0.45} />
-              <stop offset="100%" stopColor="#ec4899" stopOpacity={0.15} />
+              <stop offset="0%" stopColor="var(--ch-steel)" stopOpacity={0.3} />
+              <stop offset="60%" stopColor="var(--ch-steel)" stopOpacity={0.22} />
+              <stop offset="100%" stopColor="var(--ch-steel)" stopOpacity={0.12} />
             </radialGradient>
 
             {/* Benchmark Polygon Gradient */}
             <radialGradient id="spikeBenchmarkGradient" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stopColor="#c084fc" stopOpacity={0.25} />
-              <stop offset="100%" stopColor="#7c3aed" stopOpacity={0.05} />
+              <stop offset="0%" stopColor="var(--ch-steel)" stopOpacity={0.25} />
+              <stop offset="100%" stopColor="var(--ch-steel)" stopOpacity={0.05} />
             </radialGradient>
 
             {/* Glow Filter */}
@@ -227,7 +227,7 @@ export const SpikeRadarChart: React.FC<SpikeRadarChartProps> = ({
                   <polygon
                     points={levelPoints}
                     fill="transparent"
-                    stroke="rgba(255, 255, 255, 0.08)"
+                    stroke="rgb(var(--ch-ink-rgb) / 0.08)"
                     strokeWidth="1"
                     strokeDasharray={level === 100 ? 'none' : '3 3'}
                   />
@@ -235,7 +235,7 @@ export const SpikeRadarChart: React.FC<SpikeRadarChartProps> = ({
                   <text
                     x={4}
                     y={-r + 3}
-                    fill="rgba(148, 163, 184, 0.55)"
+                    fill="var(--ch-label)"
                     fontSize="9"
                     fontWeight="600"
                     textAnchor="start"
@@ -263,10 +263,10 @@ export const SpikeRadarChart: React.FC<SpikeRadarChartProps> = ({
                     y2={y2}
                     stroke={
                       isHovered
-                        ? 'rgba(168, 85, 247, 0.9)'
+                        ? 'rgb(var(--ch-steel-rgb) / 0.9)'
                         : isSelected
-                        ? 'rgba(129, 140, 248, 0.7)'
-                        : 'rgba(255, 255, 255, 0.12)'
+                        ? 'rgb(var(--ch-steel-rgb) / 0.7)'
+                        : 'rgb(var(--ch-ink-rgb) / 0.12)'
                     }
                     strokeWidth={isHovered ? '2.5' : isSelected ? '1.5' : '1'}
                     className="transition-all duration-200"
@@ -278,7 +278,7 @@ export const SpikeRadarChart: React.FC<SpikeRadarChartProps> = ({
                       y1={0}
                       x2={x2}
                       y2={y2}
-                      stroke="rgba(168, 85, 247, 0.4)"
+                      stroke="rgb(var(--ch-steel-rgb) / 0.4)"
                       strokeWidth="6"
                       strokeLinecap="round"
                       className="animate-pulse"
@@ -301,7 +301,7 @@ export const SpikeRadarChart: React.FC<SpikeRadarChartProps> = ({
               <path
                 d={nationalPathString}
                 fill="rgba(148, 163, 184, 0.12)"
-                stroke="#94a3b8"
+                stroke="var(--ch-muted)"
                 strokeWidth="1.5"
                 strokeDasharray="4 4"
               />
@@ -321,7 +321,7 @@ export const SpikeRadarChart: React.FC<SpikeRadarChartProps> = ({
                 className="benchmark-polygon-path"
                 d={benchmarkPathString}
                 fill="url(#spikeBenchmarkGradient)"
-                stroke="#c084fc"
+                stroke="var(--ch-steel)"
                 strokeWidth="2"
                 strokeDasharray="5 3"
               />
@@ -332,8 +332,8 @@ export const SpikeRadarChart: React.FC<SpikeRadarChartProps> = ({
                   cx={pt.x - center}
                   cy={pt.y - center}
                   r="3.5"
-                  fill="#c084fc"
-                  stroke="#1e1b4b"
+                  fill="var(--ch-steel)"
+                  stroke="var(--c-surface)"
                   strokeWidth="1.5"
                 />
               ))}
@@ -352,7 +352,7 @@ export const SpikeRadarChart: React.FC<SpikeRadarChartProps> = ({
               className="student-polygon-path"
               d={studentPathString}
               fill="url(#spikeStudentGradient)"
-              stroke="#818cf8"
+              stroke="var(--ch-steel)"
               strokeWidth="2.5"
               filter="url(#radarGlow)"
             />
@@ -377,7 +377,7 @@ export const SpikeRadarChart: React.FC<SpikeRadarChartProps> = ({
                     <circle
                       r="10"
                       fill="none"
-                      stroke={dim.color || '#818cf8'}
+                      stroke={dim.color || 'var(--ch-steel)'}
                       strokeWidth="1.5"
                       opacity="0.8"
                       className="animate-ping"
@@ -385,8 +385,8 @@ export const SpikeRadarChart: React.FC<SpikeRadarChartProps> = ({
                   )}
                   <circle
                     r={isSelected || isHovered ? '6.5' : '4.5'}
-                    fill={dim.color || '#818cf8'}
-                    stroke="#0c0c14"
+                    fill={dim.color || 'var(--ch-steel)'}
+                    stroke="var(--c-surface)"
                     strokeWidth="2"
                     filter="url(#nodeGlow)"
                     className="transition-all duration-200"
@@ -394,11 +394,11 @@ export const SpikeRadarChart: React.FC<SpikeRadarChartProps> = ({
                   {/* Score pill next to vertex */}
                   <text
                     y="-9"
-                    fill="#ffffff"
+                    fill="var(--ch-ink)"
                     fontSize="9.5"
                     fontWeight="800"
                     textAnchor="middle"
-                    className="pointer-events-none drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)]"
+                    className="pointer-events-none"
                   >
                     {dim.studentScore}%
                   </text>
@@ -442,8 +442,8 @@ export const SpikeRadarChart: React.FC<SpikeRadarChartProps> = ({
                     width="100"
                     height="28"
                     rx="6"
-                    fill="rgba(99, 102, 241, 0.28)"
-                    stroke="rgba(129, 140, 248, 0.6)"
+                    fill="rgb(var(--ch-steel-rgb) / 0.28)"
+                    stroke="rgb(var(--ch-steel-rgb) / 0.6)"
                     strokeWidth="1.2"
                   />
                 )}
@@ -453,19 +453,19 @@ export const SpikeRadarChart: React.FC<SpikeRadarChartProps> = ({
                   x={0}
                   y={-2}
                   textAnchor={textAnchor}
-                  fill={isSelected || isHovered ? '#ffffff' : '#cbd5e1'}
+                  fill={isSelected || isHovered ? 'var(--ch-ink)' : 'var(--ch-ink-2)'}
                   fontSize="11.5"
                   fontWeight={isSelected || isHovered ? '800' : '600'}
                   className="transition-colors group-hover:fill-indigo-300"
                 >
                   {dim.shortName || dim.name}
                   {dim.evalType === 'calculated' && (
-                    <tspan dx="4" fill="#94a3b8" fontSize="8" fontWeight="700">
+                    <tspan dx="4" fill="var(--ch-muted)" fontSize="8" fontWeight="700">
                       • Calc
                     </tspan>
                   )}
                   {dim.evalType === 'ai-evaluated' && (
-                    <tspan dx="4" fill="#c084fc" fontSize="8" fontWeight="700">
+                    <tspan dx="4" fill="var(--ch-steel)" fontSize="8" fontWeight="700">
                       • AI
                     </tspan>
                   )}
@@ -476,7 +476,7 @@ export const SpikeRadarChart: React.FC<SpikeRadarChartProps> = ({
                   x={0}
                   y={10}
                   textAnchor={textAnchor}
-                  fill={leadOrDeficit >= 0 ? '#34d399' : '#fbbf24'}
+                  fill={leadOrDeficit >= 0 ? 'var(--ch-safe)' : 'var(--ch-warn)'}
                   fontSize="9.5"
                   fontWeight="700"
                 >
@@ -488,14 +488,14 @@ export const SpikeRadarChart: React.FC<SpikeRadarChartProps> = ({
         </svg>
 
         {/* Center Target Indicator */}
-        <div className="absolute inset-0 m-auto w-16 h-16 rounded-full bg-[#0c0c14]/85 border border-white/15 backdrop-blur-md flex flex-col items-center justify-center pointer-events-none shadow-inner">
-          <span className="text-[9px] font-bold text-slate-400 uppercase tracking-widest leading-none">
+        <div className="absolute inset-0 m-auto w-16 h-16 rounded-full bg-[var(--c-bg)]/85 border border-white/15 backdrop-blur-md flex flex-col items-center justify-center pointer-events-none shadow-inner">
+          <span className="text-[12px] font-bold text-slate-400 leading-none">
             SPIKE
           </span>
-          <span className="text-[15px] font-extrabold bg-gradient-to-r from-indigo-400 to-purple-400 bg-clip-text text-transparent leading-tight font-mono">
+          <span className="text-[15px] font-extrabold text-white leading-tight font-mono">
             {avgStudentScore}%
           </span>
-          <span className="text-[8px] text-slate-400 leading-none">
+          <span className="text-[12px] text-slate-400 leading-none">
             Index
           </span>
         </div>
@@ -506,8 +506,8 @@ export const SpikeRadarChart: React.FC<SpikeRadarChartProps> = ({
         {hoveredDimension ? (
           <div className="flex items-center gap-3 w-full">
             <div
-              className="w-9 h-9 rounded-xl flex items-center justify-center text-white shrink-0 shadow-md"
-              style={{ backgroundColor: hoveredDimension.color || '#6366f1' }}
+              className="w-9 h-9 rounded-xl flex items-center justify-center text-white shrink-0"
+              style={{ backgroundColor: hoveredDimension.color || 'var(--ch-steel)' }}
             >
               <span className="material-symbols-outlined text-[19px]">
                 {hoveredDimension.icon || 'bolt'}
@@ -521,11 +521,11 @@ export const SpikeRadarChart: React.FC<SpikeRadarChartProps> = ({
                 {hoveredDimension.evalType && (
                   <ScoreEvaluationBadge type={hoveredDimension.evalType} />
                 )}
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+                <span className="px-2 py-0.5 rounded text-[12px] font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
                   {hoveredDimension.rubricRating || 'Tier 1/2'}
                 </span>
               </div>
-              <p className="text-[11.5px] text-slate-300 truncate">
+              <p className="text-[12.5px] text-slate-300 truncate">
                 {hoveredDimension.description}
               </p>
             </div>
@@ -533,7 +533,7 @@ export const SpikeRadarChart: React.FC<SpikeRadarChartProps> = ({
               <span className="text-[15px] font-black text-white font-mono">
                 {hoveredDimension.studentScore}%
               </span>
-              <span className={`block text-[10px] font-bold font-mono ${
+              <span className={`block text-[12px] font-bold font-mono ${
                 hoveredDimension.studentScore >= hoveredDimension.benchmarkScore 
                   ? 'text-emerald-400' 
                   : 'text-amber-400'
@@ -545,12 +545,12 @@ export const SpikeRadarChart: React.FC<SpikeRadarChartProps> = ({
             </div>
           </div>
         ) : (
-          <div className="flex items-center justify-between w-full text-[11.5px] text-slate-400">
+          <div className="flex items-center justify-between w-full text-[12.5px] text-slate-400">
             <div className="flex items-center gap-2">
               <span className="material-symbols-outlined text-indigo-400 text-[16px]">touch_app</span>
               <span>Hover or click any dimension vertex to inspect admissions tier criteria.</span>
             </div>
-            <div className="flex items-center gap-3 font-semibold text-slate-300 text-[11px] font-mono">
+            <div className="flex items-center gap-3 font-semibold text-slate-300 text-[12.5px] font-mono">
               <span className="text-indigo-300">Your Avg: {avgStudentScore}%</span>
               <span className="text-purple-300">{benchmarkTitle}: {avgBenchmarkScore}%</span>
             </div>

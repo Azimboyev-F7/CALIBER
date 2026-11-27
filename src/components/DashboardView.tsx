@@ -5,6 +5,7 @@ import { TargetCollegesSummaryWidget } from './TargetCollegesSummaryWidget';
 import { CollegeApplicationTimeline } from './CollegeApplicationTimeline';
 import { ExportPDFModal } from './ExportPDFModal';
 import { PDFPreviewModal } from './PDFPreviewModal';
+import { CaliperScale } from './CaliperScale';
 import { ScoreEvaluationBadge } from './ScoreEvaluationBadge';
 import { exportProfileToPDF } from '../utils/exportProfilePDF';
 
@@ -123,7 +124,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
     const statusColor = 
       total >= 90 ? 'text-emerald-400 border-emerald-500/30 bg-emerald-500/10' :
       total >= 75 ? 'text-indigo-300 border-indigo-500/30 bg-indigo-500/10' :
-      'text-amber-300 border-amber-500/30 bg-amber-500/10';
+      'text-amber-300 border-[var(--c-line-strong)] bg-white/[0.03]';
 
     return {
       total,
@@ -249,20 +250,20 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
     return {
       title: analysis.priorityRecommendation?.title || 'Prioritize Strategic Profile Polish',
       tag: 'Strategic Admissions Move',
-      tagColor: 'text-amber-300 bg-amber-500/15 border-amber-500/30',
-      icon: 'auto_awesome',
+      tagColor: 'text-amber-300 bg-white/[0.03] border-[var(--c-line-strong)]',
+      icon: 'straighten',
       iconColor: 'text-amber-400',
       impactScore: 'AI Coach Recommendation',
       impactBadge: 'Highest Leverage ROI',
       description: analysis.priorityRecommendation?.description || 'Focus on closing gaps identified in your comprehensive profile analysis.',
       actionLabel: 'Review Strategy Roadmap',
       actionTarget: () => onNavigate('results'),
-      iconBg: 'bg-amber-500/10 border-amber-500/25',
+      iconBg: 'bg-white/[0.03] border-[var(--c-line-strong)]',
     };
   }, [userProfile, analysis, onNavigate]);
 
   return (
-    <div className="max-w-[1140px] mx-auto px-4 md:px-8 py-6 md:py-8 flex flex-col gap-6 text-[#f1f5f9]">
+    <div className="max-w-[1140px] mx-auto px-4 md:px-8 py-6 md:py-8 flex flex-col gap-6 text-[var(--c-ink)]">
       {/* Toast Notification */}
       {toastMessage && (
         <div className="fixed bottom-5 right-5 z-50 glass-modal text-white font-semibold px-4 py-2.5 rounded-xl shadow-2xl flex items-center gap-2 border border-white/20 animate-fade-up text-[13px]">
@@ -288,10 +289,10 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
               onClick={onReanalyze}
               disabled={isAnalyzing}
               title={hasUnsavedChanges ? "You have unsaved profile changes! Click to re-analyze with AI." : "Run AI Analysis"}
-              className={`px-4 py-2.5 rounded-xl text-[12.5px] font-bold flex items-center gap-2 cursor-pointer transition-all shadow-md ${
+              className={`px-4 py-2.5 rounded-xl text-[13px] font-bold flex items-center gap-2 cursor-pointer transition-all ${
                 hasUnsavedChanges
-                  ? 'bg-gradient-to-r from-amber-500 via-indigo-600 to-purple-600 text-white shadow-indigo-500/30 animate-pulse-subtle ring-2 ring-amber-400/60'
-                  : 'glass-btn-primary shadow-indigo-500/20'
+                  ? 'glass-btn-primary'
+                  : 'glass-btn-primary'
               } disabled:opacity-50`}
             >
               <span
@@ -300,7 +301,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                 }`}
                 style={{ fontVariationSettings: "'FILL' 1" }}
               >
-                {isAnalyzing ? 'sync' : 'auto_awesome'}
+                {isAnalyzing ? 'sync' : 'straighten'}
               </span>
               <span>{isAnalyzing ? 'Analyzing Profile...' : 'Run AI Analysis'}</span>
               {hasUnsavedChanges && !isAnalyzing && (
@@ -315,7 +316,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             <div className="relative" ref={dossierDropdownRef}>
               <button
                 onClick={() => setIsDossierDropdownOpen((prev) => !prev)}
-                className={`glass-btn-secondary px-3.5 py-2.5 rounded-xl text-[12.5px] font-semibold flex items-center gap-2 cursor-pointer transition-all ${
+                className={`glass-btn-secondary px-3.5 py-2.5 rounded-xl text-[13px] font-semibold flex items-center gap-2 cursor-pointer transition-all ${
                   isDossierDropdownOpen ? 'border-indigo-400/60 text-white bg-white/10' : 'hover:border-indigo-400/40 text-slate-200 hover:text-white'
                 }`}
                 title="Export or preview candidate admissions dossier"
@@ -333,10 +334,10 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
 
               {/* Dropdown Menu */}
               {isDossierDropdownOpen && (
-                <div className="absolute right-0 top-full mt-2 w-72 rounded-2xl bg-[#0d091f]/95 backdrop-blur-2xl border border-white/15 shadow-[0_20px_40px_rgba(0,0,0,0.7)] p-2 z-50 flex flex-col gap-1 animate-in fade-in zoom-in-95 duration-150">
-                  <div className="px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-400 flex items-center justify-between border-b border-white/10 pb-1.5 mb-0.5">
+                <div className="absolute right-0 top-full mt-2 w-72 rounded-xl bg-[var(--c-surface)]/95 backdrop-blur-2xl border border-white/15 shadow-[0_20px_40px_rgba(22,24,29,0.12)] p-2 z-50 flex flex-col gap-1 animate-in fade-in zoom-in-95 duration-150">
+                  <div className="px-3 py-1.5 text-[12.5px] font-bold text-slate-400 flex items-center justify-between border-b border-white/10 pb-1.5 mb-0.5">
                     <span>Admissions Dossier</span>
-                    <span className="text-[10px] text-indigo-300 font-semibold px-1.5 py-0.5 rounded bg-indigo-500/20 border border-indigo-500/30">PDF</span>
+                    <span className="text-[12px] text-indigo-300 font-semibold px-1.5 py-0.5 rounded bg-indigo-500/20 border border-indigo-500/30">PDF</span>
                   </div>
 
                   <button
@@ -351,10 +352,10 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                       <span className="material-symbols-outlined text-[17px]">preview</span>
                     </div>
                     <div>
-                      <div className="text-[12.5px] font-semibold text-white group-hover:text-indigo-300 transition-colors">
+                      <div className="text-[13px] font-semibold text-white group-hover:text-indigo-300 transition-colors">
                         Preview PDF Dossier
                       </div>
-                      <div className="text-[11px] text-slate-400 leading-snug">
+                      <div className="text-[12.5px] text-slate-400 leading-snug">
                         Review candidate dossier in-app before saving
                       </div>
                     </div>
@@ -375,10 +376,10 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                       </span>
                     </div>
                     <div>
-                      <div className="text-[12.5px] font-semibold text-white group-hover:text-rose-300 transition-colors">
+                      <div className="text-[13px] font-semibold text-white group-hover:text-rose-300 transition-colors">
                         {isExportingDirectly ? 'Generating PDF...' : 'Download PDF Dossier'}
                       </div>
-                      <div className="text-[11px] text-slate-400 leading-snug">
+                      <div className="text-[12.5px] text-slate-400 leading-snug">
                         Instant complete candidate portfolio (.pdf)
                       </div>
                     </div>
@@ -394,14 +395,14 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                     }}
                     className="w-full flex items-start gap-3 p-2 rounded-xl hover:bg-white/[0.08] text-left transition-colors cursor-pointer group"
                   >
-                    <div className="w-8 h-8 rounded-lg bg-amber-500/15 border border-amber-500/30 flex items-center justify-center shrink-0 mt-0.5 text-amber-400 group-hover:bg-amber-500/25 transition-colors">
+                    <div className="w-8 h-8 rounded-lg bg-white/[0.03] border border-[var(--c-line-strong)] flex items-center justify-center shrink-0 mt-0.5 text-amber-400 group-hover:bg-white/[0.03] transition-colors">
                       <span className="material-symbols-outlined text-[17px]">tune</span>
                     </div>
                     <div>
-                      <div className="text-[12.5px] font-semibold text-white group-hover:text-amber-300 transition-colors">
+                      <div className="text-[13px] font-semibold text-white group-hover:text-amber-300 transition-colors">
                         Customize Dossier...
                       </div>
-                      <div className="text-[11px] text-slate-400 leading-snug">
+                      <div className="text-[12.5px] text-slate-400 leading-snug">
                         Configure included sections, schools & options
                       </div>
                     </div>
@@ -413,21 +414,18 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
         </div>
 
         {/* Profile Health & Completeness Banner */}
-        <div className="glass-panel p-5 md:p-6 rounded-2xl relative overflow-hidden flex flex-col gap-5 shadow-[0_10px_30px_rgba(0,0,0,0.35)] border border-white/15">
-          <div className="absolute -right-10 -top-10 w-48 h-48 bg-gradient-to-br from-indigo-500/15 via-purple-500/15 to-transparent rounded-full blur-2xl pointer-events-none"></div>
+        <div className="glass-panel p-5 md:p-6 rounded-xl relative overflow-hidden flex flex-col gap-5 border border-white/15">
+          <div className="absolute -right-10 -top-10 w-48 h-48 hidden rounded-full blur-2xl pointer-events-none"></div>
 
           <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 relative z-10">
             <div className="flex-1">
               <div className="flex items-center gap-2 mb-1.5 flex-wrap">
-                <span className="px-2.5 py-0.5 rounded-full text-[10.5px] font-bold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 flex items-center gap-1">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-ping"></span>
-                  Profile Readiness
-                </span>
-                <span className="text-[12px] text-slate-400">Updated from your latest academic &amp; EC data</span>
+                <span className="text-[13px] font-medium text-slate-300">Profile Readiness</span>
+                <span className="text-[13px] text-slate-400">Updated from your latest academic &amp; EC data</span>
               </div>
               <h2 className="text-[18px] md:text-[20px] font-semibold text-white mb-1">
                 Admissions Standing:{' '}
-                <span className="font-bold bg-gradient-to-r from-indigo-400 to-purple-400 bg-clip-text text-transparent">
+                <span className="font-bold text-white ">
                   {analysis.overallRating}
                 </span>
               </h2>
@@ -441,7 +439,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             <div className="flex items-center gap-2.5 shrink-0 flex-wrap">
               <button
                 onClick={() => onNavigate('results')}
-                className="glass-btn-secondary px-3.5 py-2 rounded-xl text-[12.5px] font-bold flex items-center gap-1.5 whitespace-nowrap cursor-pointer hover:border-indigo-400/40 transition-colors"
+                className="glass-btn-secondary px-3.5 py-2 rounded-xl text-[13px] font-bold flex items-center gap-1.5 whitespace-nowrap cursor-pointer hover:border-indigo-400/40 transition-colors"
               >
                 <span>View Results &amp; Spike</span>
                 <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
@@ -449,7 +447,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
 
               <button
                 onClick={() => onNavigate('activities')}
-                className="glass-btn-secondary px-3.5 py-2 rounded-xl text-[12.5px] font-bold flex items-center gap-1.5 whitespace-nowrap cursor-pointer hover:border-indigo-400/40 transition-colors"
+                className="glass-btn-secondary px-3.5 py-2 rounded-xl text-[13px] font-bold flex items-center gap-1.5 whitespace-nowrap cursor-pointer hover:border-indigo-400/40 transition-colors"
               >
                 <span className="material-symbols-outlined text-[16px]">history_edu</span>
                 Manage Activities ({totalPursuits})
@@ -464,13 +462,8 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           >
             <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-2">
-                <span className="material-symbols-outlined text-indigo-400 text-[18px]">
-                  speed
-                </span>
-                <span className="text-[12.5px] font-bold tracking-wide text-slate-200 uppercase">
-                  Profile Completeness
-                </span>
-                <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold border transition-colors ${completenessData.statusColor}`}>
+                <span className="text-[14px] font-medium text-slate-200">Profile Completeness</span>
+                <span className={`px-2 py-0.5 rounded text-[12.5px] font-medium border transition-colors ${completenessData.statusColor}`}>
                   {completenessData.statusLabel}
                 </span>
               </div>
@@ -482,7 +475,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                     initial={{ opacity: 0, y: -4 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.3 }}
-                    className="text-[17px] font-black bg-gradient-to-r from-indigo-400 via-purple-300 to-emerald-400 bg-clip-text text-transparent"
+                    className="text-[17px] font-black text-white "
                   >
                     {completenessData.total}%
                   </motion.span>
@@ -490,7 +483,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
 
                 <button
                   onClick={() => setShowCompletenessDetails(!showCompletenessDetails)}
-                  className="text-[11.5px] text-slate-400 hover:text-indigo-300 transition-colors flex items-center gap-0.5 cursor-pointer"
+                  className="text-[12.5px] text-slate-400 hover:text-indigo-300 transition-colors flex items-center gap-0.5 cursor-pointer"
                   title="Toggle section completeness breakdown"
                 >
                   <span>{showCompletenessDetails ? 'Hide breakdown' : 'Details'}</span>
@@ -501,26 +494,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
               </div>
             </div>
 
-            {/* Subtle Animated Progress Bar */}
-            <div className="relative h-2.5 w-full bg-white/[0.07] rounded-full overflow-hidden p-[1px] border border-white/10">
-              <motion.div
-                className="h-full rounded-full relative overflow-hidden bg-gradient-to-r from-indigo-500 via-purple-500 to-emerald-400 shadow-[0_0_12px_rgba(99,102,241,0.7)]"
-                initial={{ width: 0 }}
-                animate={{ width: `${completenessData.total}%` }}
-                transition={{
-                  type: 'spring',
-                  stiffness: 60,
-                  damping: 18,
-                  mass: 0.8
-                }}
-              >
-                {/* Subtle Shimmer Light Sweep */}
-                <div className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/35 to-transparent animate-shimmer pointer-events-none" />
-                
-                {/* Glowing Leading Cap */}
-                <div className="absolute right-0 top-0 bottom-0 w-2 bg-white rounded-full shadow-[0_0_8px_#ffffff] opacity-80 animate-pulse" />
-              </motion.div>
-            </div>
+            <CaliperScale value={completenessData.total} />
 
             {/* Expandable Breakdown Pill Badges */}
             <AnimatePresence>
@@ -539,7 +513,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                       className="p-2.5 rounded-xl bg-white/[0.03] hover:bg-white/[0.08] border border-white/10 hover:border-indigo-500/40 transition-all cursor-pointer flex flex-col justify-between gap-1 group"
                     >
                       <div className="flex items-center justify-between">
-                        <span className="text-[11.5px] font-semibold text-slate-300 group-hover:text-white transition-colors truncate">
+                        <span className="text-[12.5px] font-semibold text-slate-300 group-hover:text-white transition-colors truncate">
                           {item.name}
                         </span>
                         {item.isComplete ? (
@@ -553,7 +527,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                         )}
                       </div>
 
-                      <div className="flex items-center justify-between text-[10.5px] text-slate-400">
+                      <div className="flex items-center justify-between text-[12px] text-slate-400">
                         <span>{item.hint}</span>
                         <span className="font-bold text-slate-300">{item.score}/{item.max}</span>
                       </div>
@@ -583,120 +557,50 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
       {/* Dashboard Metrics Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
         {/* Current Standing & Progress Card */}
-        <div className="lg:col-span-1 glass-card rounded-2xl p-5 flex flex-col justify-between h-full shadow-[0_6px_24px_rgba(0,0,0,0.3)]">
+        <div className="lg:col-span-1 glass-card rounded-xl p-5 flex flex-col justify-between h-full">
           <div>
             <div className="flex items-center justify-between mb-4">
-              <h3 className="text-[11px] font-bold tracking-wider text-slate-400 uppercase">
-                PORTFOLIO SCORE BREAKDOWN
+              <h3 className="font-display text-[16px] font-semibold text-white">
+                Portfolio Score Breakdown
               </h3>
-              <div className="glass-pill text-indigo-300 px-2.5 py-0.5 rounded-full flex items-center gap-1 text-[11px] font-semibold border-indigo-400/30">
-                <span className="material-symbols-outlined text-[13px]">bolt</span>
-                {analysis.overallRating}
-              </div>
+              <span className="text-[13px] text-slate-400">{analysis.overallRating}</span>
             </div>
 
-            <div className="flex flex-col gap-4 mb-4">
-              {/* Academic Rigor */}
-              <div className="space-y-1.5">
-                <div className="flex justify-between items-center text-[13px]">
-                  <div className="flex items-center gap-1.5">
-                    <span className="text-slate-200 font-medium">Academic Rigor</span>
-                    <ScoreEvaluationBadge type="calculated" />
+            <div className="flex flex-col gap-5 mb-5">
+              {[
+                { label: 'Academic Rigor', value: analysis.academicRigorScore, badge: 'calculated' as const },
+                { label: 'Extracurricular Depth', value: analysis.extracurricularDepthScore, badge: 'calculated' as const },
+                { label: 'Narrative Cohesion', value: analysis.narrativeCohesionScore, badge: 'ai-evaluated' as const },
+              ].map((row) => (
+                <div key={row.label}>
+                  <div className="flex justify-between items-baseline mb-1.5">
+                    <span className="flex items-center gap-1.5 text-[14px] text-slate-200">
+                      {row.label}
+                      <ScoreEvaluationBadge type={row.badge} />
+                    </span>
+                    <span className="font-display text-[16px] font-semibold text-white tabular-nums">{row.value}%</span>
                   </div>
-                  <motion.span 
-                    key={analysis.academicRigorScore}
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    className="text-indigo-400 font-bold"
-                  >
-                    {analysis.academicRigorScore}%
-                  </motion.span>
+                  <CaliperScale value={row.value} />
                 </div>
-                <div className="h-2 w-full bg-white/10 rounded-full overflow-hidden relative">
-                  <motion.div
-                    className="h-full bg-gradient-to-r from-indigo-500 to-purple-500 rounded-full shadow-[0_0_8px_rgba(129,140,248,0.8)] relative overflow-hidden"
-                    initial={{ width: 0 }}
-                    animate={{ width: `${analysis.academicRigorScore}%` }}
-                    transition={{ type: 'spring', stiffness: 50, damping: 15 }}
-                  >
-                    <div className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/30 to-transparent animate-shimmer pointer-events-none" />
-                  </motion.div>
-                </div>
-              </div>
-
-              {/* Extracurriculars */}
-              <div className="space-y-1.5">
-                <div className="flex justify-between items-center text-[13px]">
-                  <div className="flex items-center gap-1.5">
-                    <span className="text-slate-200 font-medium">Extracurricular Depth</span>
-                    <ScoreEvaluationBadge type="calculated" />
-                  </div>
-                  <motion.span 
-                    key={analysis.extracurricularDepthScore}
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    className="text-indigo-400 font-bold"
-                  >
-                    {analysis.extracurricularDepthScore}%
-                  </motion.span>
-                </div>
-                <div className="h-2 w-full bg-white/10 rounded-full overflow-hidden relative">
-                  <motion.div
-                    className="h-full bg-gradient-to-r from-indigo-500 to-purple-500 rounded-full shadow-[0_0_8px_rgba(129,140,248,0.8)] relative overflow-hidden"
-                    initial={{ width: 0 }}
-                    animate={{ width: `${analysis.extracurricularDepthScore}%` }}
-                    transition={{ type: 'spring', stiffness: 50, damping: 15, delay: 0.1 }}
-                  >
-                    <div className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/30 to-transparent animate-shimmer pointer-events-none" />
-                  </motion.div>
-                </div>
-              </div>
-
-              {/* Narrative Cohesion */}
-              <div className="space-y-1.5">
-                <div className="flex justify-between items-center text-[13px]">
-                  <div className="flex items-center gap-1.5">
-                    <span className="text-slate-200 font-medium">Narrative Cohesion</span>
-                    <ScoreEvaluationBadge type="ai-evaluated" />
-                  </div>
-                  <motion.span 
-                    key={analysis.narrativeCohesionScore}
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    className="text-amber-400 font-bold"
-                  >
-                    {analysis.narrativeCohesionScore}%
-                  </motion.span>
-                </div>
-                <div className="h-2 w-full bg-white/10 rounded-full overflow-hidden relative">
-                  <motion.div
-                    className="h-full bg-gradient-to-r from-amber-400 to-amber-500 rounded-full shadow-[0_0_8px_rgba(247,189,62,0.8)] relative overflow-hidden"
-                    initial={{ width: 0 }}
-                    animate={{ width: `${analysis.narrativeCohesionScore}%` }}
-                    transition={{ type: 'spring', stiffness: 50, damping: 15, delay: 0.2 }}
-                  >
-                    <div className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/30 to-transparent animate-shimmer pointer-events-none" />
-                  </motion.div>
-                </div>
-              </div>
+              ))}
             </div>
           </div>
 
           <div className="pt-4 border-t border-white/10 flex items-center justify-between mt-auto">
-            <span className="text-[11.5px] text-slate-400">
+            <span className="text-[12.5px] text-slate-400">
               Last evaluation: {userProfile.lastAnalyzedDate}
             </span>
             <button
               onClick={onReanalyze}
               disabled={isAnalyzing}
-              className={`text-[12px] font-semibold transition-colors flex items-center gap-1 cursor-pointer disabled:opacity-50 px-2.5 py-1 rounded-lg ${
+              className={`text-[13px] font-semibold transition-colors flex items-center gap-1 cursor-pointer disabled:opacity-50 px-2.5 py-1 rounded-lg ${
                 hasUnsavedChanges
-                  ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40 hover:bg-amber-500/30 animate-pulse-subtle font-bold'
-                  : 'text-indigo-400 hover:text-indigo-300'
+                  ? 'text-[var(--c-accent)] border border-[var(--c-line-strong)] hover:bg-white/[0.04]'
+                  : 'text-slate-300 hover:text-white'
               }`}
             >
               <span className={`material-symbols-outlined text-[15px] ${isAnalyzing ? 'animate-spin' : ''}`}>
-                {isAnalyzing ? 'sync' : 'auto_awesome'}
+                {isAnalyzing ? 'sync' : 'straighten'}
               </span>
               {isAnalyzing ? 'Evaluating...' : hasUnsavedChanges ? 'Run AI Analysis' : 'Re-calculate'}
             </button>
@@ -709,70 +613,70 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           <div className="grid grid-cols-2 md:grid-cols-3 gap-3.5">
             <div 
               onClick={() => onNavigate('builder')}
-              className="glass-card glass-card-hover rounded-2xl p-4 flex flex-col items-center justify-center text-center gap-1 cursor-pointer transition-transform hover:scale-[1.02]"
+              className="glass-card glass-card-hover rounded-xl p-4 flex flex-col items-center justify-center text-center gap-1 cursor-pointer transition-transform"
             >
-              <span className="material-symbols-outlined text-indigo-400 text-[24px] drop-shadow-[0_0_6px_rgba(129,140,248,0.5)]">
+              <span className="material-symbols-outlined text-indigo-400 text-[24px]">
                 school
               </span>
               <span className="text-[18px] font-bold text-white">
                 Class of '{userProfile.graduationYear.slice(-2)}
               </span>
-              <span className="text-[11px] text-slate-400 font-medium">Graduation Cohort</span>
+              <span className="text-[12.5px] text-slate-400 font-medium">Graduation Cohort</span>
             </div>
 
             <div 
               onClick={() => onNavigate('activities')}
-              className="glass-card glass-card-hover rounded-2xl p-4 flex flex-col items-center justify-center text-center gap-1 cursor-pointer transition-transform hover:scale-[1.02]"
+              className="glass-card glass-card-hover rounded-xl p-4 flex flex-col items-center justify-center text-center gap-1 cursor-pointer transition-transform"
             >
-              <span className="material-symbols-outlined text-indigo-400 text-[24px] drop-shadow-[0_0_6px_rgba(129,140,248,0.5)]">
+              <span className="material-symbols-outlined text-indigo-400 text-[24px]">
                 volunteer_activism
               </span>
               <span className="text-[18px] font-bold text-white">
                 {totalPursuits}
               </span>
-              <span className="text-[11px] text-slate-400 font-medium">Logged Activities</span>
+              <span className="text-[12.5px] text-slate-400 font-medium">Logged Activities</span>
             </div>
 
             <div 
               onClick={() => onNavigate('builder')}
-              className="glass-card glass-card-hover rounded-2xl p-4 flex flex-col items-center justify-center text-center gap-1 col-span-2 md:col-span-1 cursor-pointer transition-transform hover:scale-[1.02]"
+              className="glass-card glass-card-hover rounded-xl p-4 flex flex-col items-center justify-center text-center gap-1 col-span-2 md:col-span-1 cursor-pointer transition-transform"
             >
-              <span className="material-symbols-outlined text-amber-400 text-[24px] drop-shadow-[0_0_6px_rgba(247,189,62,0.5)]">
+              <span className="material-symbols-outlined text-amber-400 text-[24px]">
                 emoji_events
               </span>
               <span className="text-[18px] font-bold text-white">
                 {totalAwards}
               </span>
-              <span className="text-[11px] text-slate-400 font-medium">Honors &amp; Awards</span>
+              <span className="text-[12.5px] text-slate-400 font-medium">Honors &amp; Awards</span>
             </div>
           </div>
 
           {/* Highest-Leverage Strategic Action Card */}
-          <div className="glass-card rounded-2xl p-5 md:p-6 flex-1 flex flex-col justify-between relative overflow-hidden border border-white/15 shadow-[0_6px_24px_rgba(0,0,0,0.3)]">
-            <div className="absolute -right-8 -top-8 w-36 h-36 bg-gradient-to-br from-indigo-500/10 via-amber-500/10 to-transparent rounded-full blur-xl pointer-events-none" />
+          <div className="glass-card rounded-xl p-5 md:p-6 flex-1 flex flex-col justify-between relative overflow-hidden border border-white/15">
+            <div className="absolute -right-8 -top-8 w-36 h-36 hidden rounded-full blur-xl pointer-events-none" />
 
             <div className="relative z-10">
               <div className="flex items-center justify-between gap-2 mb-3 flex-wrap">
                 <div className="flex items-center gap-2">
-                  <span className={`material-symbols-outlined ${highestLeverageMove.iconColor} text-[18px] drop-shadow-[0_0_6px_rgba(247,189,62,0.5)]`}>
+                  <span className={`material-symbols-outlined ${highestLeverageMove.iconColor} text-[18px]`}>
                     bolt
                   </span>
-                  <h3 className="text-[11px] font-bold tracking-wider text-slate-300 uppercase">
-                    HIGHEST-LEVERAGE MOVE
+                  <h3 className="text-[12.5px] font-bold text-slate-300">
+                    Highest-leverage move
                   </h3>
-                  <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold border ${highestLeverageMove.tagColor}`}>
+                  <span className={`px-2 py-0.5 rounded text-[12px] font-bold border ${highestLeverageMove.tagColor}`}>
                     {highestLeverageMove.tag}
                   </span>
                 </div>
 
-                <div className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-[11px] font-semibold">
+                <div className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-[12.5px] font-semibold">
                   <span className="material-symbols-outlined text-[13px]">trending_up</span>
                   <span>{highestLeverageMove.impactBadge}</span>
                 </div>
               </div>
 
               <div className="flex flex-col md:flex-row gap-4 items-start">
-                <div className={`w-11 h-11 rounded-xl ${highestLeverageMove.iconBg} border flex items-center justify-center shrink-0 shadow-inner`}>
+                <div className={`w-11 h-11 rounded-xl ${highestLeverageMove.iconBg} border flex items-center justify-center shrink-0`}>
                   <span className={`material-symbols-outlined ${highestLeverageMove.iconColor} text-[22px]`}>
                     {highestLeverageMove.icon}
                   </span>
@@ -790,7 +694,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
               {/* Pending Next Steps Checklist Preview */}
               {analysis.immediateNextSteps && analysis.immediateNextSteps.length > 0 && (
                 <div className="mt-3.5 pt-3 border-t border-white/10 flex flex-col gap-1.5">
-                  <span className="text-[10.5px] font-bold text-slate-400 uppercase tracking-wider">
+                  <span className="text-[12px] font-bold text-slate-400">
                     Next Tactical Steps:
                   </span>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
@@ -798,7 +702,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                       <div
                         key={step.id}
                         onClick={() => onNavigate('results')}
-                        className="flex items-center gap-2 p-2 rounded-lg bg-white/[0.03] hover:bg-white/[0.06] border border-white/5 hover:border-white/15 transition-all text-[12px] text-slate-300 cursor-pointer group"
+                        className="flex items-center gap-2 p-2 rounded-lg bg-white/[0.03] hover:bg-white/[0.06] border border-white/5 hover:border-white/15 transition-all text-[13px] text-slate-300 cursor-pointer group"
                       >
                         <span className={`material-symbols-outlined text-[14px] ${step.completed ? 'text-emerald-400' : 'text-slate-500 group-hover:text-amber-400'}`}>
                           {step.completed ? 'check_circle' : 'radio_button_unchecked'}
@@ -816,7 +720,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             <div className="pt-4 flex flex-wrap items-center gap-2.5 mt-3 border-t border-white/10 relative z-10">
               <button
                 onClick={highestLeverageMove.actionTarget}
-                className="px-4 py-1.5 bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700 text-white rounded-lg text-[12px] font-bold flex items-center gap-1.5 cursor-pointer shadow-md shadow-indigo-500/20 transition-all hover:scale-[1.02]"
+                className="px-4 py-1.5 glass-btn-secondary rounded-lg text-[13px] font-medium flex items-center gap-1.5 cursor-pointer transition-colors"
               >
                 <span className="material-symbols-outlined text-[15px]">play_arrow</span>
                 {highestLeverageMove.actionLabel}
@@ -824,7 +728,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
 
               <button
                 onClick={onOpenContextNotes}
-                className="px-3.5 py-1.5 glass-btn-secondary rounded-lg text-[12px] font-semibold flex items-center gap-1.5 cursor-pointer hover:border-indigo-400/40 transition-colors"
+                className="px-3.5 py-1.5 glass-btn-secondary rounded-lg text-[13px] font-semibold flex items-center gap-1.5 cursor-pointer hover:border-indigo-400/40 transition-colors"
               >
                 <span className="material-symbols-outlined text-[15px]">add</span>
                 Context Notes
@@ -832,7 +736,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
 
               <button
                 onClick={onOpenReviewDrafts}
-                className="px-3.5 py-1.5 glass-btn-secondary rounded-lg text-[12px] font-semibold flex items-center gap-1.5 cursor-pointer hover:border-indigo-400/40 transition-colors"
+                className="px-3.5 py-1.5 glass-btn-secondary rounded-lg text-[13px] font-semibold flex items-center gap-1.5 cursor-pointer hover:border-indigo-400/40 transition-colors"
               >
                 <span className="material-symbols-outlined text-[15px]">auto_stories</span>
                 Review Drafts
@@ -840,7 +744,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
 
               <button
                 onClick={() => onNavigate('results')}
-                className="px-3.5 py-1.5 text-indigo-300 hover:text-white text-[12px] font-semibold transition-colors ml-auto flex items-center gap-1 cursor-pointer"
+                className="px-3.5 py-1.5 text-indigo-300 hover:text-white text-[13px] font-semibold transition-colors ml-auto flex items-center gap-1 cursor-pointer"
               >
                 Detailed Roadmap →
               </button>

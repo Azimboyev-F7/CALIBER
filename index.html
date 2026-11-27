@@ -1,16 +1,29 @@
 <!doctype html>
 <html lang="en" class="dark">
   <head>
+    <script>
+      // Student theme; keep the theme logic in sync with src/utils/theme.ts
+      (function () {
+        if (/^\/rais(\/|$)/.test(location.pathname)) return;
+        var root = document.documentElement;
+        root.classList.add('caliber');
+        var pref = null;
+        try { pref = localStorage.getItem('caliber-theme'); } catch (e) {}
+        // Dark is the default; only an explicit 'light' (or 'system' on a light device) turns it off.
+        var dark = pref !== 'light' && !(pref === 'system' && !(window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches));
+        if (dark) root.classList.add('theme-dark');
+      })();
+    </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Caliber - Get an honest read on your college profile</title>
     <meta name="description" content="A structured, AI-powered analysis of your academic and extracurricular profile to help you stand out." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block" rel="stylesheet" />
   </head>
-  <body class="bg-[#0F172A] text-[#F8FAFC] font-sans antialiased selection:bg-[#818CF8]/30 selection:text-[#F8FAFC]">
+  <body class="bg-[#0F172A] text-[#F8FAFC] font-sans antialiased">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

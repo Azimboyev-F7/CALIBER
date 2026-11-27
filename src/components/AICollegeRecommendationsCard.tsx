@@ -182,17 +182,17 @@ export const AICollegeRecommendationsCard: React.FC<AICollegeRecommendationsCard
   const isStale = lastFetchedKey !== '' && lastFetchedKey !== profileKey;
 
   return (
-    <section className="glass-card rounded-2xl p-5 md:p-6 border border-indigo-500/30 bg-gradient-to-br from-indigo-950/40 via-[#0d0d16] to-[#08080f] shadow-[0_8px_32px_0_rgba(0,0,0,0.36)] space-y-6">
+    <section className="glass-card rounded-xl p-5 md:p-6 border border-indigo-500/30 bg-[var(--c-surface)] space-y-6">
       {/* Top Header & Overview */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-white/10 pb-5">
         <div className="space-y-1.5 max-w-2xl">
           <div className="flex items-center gap-2 flex-wrap">
-            <span className="px-2.5 py-0.5 rounded-full text-[10.5px] font-extrabold uppercase tracking-wider bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 flex items-center gap-1">
+            <span className="px-2.5 py-0.5 rounded text-[12px] font-extrabold bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 flex items-center gap-1">
               <span className="material-symbols-outlined text-[14px]">psychology</span>
               AI Admissions Matchmaker
             </span>
             {recommendations?.academicCompetitivenessTier && (
-              <span className="text-[11.5px] font-bold text-emerald-300 bg-emerald-500/15 px-2.5 py-0.5 rounded-md border border-emerald-500/30 flex items-center gap-1">
+              <span className="text-[12.5px] font-bold text-emerald-300 bg-emerald-500/15 px-2.5 py-0.5 rounded-md border border-emerald-500/30 flex items-center gap-1">
                 <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
                 {recommendations.academicCompetitivenessTier}
               </span>
@@ -200,7 +200,7 @@ export const AICollegeRecommendationsCard: React.FC<AICollegeRecommendationsCard
           </div>
           <h3 className="text-[20px] md:text-[22px] font-extrabold text-white tracking-tight flex items-center gap-2">
             <span className="material-symbols-outlined text-indigo-400 text-[26px]" style={{ fontVariationSettings: "'FILL' 1" }}>
-              auto_awesome
+              straighten
             </span>
             Personalized University Recommendations &amp; Admit Odds
           </h3>
@@ -212,7 +212,7 @@ export const AICollegeRecommendationsCard: React.FC<AICollegeRecommendationsCard
         {/* Action Controls */}
         <div className="flex items-center gap-2.5 shrink-0 flex-wrap">
           {isStale && (
-            <span className="text-[11.5px] text-amber-300 font-semibold flex items-center gap-1 bg-amber-500/10 px-2.5 py-1 rounded-lg border border-amber-500/30 animate-pulse">
+            <span className="text-[12.5px] text-amber-300 font-semibold flex items-center gap-1 bg-white/[0.03] px-2.5 py-1 rounded-lg border border-[var(--c-line-strong)] animate-pulse">
               <span className="material-symbols-outlined text-[14px]">update</span>
               Profile Criteria Changed
             </span>
@@ -220,10 +220,10 @@ export const AICollegeRecommendationsCard: React.FC<AICollegeRecommendationsCard
           <button
             onClick={() => fetchRecommendations(true)}
             disabled={isLoading}
-            className={`px-4 py-2.5 rounded-xl text-[13px] font-bold flex items-center gap-2 cursor-pointer shadow-lg transition-all ${
+            className={`px-4 py-2.5 rounded-xl text-[13px] font-bold flex items-center gap-2 cursor-pointer transition-all ${
               isStale
-                ? 'bg-gradient-to-r from-amber-500 to-indigo-600 text-white shadow-amber-500/30 hover:brightness-110'
-                : 'glass-btn-primary shadow-indigo-500/20 hover:border-indigo-400/50'
+                ? 'bg-amber-500 text-white hover:brightness-110'
+                : 'glass-btn-primary hover:border-indigo-400/50'
             } disabled:opacity-50`}
           >
             <span className={`material-symbols-outlined text-[17px] ${isLoading ? 'animate-spin' : ''}`}>
@@ -236,14 +236,14 @@ export const AICollegeRecommendationsCard: React.FC<AICollegeRecommendationsCard
 
       {/* Summary Narrative Banner */}
       {recommendations?.summary && (
-        <div className="p-4 rounded-xl bg-gradient-to-r from-indigo-950/40 via-purple-950/30 to-[#0f0f1c] border border-indigo-500/25 text-[13px] text-slate-200 flex items-start gap-3 shadow-inner">
+        <div className="p-4 rounded-xl bg-[var(--c-surface)] border border-indigo-500/25 text-[13px] text-slate-200 flex items-start gap-3">
           <div className="w-8 h-8 rounded-lg bg-indigo-500/20 border border-indigo-500/30 flex items-center justify-center shrink-0 mt-0.5">
             <span className="material-symbols-outlined text-indigo-300 text-[18px]">insights</span>
           </div>
           <div className="flex-1 space-y-1">
             <div className="font-bold text-white flex items-center gap-2">
               Admissions Portfolio Diagnosis
-              <span className="text-[11px] font-normal text-indigo-300">
+              <span className="text-[12.5px] font-normal text-indigo-300">
                 (Destination: {effectiveRegion} • Major: {effectiveMajor})
               </span>
             </div>
@@ -257,62 +257,62 @@ export const AICollegeRecommendationsCard: React.FC<AICollegeRecommendationsCard
         <div className="flex items-center gap-1.5 bg-white/[0.04] p-1.5 rounded-xl border border-white/10 flex-wrap">
           <button
             onClick={() => setActiveTab('all')}
-            className={`px-3.5 py-1.5 rounded-lg text-[12px] font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
+            className={`px-3.5 py-1.5 rounded-lg text-[13px] font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
               activeTab === 'all'
                 ? 'bg-indigo-600 text-white shadow-md'
                 : 'text-slate-400 hover:text-white'
             }`}
           >
             <span>All Matches</span>
-            <span className="px-1.5 py-0.2 rounded-full text-[10.5px] bg-white/20">
+            <span className="px-1.5 py-0.2 rounded text-[12px] bg-white/20">
               {reaches.length + targets.length + safeties.length}
             </span>
           </button>
 
           <button
             onClick={() => setActiveTab('reach')}
-            className={`px-3.5 py-1.5 rounded-lg text-[12px] font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
+            className={`px-3.5 py-1.5 rounded-lg text-[13px] font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
               activeTab === 'reach'
                 ? 'bg-rose-600 text-white shadow-md'
                 : 'text-rose-300/80 hover:text-white'
             }`}
           >
             <span>Reach</span>
-            <span className="px-1.5 py-0.2 rounded-full text-[10.5px] bg-rose-950/60 border border-rose-500/30">
+            <span className="px-1.5 py-0.2 rounded text-[12px] bg-rose-950/60 border border-rose-500/30">
               {reaches.length}
             </span>
           </button>
 
           <button
             onClick={() => setActiveTab('target')}
-            className={`px-3.5 py-1.5 rounded-lg text-[12px] font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
+            className={`px-3.5 py-1.5 rounded-lg text-[13px] font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
               activeTab === 'target'
                 ? 'bg-indigo-600 text-white shadow-md'
                 : 'text-indigo-300/80 hover:text-white'
             }`}
           >
             <span>Target</span>
-            <span className="px-1.5 py-0.2 rounded-full text-[10.5px] bg-indigo-950/60 border border-indigo-500/30">
+            <span className="px-1.5 py-0.2 rounded text-[12px] bg-indigo-950/60 border border-indigo-500/30">
               {targets.length}
             </span>
           </button>
 
           <button
             onClick={() => setActiveTab('safety')}
-            className={`px-3.5 py-1.5 rounded-lg text-[12px] font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
+            className={`px-3.5 py-1.5 rounded-lg text-[13px] font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
               activeTab === 'safety'
                 ? 'bg-emerald-600 text-white shadow-md'
                 : 'text-emerald-300/80 hover:text-white'
             }`}
           >
             <span>Safety</span>
-            <span className="px-1.5 py-0.2 rounded-full text-[10.5px] bg-emerald-950/60 border border-emerald-500/30">
+            <span className="px-1.5 py-0.2 rounded text-[12px] bg-emerald-950/60 border border-emerald-500/30">
               {safeties.length}
             </span>
           </button>
         </div>
 
-        <div className="text-[12px] text-slate-400 flex items-center gap-1.5">
+        <div className="text-[13px] text-slate-400 flex items-center gap-1.5">
           <span className="material-symbols-outlined text-amber-400 text-[16px]">verified</span>
           <span>Dual calculated rates (Official Admit Rate vs. Estimated Chance)</span>
         </div>
@@ -320,18 +320,18 @@ export const AICollegeRecommendationsCard: React.FC<AICollegeRecommendationsCard
 
       {/* Grid of Recommended Universities */}
       {isLoading ? (
-        <div className="py-16 text-center space-y-3 glass-panel rounded-2xl border border-white/10">
+        <div className="py-16 text-center space-y-3 glass-panel rounded-xl border border-white/10">
           <div className="w-10 h-10 border-3 border-indigo-400 border-t-transparent rounded-full animate-spin mx-auto"></div>
           <h4 className="text-[15px] font-bold text-white">Generating AI Admissions Intelligence...</h4>
-          <p className="text-[12.5px] text-slate-400 max-w-md mx-auto">
+          <p className="text-[13px] text-slate-400 max-w-md mx-auto">
             Matching global admissions standards in {effectiveRegion} with your unweighted GPA, test scores, and extracurricular impact.
           </p>
         </div>
       ) : rawDisplayList.length === 0 ? (
-        <div className="py-12 text-center space-y-3 glass-panel rounded-2xl border border-white/10">
+        <div className="py-12 text-center space-y-3 glass-panel rounded-xl border border-white/10">
           <span className="material-symbols-outlined text-slate-500 text-[36px]">school</span>
           <h4 className="text-[15px] font-bold text-white">No recommended universities available</h4>
-          <p className="text-[12.5px] text-slate-400">
+          <p className="text-[13px] text-slate-400">
             Click &quot;Recalculate AI Rates&quot; to generate recommendations tailored to your profile.
           </p>
         </div>
@@ -366,7 +366,7 @@ export const AICollegeRecommendationsCard: React.FC<AICollegeRecommendationsCard
             return (
               <div
                 key={rec.id || rec.name}
-                className={`p-4 rounded-xl border border-white/10 bg-white/[0.03] hover:bg-white/[0.06] transition-all flex flex-col justify-between space-y-3.5 shadow-sm group ${cardBorder}`}
+                className={`p-4 rounded-xl border border-white/10 bg-white/[0.03] hover:bg-white/[0.06] transition-all flex flex-col justify-between space-y-3.5 group ${cardBorder}`}
               >
                 {/* Header Information */}
                 <div className="space-y-2.5">
@@ -375,20 +375,20 @@ export const AICollegeRecommendationsCard: React.FC<AICollegeRecommendationsCard
                       <h4 className="text-[15.5px] font-extrabold text-white leading-snug group-hover:text-indigo-300 transition-colors">
                         {rec.name}
                       </h4>
-                      <p className="text-[11.5px] text-slate-400 flex items-center gap-1 mt-0.5">
+                      <p className="text-[12.5px] text-slate-400 flex items-center gap-1 mt-0.5">
                         <span className="material-symbols-outlined text-[13px] text-slate-500">location_on</span>
                         {rec.location}
                       </p>
                     </div>
-                    <span className={`px-2.5 py-0.5 rounded-full text-[9.5px] font-extrabold uppercase border shrink-0 ${tierBadge}`}>
+                    <span className={`px-2.5 py-0.5 rounded text-[12px] font-semibold border shrink-0 ${tierBadge}`}>
                       {rec.category}
                     </span>
                   </div>
 
                   {/* Data-Backed Admission Rate & Personalized Estimated Chance */}
-                  <div className="grid grid-cols-2 bg-[#121220]/80 rounded-xl border border-white/10 overflow-hidden">
+                  <div className="grid grid-cols-2 bg-[var(--c-surface)]/80 rounded-xl border border-white/10 overflow-hidden">
                     <div className="p-3">
-                      <span className="text-[9.5px] text-slate-400 uppercase font-semibold tracking-wider block mb-1">
+                      <span className="text-[12px] text-slate-400 font-semibold block mb-1">
                         General Admit Rate
                       </span>
                       <span className="text-[20px] font-bold text-slate-200 leading-none font-mono tabular-nums tracking-tight">
@@ -398,11 +398,11 @@ export const AICollegeRecommendationsCard: React.FC<AICollegeRecommendationsCard
                     <div className="p-3 border-l border-white/10">
                       <div className="flex items-center gap-1 mb-1">
                         <span className="h-1.5 w-1.5 rounded-full bg-indigo-400 animate-pulse shrink-0" style={{ animationDuration: '0.9s' }}></span>
-                        <span className="text-[9.5px] text-indigo-300 uppercase font-bold tracking-wider">
+                        <span className="text-[12px] text-indigo-300 font-bold">
                           Your Est. Rate
                         </span>
                         {/* <span
-                          className="material-symbols-outlined text-[12px] text-indigo-400/70 cursor-help"
+                          className="material-symbols-outlined text-[13px] text-indigo-400/70 cursor-help"
                           title="An estimate based on your percentile position relative to this school's admitted-class data. Shows ~ when full CDS data isn't available. Not a guaranteed outcome."
                         >
                           info
@@ -413,7 +413,7 @@ export const AICollegeRecommendationsCard: React.FC<AICollegeRecommendationsCard
                           {midpointChance}%
                         </span>
                       ) : (
-                        <span className="text-[10px] text-slate-400 italic leading-tight block mt-1">
+                        <span className="text-[12px] text-slate-400 italic leading-tight block mt-1">
                           {hasSatAndGpa ? 'CDS data unavailable' : 'Add SAT & GPA'}
                         </span>
                       )}
@@ -422,16 +422,16 @@ export const AICollegeRecommendationsCard: React.FC<AICollegeRecommendationsCard
 
                   {/* Why it Fits */}
                   <div className="space-y-1">
-                    <span className="text-[10.5px] font-bold uppercase tracking-wider text-slate-400">
+                    <span className="text-[12px] font-bold text-slate-400">
                       Why It Fits Your Profile:
                     </span>
-                    <p className="text-[12px] text-slate-300 leading-relaxed line-clamp-3">
+                    <p className="text-[13px] text-slate-300 leading-relaxed line-clamp-3">
                       {rec.whyFit}
                     </p>
                   </div>
 
                   {/* Key Admissions Deciding Factor */}
-                  <div className="text-[11.5px] text-amber-200/90 bg-amber-500/10 p-2.5 rounded-xl border border-amber-500/20 flex items-start gap-2">
+                  <div className="text-[12.5px] text-amber-200/90 bg-white/[0.03] p-2.5 rounded-xl border border-[var(--c-line-strong)] flex items-start gap-2">
                     <span className="material-symbols-outlined text-[15px] text-amber-400 shrink-0 mt-0.5">
                       key
                     </span>
@@ -443,7 +443,7 @@ export const AICollegeRecommendationsCard: React.FC<AICollegeRecommendationsCard
 
                 {/* Card Footer Actions */}
                 <div className="pt-3 border-t border-white/10 flex items-center justify-between gap-2">
-                  <div className="text-[11px] text-slate-400 truncate flex items-center gap-1">
+                  <div className="text-[12.5px] text-slate-400 truncate flex items-center gap-1">
                     <span className="material-symbols-outlined text-[13px] text-indigo-400">event</span>
                     <span>{rec.round} ({rec.deadline})</span>
                   </div>
@@ -460,7 +460,7 @@ export const AICollegeRecommendationsCard: React.FC<AICollegeRecommendationsCard
                     <button
                       onClick={() => handleAddSchool(rec)}
                       disabled={isAdded}
-                      className={`px-3 py-1.5 rounded-lg text-[11.5px] font-bold flex items-center gap-1 transition-all cursor-pointer ${
+                      className={`px-3 py-1.5 rounded-lg text-[12.5px] font-bold flex items-center gap-1 transition-all cursor-pointer ${
                         isAdded
                           ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 cursor-default font-semibold'
                           : 'glass-btn-primary hover:bg-indigo-600 text-white'
@@ -482,11 +482,11 @@ export const AICollegeRecommendationsCard: React.FC<AICollegeRecommendationsCard
       {/* Strategic Strategy Tips */}
       {recommendations?.strategyNotes && recommendations.strategyNotes.length > 0 && (
         <div className="p-4 rounded-xl bg-indigo-950/30 border border-indigo-500/25 space-y-2">
-          <div className="flex items-center gap-2 text-[12.5px] font-bold text-indigo-300 uppercase tracking-wider">
+          <div className="flex items-center gap-2 text-[13px] font-bold text-indigo-300 uppercase tracking-wider">
             <span className="material-symbols-outlined text-[17px]">tips_and_updates</span>
             Global Admissions Counselor Strategy
           </div>
-          <ul className="grid grid-cols-1 md:grid-cols-3 gap-3 text-[12px] text-slate-300">
+          <ul className="grid grid-cols-1 md:grid-cols-3 gap-3 text-[13px] text-slate-300">
             {recommendations.strategyNotes.map((note, idx) => (
               <li key={idx} className="flex items-start gap-2 bg-white/[0.02] p-2.5 rounded-lg border border-white/5">
                 <span className="text-indigo-400 font-bold">•</span>
@@ -499,8 +499,8 @@ export const AICollegeRecommendationsCard: React.FC<AICollegeRecommendationsCard
 
       {/* Detailed Modal for Recommended College */}
       {selectedCollegeForDetail && ReactDOM.createPortal(
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-fade-in">
-          <div className="bg-[#11111e] border border-indigo-500/40 rounded-2xl max-w-xl w-full p-6 space-y-5 shadow-2xl relative">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[var(--c-scrim)] backdrop-blur-md animate-fade-in">
+          <div className="bg-[var(--c-surface)] border border-indigo-500/40 rounded-xl max-w-xl w-full p-6 space-y-5 relative">
             <button
               onClick={() => setSelectedCollegeForDetail(null)}
               className="absolute top-4 right-4 text-slate-400 hover:text-white p-1.5 rounded-lg bg-white/5 hover:bg-white/10 transition-colors"
@@ -510,7 +510,7 @@ export const AICollegeRecommendationsCard: React.FC<AICollegeRecommendationsCard
 
             <div className="space-y-1">
               <div className="flex items-center gap-2">
-                <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase border ${
+                <span className={`px-2.5 py-0.5 rounded text-[12px] font-semibold border ${
                   selectedCollegeForDetail.category === 'reach' 
                     ? 'bg-rose-500/20 text-rose-300 border-rose-500/30' 
                     : selectedCollegeForDetail.category === 'target'
@@ -519,7 +519,7 @@ export const AICollegeRecommendationsCard: React.FC<AICollegeRecommendationsCard
                 }`}>
                   {selectedCollegeForDetail.category} Tier
                 </span>
-                <span className="text-[12px] text-slate-400">{selectedCollegeForDetail.location}</span>
+                <span className="text-[13px] text-slate-400">{selectedCollegeForDetail.location}</span>
               </div>
               <h3 className="text-[22px] font-extrabold text-white">{selectedCollegeForDetail.name}</h3>
             </div>
@@ -536,12 +536,12 @@ export const AICollegeRecommendationsCard: React.FC<AICollegeRecommendationsCard
               return (
                 <div className="grid grid-cols-2 gap-3 bg-white/[0.03] p-3 rounded-xl border border-white/10">
                   <div>
-                    <span className="text-[11px] text-slate-400 block font-semibold">Official Acceptance Rate</span>
+                    <span className="text-[12.5px] text-slate-400 block font-semibold">Official Acceptance Rate</span>
                     <span className="text-[18px] font-bold text-white font-mono tabular-nums tracking-tight">{selectedCollegeForDetail.baselineAcceptanceRate}</span>
                   </div>
                   <div className="border-l border-white/10 pl-3">
                     <div className="flex items-center gap-1">
-                      <span className="text-[11px] text-indigo-300 block font-bold">Estimated Chance</span>
+                      <span className="text-[12.5px] text-indigo-300 block font-bold">Estimated Chance</span>
                       <span
                         className="material-symbols-outlined text-[13px] text-indigo-400 cursor-help"
                         title="An estimate based on your percentile position relative to this school's admitted-class data. Shows ~ when full CDS data isn't available and the estimate is based on acceptance rate alone. Not a guaranteed outcome."
@@ -554,7 +554,7 @@ export const AICollegeRecommendationsCard: React.FC<AICollegeRecommendationsCard
                         <span className="text-[18px] font-black text-indigo-300 leading-none font-mono tabular-nums tracking-tight">
                           {modalMidpoint}%
                         </span>
-                        <span className="text-[11px] text-indigo-300/80 block font-medium mt-0.5">
+                        <span className="text-[12.5px] text-indigo-300/80 block font-medium mt-0.5">
                           Range: {modalEstimatedRange.low}–{modalEstimatedRange.high}%
                           {modalEstimatedRange.approximate && (
                             <span className="text-slate-400 italic ml-1">(est.)</span>
@@ -562,7 +562,7 @@ export const AICollegeRecommendationsCard: React.FC<AICollegeRecommendationsCard
                         </span>
                       </div>
                     ) : (
-                      <span className="text-[11px] text-slate-400 italic block mt-0.5">
+                      <span className="text-[12.5px] text-slate-400 italic block mt-0.5">
                         {modalHasSatAndGpa
                           ? 'School CDS data unavailable for estimate'
                           : 'Add SAT & GPA in Profile Builder'}
@@ -574,7 +574,7 @@ export const AICollegeRecommendationsCard: React.FC<AICollegeRecommendationsCard
             })()}
 
             {selectedCollegeForDetail.profileFit && (
-              <div className="bg-indigo-500/10 p-3 rounded-xl border border-indigo-500/20 space-y-1.5 text-[12.5px]">
+              <div className="bg-indigo-500/10 p-3 rounded-xl border border-indigo-500/20 space-y-1.5 text-[13px]">
                 <div className="flex items-center gap-1.5 text-indigo-300 font-bold">
                   <span className="material-symbols-outlined text-[16px]">verified</span>
                   <span>Data-Backed Profile Comparison</span>
@@ -614,7 +614,7 @@ export const AICollegeRecommendationsCard: React.FC<AICollegeRecommendationsCard
                 <p className="text-slate-300 leading-relaxed">{selectedCollegeForDetail.whyFit}</p>
               </div>
 
-              <div className="bg-amber-500/10 p-3 rounded-xl border border-amber-500/20 space-y-1">
+              <div className="bg-white/[0.03] p-3 rounded-xl border border-[var(--c-line-strong)] space-y-1">
                 <h5 className="font-bold text-amber-300 flex items-center gap-1.5">
                   <span className="material-symbols-outlined text-[16px]">key</span>
                   Decisive Admissions Factor
@@ -622,7 +622,7 @@ export const AICollegeRecommendationsCard: React.FC<AICollegeRecommendationsCard
                 <p className="text-slate-200 leading-relaxed">{selectedCollegeForDetail.keyFactor}</p>
               </div>
 
-              <div className="flex items-center justify-between text-[12px] text-slate-300 pt-2 border-t border-white/10">
+              <div className="flex items-center justify-between text-[13px] text-slate-300 pt-2 border-t border-white/10">
                 <span>Application Cycle: <strong>{selectedCollegeForDetail.round}</strong></span>
                 <span>Deadline: <strong>{selectedCollegeForDetail.deadline}</strong></span>
               </div>
@@ -631,7 +631,7 @@ export const AICollegeRecommendationsCard: React.FC<AICollegeRecommendationsCard
             <div className="flex items-center justify-end gap-3 pt-3 border-t border-white/10">
               <button
                 onClick={() => setSelectedCollegeForDetail(null)}
-                className="px-4 py-2 rounded-xl glass-btn-secondary text-[12.5px] font-bold cursor-pointer"
+                className="px-4 py-2 rounded-xl glass-btn-secondary text-[13px] font-bold cursor-pointer"
               >
                 Close
               </button>
@@ -642,7 +642,7 @@ export const AICollegeRecommendationsCard: React.FC<AICollegeRecommendationsCard
                   setSelectedCollegeForDetail(null);
                 }}
                 disabled={isSchoolAdded(selectedCollegeForDetail.name)}
-                className="px-4 py-2 rounded-xl glass-btn-primary text-[12.5px] font-bold flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+                className="px-4 py-2 rounded-xl glass-btn-primary text-[13px] font-bold flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
               >
                 <span className="material-symbols-outlined text-[16px]">
                   {isSchoolAdded(selectedCollegeForDetail.name) ? 'check' : 'add'}

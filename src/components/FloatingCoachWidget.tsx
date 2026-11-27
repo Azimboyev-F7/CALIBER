@@ -67,7 +67,7 @@ export const FloatingCoachWidget: React.FC<FloatingCoachWidgetProps> = ({
         id: 'joke-rude-apply',
         category: 'humor',
         tagLabel: '😂 Reality Check',
-        tagColor: 'text-amber-300 bg-amber-500/20 border-amber-500/40',
+        tagColor: 'text-amber-300 bg-white/[0.03] border-[var(--c-line-strong)]',
         icon: 'sentiment_very_satisfied',
         headline: 'Unwritten Rule #1',
         message: 'Your dream university won’t apply to itself. Rude, honestly. 😒',
@@ -133,7 +133,7 @@ export const FloatingCoachWidget: React.FC<FloatingCoachWidgetProps> = ({
         id: 'joke-legendary-lore',
         category: 'lore',
         tagLabel: '👑 Legendary Lore',
-        tagColor: 'text-amber-300 bg-amber-500/20 border-amber-500/40',
+        tagColor: 'text-amber-300 bg-white/[0.03] border-[var(--c-line-strong)]',
         icon: 'military_tech',
         headline: 'The Canonical Timeline',
         message: 'Imagine getting accepted to your dream university because you clicked this bubble today. The lore would be legendary. 🏆',
@@ -155,7 +155,7 @@ export const FloatingCoachWidget: React.FC<FloatingCoachWidgetProps> = ({
         id: 'joke-future-latte',
         category: 'vibe',
         tagLabel: '☕ Quad Vibes',
-        tagColor: 'text-amber-200 bg-amber-500/20 border-amber-500/40',
+        tagColor: 'text-amber-200 bg-white/[0.03] border-[var(--c-line-strong)]',
         icon: 'local_cafe',
         headline: 'Future You Calling',
         message: `Future ${studentName} on a sunny college campus with an iced latte just called. They said thanks for locking in today! 📞🍂`,
@@ -266,7 +266,7 @@ export const FloatingCoachWidget: React.FC<FloatingCoachWidgetProps> = ({
         category: 'cheer',
         tagLabel: '🌟 Pure Cheer',
         tagColor: 'text-yellow-300 bg-yellow-500/20 border-yellow-500/40',
-        icon: 'auto_awesome',
+        icon: 'straighten',
         headline: 'Gentle Reminder',
         message: 'You are so much more than a collection of grades and test scores. The world needs what YOU uniquely bring to campus! 🌟💖',
         actionPrompt: 'Give me a personalized confidence boost based on my profile and intended major!',
@@ -353,17 +353,16 @@ export const FloatingCoachWidget: React.FC<FloatingCoachWidgetProps> = ({
     <div className="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-3 text-left pointer-events-auto">
       {/* Floating Chat Drawer Popover */}
       {isOpen && (
-        <div className="glass-modal w-[360px] sm:w-[440px] max-h-[590px] rounded-2xl shadow-[0_16px_50px_rgba(0,0,0,0.7)] border border-indigo-500/40 overflow-hidden flex flex-col animate-fade-up">
+        <div className="glass-modal w-[calc(100vw-2.5rem)] sm:w-[440px] max-h-[min(590px,80vh)] rounded-xl overflow-hidden flex flex-col animate-fade-up">
           {/* Header */}
-          <div className="px-3.5 py-2.5 bg-gradient-to-r from-indigo-900/70 via-purple-900/70 to-pink-900/40 border-b border-white/10 flex items-center justify-between">
+          <div className="px-4 py-3 border-b border-[var(--c-line)] flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <div className="w-6 h-6 rounded-md bg-indigo-500/25 border border-indigo-400/40 flex items-center justify-center text-indigo-300">
+              <div className="w-7 h-7 rounded-md border border-[var(--c-line-strong)] flex items-center justify-center text-slate-300">
                 <span className="material-symbols-outlined text-[14px]">psychology</span>
               </div>
               <div>
-                <h4 className="text-[12.5px] font-bold text-white leading-tight">Admissions Coach</h4>
-                <p className="text-[9.5px] text-emerald-400 font-medium flex items-center gap-1">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                <h4 className="font-display text-[14px] font-semibold text-white leading-tight">Admissions Coach</h4>
+                <p className="text-[13px] text-slate-400 flex items-center gap-1">
                   {isLoading ? 'Thinking & Bantering...' : 'Your Personal College Hype Coach'}
                 </p>
               </div>
@@ -376,7 +375,7 @@ export const FloatingCoachWidget: React.FC<FloatingCoachWidgetProps> = ({
                   onNavigate('coach');
                 }}
                 title="Expand to Full Studio"
-                className="p-1 text-slate-400 hover:text-white rounded hover:bg-white/10 text-[11px] flex items-center cursor-pointer transition-colors"
+                className="p-1 text-slate-400 hover:text-white rounded hover:bg-white/10 text-[12.5px] flex items-center cursor-pointer transition-colors"
               >
                 <span className="material-symbols-outlined text-[14px]">open_in_full</span>
               </button>
@@ -390,7 +389,7 @@ export const FloatingCoachWidget: React.FC<FloatingCoachWidgetProps> = ({
           </div>
 
           {/* Embedded Chat Box */}
-          <div className="flex-1 overflow-y-auto bg-[#0a0a0f]/95">
+          <div className="flex-1 overflow-y-auto bg-[var(--c-bg)]">
             <AdmissionsCoachChat
               userProfile={userProfile}
               analysis={analysis}
@@ -418,10 +417,10 @@ export const FloatingCoachWidget: React.FC<FloatingCoachWidgetProps> = ({
           role="button"
           tabIndex={0}
           aria-label="Open Admissions AI Coach"
-          className="relative max-w-[340px] rounded-2xl rounded-br-md bg-gradient-to-br from-[#150f33]/95 via-[#0e0a24]/95 to-[#1c0f40]/95 border border-indigo-400/50 p-4 text-[12.5px] text-white shadow-[0_16px_45px_rgba(79,70,229,0.55)] ring-1 ring-indigo-400/25 animate-fade-up cursor-pointer backdrop-blur-2xl transition-all hover:scale-[1.01] hover:border-pink-400/60"
+          className="relative hidden sm:block max-w-[320px] rounded-xl bg-[var(--c-surface)] border border-[var(--c-line-strong)] p-4 text-[13px] text-white animate-fade-up cursor-pointer transition-colors hover:border-[var(--c-line-strong)]"
         >
           {/* Pointing Beak directed at the button */}
-          <span className="absolute -bottom-1.5 right-6 w-3.5 h-3.5 rotate-45 bg-[#1c0f40] border-r border-b border-indigo-400/50" />
+          <span className="absolute -bottom-1.5 right-6 w-3 h-3 rotate-45 bg-[var(--c-surface)] border-r border-b border-[var(--c-line-strong)]" />
 
           {/* Close Dismiss Button */}
           <button
@@ -431,7 +430,7 @@ export const FloatingCoachWidget: React.FC<FloatingCoachWidgetProps> = ({
               event.stopPropagation();
               setActiveTip(null);
             }}
-            className="absolute -top-2 -right-2 w-5 h-5 rounded-full bg-slate-800/90 border border-indigo-300/50 text-slate-300 hover:text-white text-[13px] leading-none cursor-pointer flex items-center justify-center hover:bg-slate-700 shadow-md transition-all z-20"
+            className="absolute top-1.5 right-1.5 w-7 h-7 rounded-md text-slate-400 hover:text-white text-[16px] leading-none cursor-pointer flex items-center justify-center hover:bg-white/5 transition-colors z-20"
           >
             ×
           </button>
@@ -441,14 +440,11 @@ export const FloatingCoachWidget: React.FC<FloatingCoachWidgetProps> = ({
             {/* Tag Header Row */}
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-1.5 flex-wrap">
-                <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold border flex items-center gap-1 shadow-sm ${activeTip.tagColor}`}>
-                  <span className="material-symbols-outlined text-[12px]">{activeTip.icon}</span>
-                  <span>{activeTip.tagLabel}</span>
-                </span>
-                <span className="text-[10px] text-indigo-300 font-semibold tracking-wide">Hey {coachGreeting}</span>
+                <span className="text-[13px] text-slate-400">{activeTip.tagLabel}</span>
+                <span className="text-[13px] text-slate-400">· Hey {coachGreeting}</span>
               </div>
 
-              <span className="text-[9.5px] text-slate-400 font-medium shrink-0">
+              <span className="text-[12.5px] text-slate-500 font-medium shrink-0 mr-6 tabular-nums">
                 {isHovered ? 'Paused ⏸' : `${Math.ceil(timeRemainingMs / 1000)}s`}
               </span>
             </div>
@@ -456,11 +452,11 @@ export const FloatingCoachWidget: React.FC<FloatingCoachWidgetProps> = ({
             {/* Headline & Body */}
             <div>
               {activeTip.headline && (
-                <div className="text-[13px] font-bold text-white mb-0.5 flex items-center gap-1 tracking-tight">
+                <div className="font-display text-[15px] font-semibold text-white mb-1">
                   <span>{activeTip.headline}</span>
                 </div>
               )}
-              <p className="text-[12.5px] text-slate-200 leading-snug font-normal">
+              <p className="text-[13.5px] text-slate-200 leading-snug">
                 {activeTip.message}
               </p>
             </div>
@@ -473,25 +469,22 @@ export const FloatingCoachWidget: React.FC<FloatingCoachWidgetProps> = ({
                   e.stopPropagation();
                   handleTriggerAction(activeTip);
                 }}
-                className="px-3 py-1 rounded-lg bg-gradient-to-r from-indigo-500 via-purple-600 to-pink-500 hover:from-indigo-600 hover:to-pink-600 text-white text-[11px] font-extrabold flex items-center gap-1.5 shadow-md shadow-purple-500/30 transition-all hover:scale-[1.03] cursor-pointer"
+                className="glass-btn-secondary px-3 py-1.5 rounded-lg text-[13px] font-medium cursor-pointer"
               >
-                <span className="material-symbols-outlined text-[13px]" style={{ fontVariationSettings: "'FILL' 1" }}>
-                  auto_awesome
-                </span>
-                <span>{activeTip.actionLabel}</span>
+                {activeTip.actionLabel}
               </button>
 
-              <span className="text-[10px] text-slate-400 hover:text-pink-300 transition-colors flex items-center gap-0.5 font-medium">
+              <span className="text-[13px] text-slate-400 flex items-center gap-0.5">
                 <span>Chat</span>
-                <span className="material-symbols-outlined text-[11px]">arrow_forward</span>
+                <span className="material-symbols-outlined text-[12.5px]">arrow_forward</span>
               </span>
             </div>
           </div>
 
           {/* Slim Auto-dismiss Countdown Progress Bar */}
-          <div className="absolute bottom-0 left-3 right-3 h-[2px] bg-white/10 rounded-full overflow-hidden">
+          <div className="absolute bottom-0 left-3 right-3 h-px bg-[var(--c-line)] overflow-hidden">
             <div
-              className="h-full bg-gradient-to-r from-pink-400 via-purple-400 to-indigo-400 transition-all duration-100 ease-linear"
+              className="h-full bg-slate-400 transition-all duration-100 ease-linear"
               style={{ width: `${countdownPercent}%` }}
             />
           </div>
@@ -502,30 +495,25 @@ export const FloatingCoachWidget: React.FC<FloatingCoachWidgetProps> = ({
       {!isOpen && (
         <button
           onClick={() => setIsOpen(true)}
-          className={`group relative flex items-center gap-2.5 px-3.5 py-2.5 rounded-full bg-gradient-to-r ${
-            isLoading
-              ? 'from-amber-600 via-purple-600 to-indigo-600 animate-pulse'
-              : 'from-indigo-600 via-purple-600 to-pink-600'
-          } text-white font-bold text-[12.5px] shadow-[0_4px_25px_rgba(99,102,241,0.5)] border border-indigo-400/50 hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer animate-float`}
+          className="group relative flex items-center gap-2 pl-3 pr-3.5 py-2 rounded-full bg-[var(--c-surface)] text-white font-medium text-[13px] border border-[var(--c-line-strong)] hover:border-[var(--c-line-strong)] shadow-[0_8px_24px_-8px_rgba(22,24,29,0.12)] transition-colors cursor-pointer"
           title="AI Admissions Coach - Click to chat & get cheered up!"
+          aria-label="Open admissions coach"
         >
           <div className="relative flex items-center justify-center">
-            <span className="material-symbols-outlined text-[18px] text-indigo-100 group-hover:rotate-12 transition-transform">
+            <span className="material-symbols-outlined text-[18px] text-slate-300">
               psychology
             </span>
-            {isLoading ? (
-              <span className="absolute -top-1 -right-1 w-2.5 h-2.5 bg-amber-400 border border-indigo-900 rounded-full animate-ping"></span>
-            ) : (
-              <span className="absolute -top-1 -right-1 w-2 h-2 bg-emerald-400 border border-indigo-900 rounded-full animate-pulse"></span>
+            {isLoading && (
+              <span className="absolute -top-0.5 -right-0.5 w-2 h-2 bg-[var(--c-accent)] rounded-full animate-pulse"></span>
             )}
           </div>
 
-          <span className="tracking-tight">
+          <span className="hidden sm:inline">
             Admission coach
           </span>
 
           {userMessageCount > 0 && !isLoading && (
-            <span className="bg-emerald-500/25 text-emerald-300 text-[10px] font-bold px-1.5 py-0.5 rounded-full border border-emerald-500/40">
+            <span className="text-slate-400 text-[13px] tabular-nums">
               {userMessageCount}
             </span>
           )}

@@ -72,7 +72,7 @@ export const UniversitiesView: React.FC<UniversitiesViewProps> = ({
     if (reaches.length > targets.length + safeties.length) {
       return {
         status: 'Reach-Heavy Portfolio',
-        badgeColor: 'bg-amber-500/20 text-amber-300 border-amber-500/40',
+        badgeColor: 'bg-white/[0.03] text-amber-300 border-[var(--c-line-strong)]',
         message: `Reach schools (${reaches.length}) outnumber Target and Safety schools combined (${targets.length + safeties.length}). Consider adding more Target/Safety schools to balance admission odds.`,
         healthScore: 60
       };
@@ -147,15 +147,15 @@ export const UniversitiesView: React.FC<UniversitiesViewProps> = ({
   const safetyPct = Math.round((safeties.length / totalCollegesCount) * 100);
 
   return (
-    <div className="max-w-[1240px] mx-auto px-4 md:px-8 py-6 md:py-8 space-y-6 text-[#f1f5f9]">
+    <div className="max-w-[1240px] mx-auto px-4 md:px-8 py-6 md:py-8 space-y-6 text-[var(--c-ink)]">
       {/* Page Title & Global Actions */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-white/5">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 uppercase tracking-wider">
+            <span className="px-2.5 py-0.5 rounded text-[12.5px] font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30r">
               Strategic Admissions Hub
             </span>
-            <span className="text-[12px] text-slate-400">
+            <span className="text-[13px] text-slate-400">
               Class of '{userProfile.graduationYear.slice(-2)} Portfolio Tracker
             </span>
           </div>
@@ -174,7 +174,7 @@ export const UniversitiesView: React.FC<UniversitiesViewProps> = ({
         <div className="flex items-center gap-2.5 shrink-0">
           <button
             onClick={() => handleOpenAddModal()}
-            className="glass-btn-primary px-4 py-2.5 rounded-xl text-[13px] font-bold flex items-center gap-2 cursor-pointer shadow-lg shadow-indigo-500/25 hover:scale-[1.02] transition-transform"
+            className="glass-btn-primary px-4 py-2.5 rounded-xl text-[13px] font-bold flex items-center gap-2 cursor-pointer transition-transform"
           >
             <span className="material-symbols-outlined text-[18px]">add_circle</span>
             <span>Add University</span>
@@ -204,9 +204,9 @@ export const UniversitiesView: React.FC<UniversitiesViewProps> = ({
               : 'text-amber-300 hover:text-white hover:bg-white/5'
           }`}
         >
-          <span className="material-symbols-outlined text-[18px] text-amber-400">auto_awesome</span>
+          <span className="material-symbols-outlined text-[18px] text-amber-400">straighten</span>
           <span>AI College Match Finder</span>
-          <span className="px-1.5 py-0.5 text-[9px] font-extrabold uppercase bg-amber-400 text-black rounded">
+          <span className="px-1.5 py-0.5 text-[12px] font-semibold bg-amber-500/15 text-amber-300 rounded">
             AI
           </span>
         </button>
@@ -216,7 +216,7 @@ export const UniversitiesView: React.FC<UniversitiesViewProps> = ({
       {activeMainTab === 'portfolio' && (
         <div className="space-y-6 animate-fade-in">
           {/* Portfolio Health & Distribution Overview Banner */}
-          <div className="glass-card rounded-2xl p-5 md:p-6 border border-white/15 bg-gradient-to-br from-indigo-950/40 via-[#10101a] to-[#0a0a0f] shadow-xl space-y-4">
+          <div className="glass-card rounded-xl p-5 md:p-6 border border-white/15 bg-[var(--c-surface)] space-y-4">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
               {/* 3 Category Count Pills */}
               <div className="grid grid-cols-3 gap-3 flex-1">
@@ -225,16 +225,16 @@ export const UniversitiesView: React.FC<UniversitiesViewProps> = ({
                   onClick={() => setTierFilter(tierFilter === 'reach' ? 'all' : 'reach')}
                   className={`p-3.5 rounded-xl border transition-all cursor-pointer text-center ${
                     tierFilter === 'reach'
-                      ? 'bg-rose-500/25 border-rose-500/50 shadow-md shadow-rose-500/20'
+                      ? 'bg-rose-500/25 border-rose-500/50 shadow-md'
                       : 'bg-rose-500/10 border-rose-500/20 hover:bg-rose-500/15'
                   }`}
                 >
-                  <div className="text-[10.5px] font-extrabold text-rose-300 uppercase tracking-wider flex items-center justify-center gap-1">
+                  <div className="text-[12px] font-semibold text-rose-300 flex items-center justify-center gap-1">
                     <span className="w-2 h-2 rounded-full bg-rose-400"></span>
                     <span>Reach</span>
                   </div>
                   <div className="text-[22px] font-black text-white mt-0.5">{reaches.length}</div>
-                  <div className="text-[10px] text-slate-400">&lt; 15% Admit Rate</div>
+                  <div className="text-[12px] text-slate-400">&lt; 15% Admit Rate</div>
                 </div>
 
                 {/* Targets */}
@@ -242,16 +242,16 @@ export const UniversitiesView: React.FC<UniversitiesViewProps> = ({
                   onClick={() => setTierFilter(tierFilter === 'target' ? 'all' : 'target')}
                   className={`p-3.5 rounded-xl border transition-all cursor-pointer text-center ${
                     tierFilter === 'target'
-                      ? 'bg-indigo-500/25 border-indigo-500/50 shadow-md shadow-indigo-500/20'
+                      ? 'bg-indigo-500/25 border-indigo-500/50 shadow-md'
                       : 'bg-indigo-500/10 border-indigo-500/20 hover:bg-indigo-500/15'
                   }`}
                 >
-                  <div className="text-[10.5px] font-extrabold text-indigo-300 uppercase tracking-wider flex items-center justify-center gap-1">
+                  <div className="text-[12px] font-semibold text-indigo-300 flex items-center justify-center gap-1">
                     <span className="w-2 h-2 rounded-full bg-indigo-400"></span>
                     <span>Target</span>
                   </div>
                   <div className="text-[22px] font-black text-white mt-0.5">{targets.length}</div>
-                  <div className="text-[10px] text-slate-400">15% - 40% Match</div>
+                  <div className="text-[12px] text-slate-400">15% - 40% Match</div>
                 </div>
 
                 {/* Safeties */}
@@ -259,37 +259,37 @@ export const UniversitiesView: React.FC<UniversitiesViewProps> = ({
                   onClick={() => setTierFilter(tierFilter === 'safety' ? 'all' : 'safety')}
                   className={`p-3.5 rounded-xl border transition-all cursor-pointer text-center ${
                     tierFilter === 'safety'
-                      ? 'bg-emerald-500/25 border-emerald-500/50 shadow-md shadow-emerald-500/20'
+                      ? 'bg-emerald-500/25 border-emerald-500/50 shadow-md'
                       : 'bg-emerald-500/10 border-emerald-500/20 hover:bg-emerald-500/15'
                   }`}
                 >
-                  <div className="text-[10.5px] font-extrabold text-emerald-300 uppercase tracking-wider flex items-center justify-center gap-1">
+                  <div className="text-[12px] font-semibold text-emerald-300 flex items-center justify-center gap-1">
                     <span className="w-2 h-2 rounded-full bg-emerald-400"></span>
                     <span>Safety</span>
                   </div>
                   <div className="text-[22px] font-black text-white mt-0.5">{safeties.length}</div>
-                  <div className="text-[10px] text-slate-400">&gt; 40% Likely</div>
+                  <div className="text-[12px] text-slate-400">&gt; 40% Likely</div>
                 </div>
               </div>
 
               {/* Status Summary & Advice */}
               <div className="md:w-80 bg-white/[0.03] p-3.5 rounded-xl border border-white/10 space-y-2 flex flex-col justify-between">
                 <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                  <span className="text-[12.5px] font-bold text-slate-400">
                     Portfolio Strategy
                   </span>
-                  <span className={`text-[10.5px] font-bold px-2 py-0.5 rounded-full border ${portfolioAdvice.badgeColor}`}>
+                  <span className={`text-[12px] font-bold px-2 py-0.5 rounded border ${portfolioAdvice.badgeColor}`}>
                     {portfolioAdvice.status}
                   </span>
                 </div>
 
-                <div className="flex items-center justify-between text-[11.5px] text-slate-300">
+                <div className="flex items-center justify-between text-[12.5px] text-slate-300">
                   <span>Submitted / Admitted: <strong className="text-white">{submittedCount}</strong></span>
                   <span>In Progress: <strong className="text-amber-300">{inProgressCount}</strong></span>
                   <span>Draft: <strong className="text-slate-400">{notStartedCount}</strong></span>
                 </div>
 
-                <p className="text-[11px] text-slate-400 leading-snug">
+                <p className="text-[12.5px] text-slate-400 leading-snug">
                   {portfolioAdvice.message}
                 </p>
               </div>
@@ -298,7 +298,7 @@ export const UniversitiesView: React.FC<UniversitiesViewProps> = ({
             {/* Visual Portfolio Balance Meter */}
             {colleges.length > 0 && (
               <div className="pt-3 border-t border-white/10 space-y-2">
-                <div className="flex items-center justify-between text-[11px] font-mono text-slate-400">
+                <div className="flex items-center justify-between text-[12.5px] font-mono text-slate-400">
                   <span className="flex items-center gap-1.5 font-sans font-bold text-slate-300">
                     <span className="material-symbols-outlined text-indigo-400 text-[14px]">tune</span>
                     List Distribution Balance:
@@ -309,20 +309,20 @@ export const UniversitiesView: React.FC<UniversitiesViewProps> = ({
                     <span className="text-emerald-400">Safety: {safetyPct}%</span>
                   </div>
                 </div>
-                <div className="h-2 w-full bg-black/40 rounded-full overflow-hidden flex border border-white/10 p-[1px]">
+                <div className="h-2 w-full bg-[var(--c-surface-2)] rounded-full overflow-hidden flex border border-white/10 p-[1px]">
                   <div
                     style={{ width: `${reachPct}%` }}
-                    className="h-full bg-gradient-to-r from-rose-500 to-pink-500 rounded-l-full transition-all duration-500"
+                    className="h-full bg-rose-500 rounded-l-full transition-all duration-500"
                     title={`Reach: ${reaches.length}`}
                   />
                   <div
                     style={{ width: `${targetPct}%` }}
-                    className="h-full bg-gradient-to-r from-indigo-500 to-purple-500 transition-all duration-500"
+                    className="h-full bg-slate-300 transition-all duration-500"
                     title={`Target: ${targets.length}`}
                   />
                   <div
                     style={{ width: `${safetyPct}%` }}
-                    className="h-full bg-gradient-to-r from-emerald-500 to-teal-400 rounded-r-full transition-all duration-500"
+                    className="h-full bg-emerald-500 rounded-r-full transition-all duration-500"
                     title={`Safety: ${safeties.length}`}
                   />
                 </div>
@@ -331,12 +331,12 @@ export const UniversitiesView: React.FC<UniversitiesViewProps> = ({
           </div>
 
           {/* Control Bar: View Switcher (Tiers, Scatter Matrix, Stages, Timeline) */}
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 bg-white/[0.02] p-3 rounded-2xl border border-white/10">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 bg-white/[0.02] p-3 rounded-xl border border-white/10">
             {/* View Mode Buttons */}
             <div className="flex flex-wrap items-center bg-white/[0.04] p-1 rounded-xl border border-white/10 gap-1">
               <button
                 onClick={() => setViewMode('tiers')}
-                className={`px-3 py-1.5 rounded-lg text-[12px] font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
+                className={`px-3 py-1.5 rounded-lg text-[13px] font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
                   viewMode === 'tiers'
                     ? 'bg-indigo-600 text-white shadow-md'
                     : 'text-slate-400 hover:text-white'
@@ -348,7 +348,7 @@ export const UniversitiesView: React.FC<UniversitiesViewProps> = ({
 
               <button
                 onClick={() => setViewMode('scatter')}
-                className={`px-3 py-1.5 rounded-lg text-[12px] font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
+                className={`px-3 py-1.5 rounded-lg text-[13px] font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
                   viewMode === 'scatter'
                     ? 'bg-indigo-600 text-white shadow-md'
                     : 'text-slate-400 hover:text-white'
@@ -360,7 +360,7 @@ export const UniversitiesView: React.FC<UniversitiesViewProps> = ({
 
               <button
                 onClick={() => setViewMode('stages')}
-                className={`px-3 py-1.5 rounded-lg text-[12px] font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
+                className={`px-3 py-1.5 rounded-lg text-[13px] font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
                   viewMode === 'stages'
                     ? 'bg-indigo-600 text-white shadow-md'
                     : 'text-slate-400 hover:text-white'
@@ -372,7 +372,7 @@ export const UniversitiesView: React.FC<UniversitiesViewProps> = ({
 
               <button
                 onClick={() => setViewMode('timeline')}
-                className={`px-3 py-1.5 rounded-lg text-[12px] font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
+                className={`px-3 py-1.5 rounded-lg text-[13px] font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
                   viewMode === 'timeline'
                     ? 'bg-indigo-600 text-white shadow-md'
                     : 'text-slate-400 hover:text-white'
@@ -394,14 +394,14 @@ export const UniversitiesView: React.FC<UniversitiesViewProps> = ({
                   placeholder="Filter colleges..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="input-minimal pl-8 pr-2.5 py-1.5 text-[12px] w-40 sm:w-48"
+                  className="input-minimal pl-8 pr-2.5 py-1.5 text-[13px] w-40 sm:w-48"
                 />
               </div>
 
               {tierFilter !== 'all' && (
                 <button
                   onClick={() => setTierFilter('all')}
-                  className="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-[11px] font-bold text-white flex items-center gap-1 cursor-pointer transition-colors"
+                  className="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-[12.5px] font-bold text-white flex items-center gap-1 cursor-pointer transition-colors"
                 >
                   <span>Clear Filter</span>
                   <span className="material-symbols-outlined text-[14px]">close</span>
@@ -412,8 +412,8 @@ export const UniversitiesView: React.FC<UniversitiesViewProps> = ({
 
           {/* EMPTY STATE */}
           {colleges.length === 0 && (
-            <div className="glass-card rounded-2xl p-10 text-center space-y-4 border border-dashed border-white/20">
-              <div className="w-16 h-16 rounded-2xl bg-indigo-500/15 border border-indigo-500/30 flex items-center justify-center text-indigo-400 mx-auto">
+            <div className="glass-card rounded-xl p-10 text-center space-y-4 border border-dashed border-white/20">
+              <div className="w-16 h-16 rounded-xl bg-indigo-500/15 border border-indigo-500/30 flex items-center justify-center text-indigo-400 mx-auto">
                 <span className="material-symbols-outlined text-[36px]">account_balance</span>
               </div>
               <div>
@@ -424,7 +424,7 @@ export const UniversitiesView: React.FC<UniversitiesViewProps> = ({
               </div>
               <button
                 onClick={() => setIsAddModalOpen(true)}
-                className="glass-btn-primary px-5 py-2.5 rounded-xl text-[13px] font-bold inline-flex items-center gap-2 cursor-pointer shadow-lg"
+                className="glass-btn-primary px-5 py-2.5 rounded-xl text-[13px] font-bold inline-flex items-center gap-2 cursor-pointer"
               >
                 <span className="material-symbols-outlined text-[18px]">add_circle</span>
                 <span>Add Your First University</span>
@@ -440,21 +440,21 @@ export const UniversitiesView: React.FC<UniversitiesViewProps> = ({
                 <div className="space-y-3.5">
                   <div className="flex items-center justify-between pb-2 border-b border-rose-500/20">
                     <div className="flex items-center gap-2.5">
-                      <span className="w-3 h-3 rounded-full bg-rose-400 shadow-[0_0_10px_rgba(251,113,133,0.7)]"></span>
+                      <span className="w-3 h-3 rounded-full bg-rose-400"></span>
                       <h3 className="text-[17px] font-extrabold text-white tracking-tight">
                         Reach Institutions
                       </h3>
-                      <span className="px-2 py-0.5 rounded-full text-[11px] font-black bg-rose-500/20 text-rose-300 border border-rose-500/30">
+                      <span className="px-2 py-0.5 rounded text-[12.5px] font-black bg-rose-500/20 text-rose-300 border border-rose-500/30">
                         {reaches.length}
                       </span>
                     </div>
                     <div className="flex items-center gap-2">
-                      <span className="text-[12px] text-slate-400 hidden sm:inline">
+                      <span className="text-[13px] text-slate-400 hidden sm:inline">
                         Acceptance Rate &lt; 15% • Highly Aspirational
                       </span>
                       <button
                         onClick={() => handleOpenAddModal('reach')}
-                        className="px-2.5 py-1 rounded-lg text-[11.5px] font-bold bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30 transition-all flex items-center gap-1 cursor-pointer"
+                        className="px-2.5 py-1 rounded-lg text-[12.5px] font-bold bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30 transition-all flex items-center gap-1 cursor-pointer"
                       >
                         <span className="material-symbols-outlined text-[14px]">add</span>
                         <span>Add Reach</span>
@@ -463,11 +463,11 @@ export const UniversitiesView: React.FC<UniversitiesViewProps> = ({
                   </div>
 
                   {reaches.length === 0 ? (
-                    <div className="p-5 rounded-2xl bg-white/[0.02] border border-dashed border-rose-500/20 text-center text-[12.5px] text-slate-400 space-y-2">
+                    <div className="p-5 rounded-xl bg-white/[0.02] border border-dashed border-rose-500/20 text-center text-[13px] text-slate-400 space-y-2">
                       <p>No Reach institutions added yet. Aim high and add dream schools.</p>
                       <button
                         onClick={() => handleOpenAddModal('reach')}
-                        className="px-3 py-1.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/40 text-[12px] font-bold inline-flex items-center gap-1.5 cursor-pointer"
+                        className="px-3 py-1.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/40 text-[13px] font-bold inline-flex items-center gap-1.5 cursor-pointer"
                       >
                         <span className="material-symbols-outlined text-[15px]">add</span>
                         <span>Add Reach School</span>
@@ -501,21 +501,21 @@ export const UniversitiesView: React.FC<UniversitiesViewProps> = ({
                 <div className="space-y-3.5">
                   <div className="flex items-center justify-between pb-2 border-b border-indigo-500/20">
                     <div className="flex items-center gap-2.5">
-                      <span className="w-3 h-3 rounded-full bg-indigo-400 shadow-[0_0_10px_rgba(129,140,248,0.7)]"></span>
+                      <span className="w-3 h-3 rounded-full bg-indigo-400"></span>
                       <h3 className="text-[17px] font-extrabold text-white tracking-tight">
                         Target Matches
                       </h3>
-                      <span className="px-2 py-0.5 rounded-full text-[11px] font-black bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+                      <span className="px-2 py-0.5 rounded text-[12.5px] font-black bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
                         {targets.length}
                       </span>
                     </div>
                     <div className="flex items-center gap-2">
-                      <span className="text-[12px] text-slate-400 hidden sm:inline">
+                      <span className="text-[13px] text-slate-400 hidden sm:inline">
                         Acceptance Rate 15% - 40% • Competitive Alignment
                       </span>
                       <button
                         onClick={() => handleOpenAddModal('target')}
-                        className="px-2.5 py-1 rounded-lg text-[11.5px] font-bold bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-300 border border-indigo-500/30 transition-all flex items-center gap-1 cursor-pointer"
+                        className="px-2.5 py-1 rounded-lg text-[12.5px] font-bold bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-300 border border-indigo-500/30 transition-all flex items-center gap-1 cursor-pointer"
                       >
                         <span className="material-symbols-outlined text-[14px]">add</span>
                         <span>Add Target</span>
@@ -524,11 +524,11 @@ export const UniversitiesView: React.FC<UniversitiesViewProps> = ({
                   </div>
 
                   {targets.length === 0 ? (
-                    <div className="p-5 rounded-2xl bg-white/[0.02] border border-dashed border-indigo-500/20 text-center text-[12.5px] text-slate-400 space-y-2">
+                    <div className="p-5 rounded-xl bg-white/[0.02] border border-dashed border-indigo-500/20 text-center text-[13px] text-slate-400 space-y-2">
                       <p>No Target institutions added yet. Add competitive match colleges for a balanced list.</p>
                       <button
                         onClick={() => handleOpenAddModal('target')}
-                        className="px-3 py-1.5 rounded-xl bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-300 border border-indigo-500/40 text-[12px] font-bold inline-flex items-center gap-1.5 cursor-pointer"
+                        className="px-3 py-1.5 rounded-xl bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-300 border border-indigo-500/40 text-[13px] font-bold inline-flex items-center gap-1.5 cursor-pointer"
                       >
                         <span className="material-symbols-outlined text-[15px]">add</span>
                         <span>Add Target School</span>
@@ -562,21 +562,21 @@ export const UniversitiesView: React.FC<UniversitiesViewProps> = ({
                 <div className="space-y-3.5">
                   <div className="flex items-center justify-between pb-2 border-b border-emerald-500/20">
                     <div className="flex items-center gap-2.5">
-                      <span className="w-3 h-3 rounded-full bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.7)]"></span>
+                      <span className="w-3 h-3 rounded-full bg-emerald-400"></span>
                       <h3 className="text-[17px] font-extrabold text-white tracking-tight">
                         Safety Institutions
                       </h3>
-                      <span className="px-2 py-0.5 rounded-full text-[11px] font-black bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                      <span className="px-2 py-0.5 rounded text-[12.5px] font-black bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
                         {safeties.length}
                       </span>
                     </div>
                     <div className="flex items-center gap-2">
-                      <span className="text-[12px] text-slate-400 hidden sm:inline">
+                      <span className="text-[13px] text-slate-400 hidden sm:inline">
                         Acceptance Rate &gt; 40% • Likely Admission
                       </span>
                       <button
                         onClick={() => handleOpenAddModal('safety')}
-                        className="px-2.5 py-1 rounded-lg text-[11.5px] font-bold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 transition-all flex items-center gap-1 cursor-pointer"
+                        className="px-2.5 py-1 rounded-lg text-[12.5px] font-bold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 transition-all flex items-center gap-1 cursor-pointer"
                       >
                         <span className="material-symbols-outlined text-[14px]">add</span>
                         <span>Add Safety</span>
@@ -585,11 +585,11 @@ export const UniversitiesView: React.FC<UniversitiesViewProps> = ({
                   </div>
 
                   {safeties.length === 0 ? (
-                    <div className="p-5 rounded-2xl bg-white/[0.02] border border-dashed border-emerald-500/20 text-center text-[12.5px] text-slate-400 space-y-2">
+                    <div className="p-5 rounded-xl bg-white/[0.02] border border-dashed border-emerald-500/20 text-center text-[13px] text-slate-400 space-y-2">
                       <p>No Safety institutions added yet. Adding 1-2 safeties protects your admission cycle.</p>
                       <button
                         onClick={() => handleOpenAddModal('safety')}
-                        className="px-3 py-1.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 text-[12px] font-bold inline-flex items-center gap-1.5 cursor-pointer"
+                        className="px-3 py-1.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 text-[13px] font-bold inline-flex items-center gap-1.5 cursor-pointer"
                       >
                         <span className="material-symbols-outlined text-[15px]">add</span>
                         <span>Add Safety School</span>
@@ -622,49 +622,49 @@ export const UniversitiesView: React.FC<UniversitiesViewProps> = ({
 
           {/* VIEW MODE 2: SELECTIVITY VS MATCH SCATTER MATRIX */}
           {colleges.length > 0 && viewMode === 'scatter' && (
-            <div className="glass-card rounded-2xl p-5 md:p-7 border border-white/10 space-y-4 animate-fade-in">
+            <div className="glass-card rounded-xl p-5 md:p-7 border border-white/10 space-y-4 animate-fade-in">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-white/10">
                 <div>
                   <h3 className="text-base font-bold text-white flex items-center gap-2">
                     <span className="material-symbols-outlined text-indigo-400 text-[20px]">bubble_chart</span>
                     <span>Admissions Selectivity vs. Profile Match Matrix</span>
                   </h3>
-                  <p className="text-xs text-slate-400 mt-0.5">
+                  <p className="text-[13px] text-slate-400 mt-0.5">
                     Interactive mapping of your target schools comparing Acceptance Rate (selectivity) vs Fit Score.
                   </p>
                 </div>
-                <div className="flex items-center gap-4 text-xs font-mono">
+                <div className="flex items-center gap-4 text-[13px] font-mono">
                   <div className="flex items-center gap-1.5">
-                    <span className="w-2.5 h-2.5 rounded-full bg-rose-400 shadow-[0_0_6px_#fb7185]" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-rose-400" />
                     <span className="text-slate-300">Reach (&lt;15%)</span>
                   </div>
                   <div className="flex items-center gap-1.5">
-                    <span className="w-2.5 h-2.5 rounded-full bg-indigo-400 shadow-[0_0_6px_#818cf8]" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-indigo-400" />
                     <span className="text-slate-300">Target (15-40%)</span>
                   </div>
                   <div className="flex items-center gap-1.5">
-                    <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_6px_#34d399]" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-emerald-400" />
                     <span className="text-slate-300">Safety (&gt;40%)</span>
                   </div>
                 </div>
               </div>
 
               {/* 2D Coordinate Matrix Canvas */}
-              <div className="relative w-full h-[400px] bg-gradient-to-b from-[#0e0e1a] to-[#080811] rounded-xl border border-white/10 p-6 overflow-hidden">
+              <div className="relative w-full h-[400px] bg-[var(--c-surface)] rounded-xl border border-white/10 p-6 overflow-hidden">
                 {/* Quadrant Background Tints */}
                 <div className="absolute inset-x-6 top-6 bottom-1/2 grid grid-cols-2 gap-px pointer-events-none opacity-40">
-                  <div className="bg-emerald-500/[0.03] border-b border-r border-white/10 p-2 text-[10px] uppercase font-bold text-emerald-400/60">
+                  <div className="bg-emerald-500/[0.03] border-b border-r border-white/10 p-2 text-[12px] font-bold text-emerald-400/60">
                     Safe Foundation Zone (High Admit)
                   </div>
-                  <div className="bg-indigo-500/[0.03] border-b border-white/10 p-2 text-[10px] uppercase font-bold text-indigo-400/60 text-right">
+                  <div className="bg-indigo-500/[0.03] border-b border-white/10 p-2 text-[12px] font-bold text-indigo-400/60 text-right">
                     Ideal Target Matches
                   </div>
                 </div>
                 <div className="absolute inset-x-6 top-1/2 bottom-6 grid grid-cols-2 gap-px pointer-events-none opacity-40">
-                  <div className="bg-slate-500/[0.02] border-r border-white/10 p-2 text-[10px] uppercase font-bold text-slate-500/60">
+                  <div className="bg-slate-500/[0.02] border-r border-white/10 p-2 text-[12px] font-bold text-slate-500/60">
                     Selective Stretches
                   </div>
-                  <div className="bg-rose-500/[0.04] p-2 text-[10px] uppercase font-bold text-rose-400/60 text-right">
+                  <div className="bg-rose-500/[0.04] p-2 text-[12px] font-bold text-rose-400/60 text-right">
                     Aspirational Reach Spikes (Low Admit)
                   </div>
                 </div>
@@ -672,8 +672,8 @@ export const UniversitiesView: React.FC<UniversitiesViewProps> = ({
                 {/* SVG Coordinate Grid and Nodes */}
                 <svg className="w-full h-full overflow-visible">
                   {/* Axis Grid Lines */}
-                  <line x1="0%" y1="50%" x2="100%" y2="50%" stroke="rgba(255,255,255,0.12)" strokeDasharray="4 4" />
-                  <line x1="50%" y1="0%" x2="50%" y2="100%" stroke="rgba(255,255,255,0.12)" strokeDasharray="4 4" />
+                  <line x1="0%" y1="50%" x2="100%" y2="50%" stroke="rgb(var(--ch-ink-rgb) / 0.12)" strokeDasharray="4 4" />
+                  <line x1="50%" y1="0%" x2="50%" y2="100%" stroke="rgb(var(--ch-ink-rgb) / 0.12)" strokeDasharray="4 4" />
 
                   {/* College Bubbles */}
                   {filteredColleges.map((col, idx) => {
@@ -687,7 +687,7 @@ export const UniversitiesView: React.FC<UniversitiesViewProps> = ({
                     const xPos = Math.max(10, Math.min(90, ((rawMatch - 45) / 55) * 80 + 10));
 
                     const isHovered = hoveredScatterCollege?.id === col.id;
-                    const nodeColor = col.category === 'reach' ? '#fb7185' : col.category === 'target' ? '#818cf8' : '#34d399';
+                    const nodeColor = col.category === 'reach' ? 'var(--ch-reach)' : col.category === 'target' ? 'var(--ch-steel)' : 'var(--ch-safe)';
 
                     return (
                       <g
@@ -714,7 +714,7 @@ export const UniversitiesView: React.FC<UniversitiesViewProps> = ({
                           r={isHovered ? '14' : '10'}
                           fill={nodeColor}
                           fillOpacity={isHovered ? 0.9 : 0.75}
-                          stroke="#ffffff"
+                          stroke="var(--ch-ink)"
                           strokeWidth={isHovered ? '2.5' : '1.5'}
                           className="transition-all duration-200"
                         />
@@ -723,7 +723,7 @@ export const UniversitiesView: React.FC<UniversitiesViewProps> = ({
                           y={`${yPos}%`}
                           dy="3"
                           textAnchor="middle"
-                          fill="#ffffff"
+                          fill="var(--ch-ink)"
                           fontSize="9"
                           fontWeight="bold"
                           className="pointer-events-none select-none"
@@ -735,10 +735,10 @@ export const UniversitiesView: React.FC<UniversitiesViewProps> = ({
                           y={`${yPos}%`}
                           dy="-15"
                           textAnchor="middle"
-                          fill={isHovered ? '#ffffff' : '#cbd5e1'}
+                          fill={isHovered ? 'var(--ch-ink)' : 'var(--ch-ink-2)'}
                           fontSize="10"
                           fontWeight={isHovered ? '800' : '600'}
-                          className="pointer-events-none select-none drop-shadow-[0_1px_3px_rgba(0,0,0,0.8)]"
+                          className="pointer-events-none select-none"
                         >
                           {col.name}
                         </text>
@@ -748,21 +748,21 @@ export const UniversitiesView: React.FC<UniversitiesViewProps> = ({
                 </svg>
 
                 {/* Y-Axis Label */}
-                <div className="absolute left-2 top-2 text-[9px] uppercase font-bold text-slate-500 tracking-wider">
+                <div className="absolute left-2 top-2 text-[12px] font-bold text-slate-500">
                   ▲ Higher Acceptance Rate (Selectivity)
                 </div>
                 {/* X-Axis Label */}
-                <div className="absolute right-3 bottom-1.5 text-[9px] uppercase font-bold text-slate-500 tracking-wider">
+                <div className="absolute right-3 bottom-1.5 text-[12px] font-bold text-slate-500">
                   Higher Profile Alignment Match ▶
                 </div>
               </div>
 
               {/* Hovered College Spotlight Tooltip Card */}
               {hoveredScatterCollege ? (
-                <div className="p-3 rounded-xl bg-white/5 border border-white/10 flex items-center justify-between text-xs">
+                <div className="p-3 rounded-xl bg-white/5 border border-white/10 flex items-center justify-between text-[13px]">
                   <div className="flex items-center gap-3">
                     <span className="w-3 h-3 rounded-full" style={{
-                      backgroundColor: hoveredScatterCollege.category === 'reach' ? '#fb7185' : hoveredScatterCollege.category === 'target' ? '#818cf8' : '#34d399'
+                      backgroundColor: hoveredScatterCollege.category === 'reach' ? 'var(--ch-reach)' : hoveredScatterCollege.category === 'target' ? 'var(--ch-steel)' : 'var(--ch-safe)'
                     }} />
                     <div>
                       <span className="font-bold text-white text-sm">{hoveredScatterCollege.name}</span>
@@ -781,7 +781,7 @@ export const UniversitiesView: React.FC<UniversitiesViewProps> = ({
                   </div>
                 </div>
               ) : (
-                <div className="text-[11px] text-slate-500 flex items-center gap-2">
+                <div className="text-[12.5px] text-slate-500 flex items-center gap-2">
                   <span className="material-symbols-outlined text-[15px] text-indigo-400">touch_app</span>
                   <span>Hover over any university bubble to inspect admissions odds, or click to view requirements.</span>
                 </div>
@@ -793,13 +793,13 @@ export const UniversitiesView: React.FC<UniversitiesViewProps> = ({
           {colleges.length > 0 && viewMode === 'stages' && (
             <div className="grid grid-cols-1 md:grid-cols-4 gap-4 animate-fade-in items-start">
               {/* Column 1: Not Started */}
-              <div className="space-y-3 p-3.5 rounded-2xl bg-white/[0.02] border border-white/10">
+              <div className="space-y-3 p-3.5 rounded-xl bg-white/[0.02] border border-white/10">
                 <div className="flex items-center justify-between pb-2 border-b border-white/10">
-                  <span className="text-[12px] font-bold text-slate-400 flex items-center gap-1.5 uppercase tracking-wider">
+                  <span className="text-[13px] font-bold text-slate-400 flex items-center gap-1.5 uppercase tracking-wider">
                     <span className="w-2 h-2 rounded-full bg-slate-400"></span>
                     <span>Not Started</span>
                   </span>
-                  <span className="px-2 py-0.5 rounded-full text-[10px] font-black bg-white/10 text-slate-300">
+                  <span className="px-2 py-0.5 rounded text-[12px] font-black bg-white/10 text-slate-300">
                     {notStartedCount}
                   </span>
                 </div>
@@ -820,13 +820,13 @@ export const UniversitiesView: React.FC<UniversitiesViewProps> = ({
               </div>
 
               {/* Column 2: Drafting Essays */}
-              <div className="space-y-3 p-3.5 rounded-2xl bg-white/[0.02] border border-white/10">
-                <div className="flex items-center justify-between pb-2 border-b border-amber-500/20">
-                  <span className="text-[12px] font-bold text-amber-300 flex items-center gap-1.5 uppercase tracking-wider">
+              <div className="space-y-3 p-3.5 rounded-xl bg-white/[0.02] border border-white/10">
+                <div className="flex items-center justify-between pb-2 border-b border-[var(--c-line-strong)]">
+                  <span className="text-[13px] font-bold text-amber-300 flex items-center gap-1.5 uppercase tracking-wider">
                     <span className="w-2 h-2 rounded-full bg-amber-400"></span>
                     <span>Drafting Essays</span>
                   </span>
-                  <span className="px-2 py-0.5 rounded-full text-[10px] font-black bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                  <span className="px-2 py-0.5 rounded text-[12px] font-black bg-white/[0.03] text-amber-300 border border-[var(--c-line-strong)]">
                     {colleges.filter((c) => c.status === 'in_progress').length}
                   </span>
                 </div>
@@ -847,13 +847,13 @@ export const UniversitiesView: React.FC<UniversitiesViewProps> = ({
               </div>
 
               {/* Column 3: Ready for Review */}
-              <div className="space-y-3 p-3.5 rounded-2xl bg-white/[0.02] border border-white/10">
+              <div className="space-y-3 p-3.5 rounded-xl bg-white/[0.02] border border-white/10">
                 <div className="flex items-center justify-between pb-2 border-b border-sky-500/20">
-                  <span className="text-[12px] font-bold text-sky-300 flex items-center gap-1.5 uppercase tracking-wider">
+                  <span className="text-[13px] font-bold text-sky-300 flex items-center gap-1.5 uppercase tracking-wider">
                     <span className="w-2 h-2 rounded-full bg-sky-400"></span>
                     <span>Ready for Review</span>
                   </span>
-                  <span className="px-2 py-0.5 rounded-full text-[10px] font-black bg-sky-500/20 text-sky-300 border border-sky-500/30">
+                  <span className="px-2 py-0.5 rounded text-[12px] font-black bg-sky-500/20 text-sky-300 border border-sky-500/30">
                     {colleges.filter((c) => c.status === 'ready').length}
                   </span>
                 </div>
@@ -874,13 +874,13 @@ export const UniversitiesView: React.FC<UniversitiesViewProps> = ({
               </div>
 
               {/* Column 4: Submitted & Decisions */}
-              <div className="space-y-3 p-3.5 rounded-2xl bg-white/[0.02] border border-white/10">
+              <div className="space-y-3 p-3.5 rounded-xl bg-white/[0.02] border border-white/10">
                 <div className="flex items-center justify-between pb-2 border-b border-emerald-500/20">
-                  <span className="text-[12px] font-bold text-emerald-300 flex items-center gap-1.5 uppercase tracking-wider">
+                  <span className="text-[13px] font-bold text-emerald-300 flex items-center gap-1.5 uppercase tracking-wider">
                     <span className="w-2 h-2 rounded-full bg-emerald-400"></span>
                     <span>Submitted / Outcome</span>
                   </span>
-                  <span className="px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                  <span className="px-2 py-0.5 rounded text-[12px] font-black bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
                     {submittedCount}
                   </span>
                 </div>
@@ -905,7 +905,7 @@ export const UniversitiesView: React.FC<UniversitiesViewProps> = ({
           {/* VIEW MODE 4: TIMELINE VIEW (Chronological by Deadline) */}
           {colleges.length > 0 && viewMode === 'timeline' && (
             <div className="space-y-4 animate-fade-in">
-              <div className="p-4 rounded-2xl bg-white/[0.02] border border-white/10 space-y-3">
+              <div className="p-4 rounded-xl bg-white/[0.02] border border-white/10 space-y-3">
                 <div className="text-[13px] font-bold text-white flex items-center gap-2">
                   <span className="material-symbols-outlined text-indigo-400 text-[18px]">event_upcoming</span>
                   <span>Upcoming Application Submission Deadlines</span>
@@ -929,18 +929,18 @@ export const UniversitiesView: React.FC<UniversitiesViewProps> = ({
                           className="p-4 rounded-xl bg-white/[0.025] hover:bg-white/[0.06] border border-white/10 transition-all cursor-pointer flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                         >
                           <div className="flex items-center gap-3">
-                            <div className="p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-300 text-center shrink-0 min-w-[70px]">
-                              <span className="text-[10px] uppercase font-bold block">Target Due</span>
+                            <div className="p-2.5 rounded-xl bg-white/[0.03] border border-[var(--c-line-strong)] text-amber-300 text-center shrink-0 min-w-[70px]">
+                              <span className="text-[12px] font-bold block">Target Due</span>
                               <span className="text-[13.5px] font-black text-white block">{college.deadline}</span>
                             </div>
                             <div>
                               <div className="flex items-center gap-2">
                                 <h4 className="text-[15px] font-bold text-white">{college.name}</h4>
-                                <span className={`px-2 py-0.5 rounded-full text-[9.5px] font-extrabold uppercase border ${tierClass}`}>
+                                <span className={`px-2 py-0.5 rounded text-[12px] font-semibold border ${tierClass}`}>
                                   {college.category}
                                 </span>
                               </div>
-                              <p className="text-[12px] text-slate-400">
+                              <p className="text-[13px] text-slate-400">
                                 {college.round || 'Regular Decision'} • Admit Rate: {college.acceptanceRate} • {college.location}
                               </p>
                             </div>
@@ -952,7 +952,7 @@ export const UniversitiesView: React.FC<UniversitiesViewProps> = ({
                                 e.stopPropagation();
                                 setSelectedCollegeForModal(college);
                               }}
-                              className="glass-btn-secondary px-3 py-1.5 rounded-xl text-[12px] font-bold flex items-center gap-1.5 cursor-pointer"
+                              className="glass-btn-secondary px-3 py-1.5 rounded-xl text-[13px] font-bold flex items-center gap-1.5 cursor-pointer"
                             >
                               <span>View Info &amp; Tasks</span>
                               <span className="material-symbols-outlined text-[15px]">arrow_forward</span>

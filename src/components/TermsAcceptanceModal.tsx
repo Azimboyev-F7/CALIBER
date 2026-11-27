@@ -26,14 +26,14 @@ export const TermsAcceptanceModal: React.FC<Props> = ({ onAccepted, onDecline })
   };
 
   return (
-    <div role="dialog" aria-modal="true" aria-labelledby="terms-modal-title" className="fixed inset-0 z-[200] flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
-      <form onSubmit={submit} className="w-full max-w-md glass-card rounded-2xl p-6 space-y-4 shadow-[0_8px_32px_0_rgba(0,0,0,0.6)]">
+    <div role="dialog" aria-modal="true" aria-labelledby="terms-modal-title" className="fixed inset-0 z-[200] flex items-center justify-center bg-[var(--c-scrim)] backdrop-blur-sm p-4">
+      <form onSubmit={submit} className="w-full max-w-md glass-card rounded-xl p-6 space-y-4">
         <h2 id="terms-modal-title" className="text-xl font-extrabold text-white">Updated Terms of Service</h2>
         <p className="text-[13px] text-slate-300 leading-relaxed">
           We've added Terms of Service. They explain that your profile inputs and Caliber's recommendations may be used
           in anonymized form for research, without your name, email or free-text notes. Please review and accept to continue.
         </p>
-        <label className="flex items-start gap-2.5 text-[12.5px] text-slate-300 cursor-pointer">
+        <label className="flex items-start gap-2.5 text-[13px] text-slate-300 cursor-pointer">
           <input
             id="terms-modal-checkbox"
             type="checkbox"
@@ -49,7 +49,7 @@ export const TermsAcceptanceModal: React.FC<Props> = ({ onAccepted, onDecline })
             , including the anonymous use of my profile data for research.
           </span>
         </label>
-        {error && <div role="alert" className="p-3 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-300 text-[12.5px]">{error}</div>}
+        {error && <div role="alert" className="p-3 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-300 text-[13px]">{error}</div>}
         <div className="flex gap-2">
           <button
             id="terms-modal-accept"

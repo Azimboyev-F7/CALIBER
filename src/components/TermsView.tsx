@@ -44,12 +44,12 @@ const sections: { title: string; body: React.ReactNode }[] = [
 ];
 
 export const TermsView: React.FC = () => (
-  <div className="min-h-screen bg-[#0a0a0f] text-slate-200 px-4 py-10">
+  <div className="min-h-screen bg-[var(--c-bg)] text-slate-200 px-4 py-10">
     <div className="max-w-2xl mx-auto space-y-6">
-      <a href="/" className="text-[12.5px] text-indigo-400 hover:text-indigo-300 font-semibold">← Back to Caliber</a>
+      <a href="/" className="text-[13px] text-indigo-400 hover:text-indigo-300 font-semibold">← Back to Caliber</a>
       <div>
         <h1 className="text-3xl font-extrabold text-white">Terms of Service</h1>
-        <p className="text-xs text-slate-500 mt-1">Version {TERMS_VERSION}</p>
+        <p className="text-[13px] text-slate-500 mt-1">Version {TERMS_VERSION}</p>
       </div>
       {sections.map((s) => (
         <section key={s.title} className="space-y-1.5">

@@ -257,7 +257,7 @@ export const CollegeApplicationTimeline: React.FC<CollegeApplicationTimelineProp
   };
 
   const getTypeIcon = (type: TimelineMilestone['type'], category?: string) => {
-    if (type === 'decision') return 'celebration';
+    if (type === 'decision') return 'check_circle';
     if (type === 'financial') return 'payments';
     if (type === 'testing') return 'psychology_alt';
     if (type === 'essay') return 'edit_document';
@@ -293,7 +293,7 @@ export const CollegeApplicationTimeline: React.FC<CollegeApplicationTimelineProp
     if (days <= 45) {
       return {
         label: `⏳ ${days} Days Left`,
-        bg: 'bg-amber-500/20 text-amber-300 border-amber-500/40'
+        bg: 'bg-white/[0.03] text-amber-300 border-[var(--c-line-strong)]'
       };
     }
     if (days <= 90) {
@@ -309,11 +309,11 @@ export const CollegeApplicationTimeline: React.FC<CollegeApplicationTimelineProp
   };
 
   return (
-    <div className={`glass-card rounded-2xl p-5 md:p-6 border border-white/15 bg-gradient-to-br from-[#0e0e18] via-[#111122] to-[#0a0a12] shadow-[0_10px_35px_rgba(0,0,0,0.38)] flex flex-col gap-5 ${className}`}>
+    <div className={`glass-card rounded-xl p-5 md:p-6 border border-white/15 bg-[var(--c-surface)] flex flex-col gap-5 ${className}`}>
       {/* Top Header & Overview */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-white/10 pb-4">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-500 to-purple-600 flex items-center justify-center text-white shadow-lg shadow-indigo-500/25 shrink-0">
+          <div className="w-10 h-10 rounded-xl border border-[var(--c-line-strong)] text-slate-200 flex items-center justify-center shrink-0">
             <span className="material-symbols-outlined text-[22px]">calendar_clock</span>
           </div>
           <div>
@@ -321,11 +321,11 @@ export const CollegeApplicationTimeline: React.FC<CollegeApplicationTimelineProp
               <h3 className="text-[17px] md:text-[19px] font-bold text-white tracking-tight">
                 College Application Timeline
               </h3>
-              <span className="px-2.5 py-0.5 rounded-full text-[10.5px] font-extrabold uppercase tracking-wide bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+              <span className="px-2.5 py-0.5 rounded text-[12px] font-semibold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
                 {milestones.length} Milestones
               </span>
             </div>
-            <p className="text-[12.5px] text-slate-400">
+            <p className="text-[13px] text-slate-400">
               Real-time countdown relative to current date ({today.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}).
             </p>
           </div>
@@ -336,7 +336,7 @@ export const CollegeApplicationTimeline: React.FC<CollegeApplicationTimelineProp
           <div className="flex items-center bg-white/[0.04] p-0.5 rounded-xl border border-white/10">
             <button
               onClick={() => setViewMode('timeline')}
-              className={`px-2.5 py-1 rounded-lg text-[11.5px] font-semibold transition-all flex items-center gap-1 cursor-pointer ${
+              className={`px-2.5 py-1 rounded-lg text-[12.5px] font-semibold transition-all flex items-center gap-1 cursor-pointer ${
                 viewMode === 'timeline'
                   ? 'bg-indigo-600 text-white shadow-sm'
                   : 'text-slate-400 hover:text-white'
@@ -348,7 +348,7 @@ export const CollegeApplicationTimeline: React.FC<CollegeApplicationTimelineProp
             </button>
             <button
               onClick={() => setViewMode('cards')}
-              className={`px-2.5 py-1 rounded-lg text-[11.5px] font-semibold transition-all flex items-center gap-1 cursor-pointer ${
+              className={`px-2.5 py-1 rounded-lg text-[12.5px] font-semibold transition-all flex items-center gap-1 cursor-pointer ${
                 viewMode === 'cards'
                   ? 'bg-indigo-600 text-white shadow-sm'
                   : 'text-slate-400 hover:text-white'
@@ -362,7 +362,7 @@ export const CollegeApplicationTimeline: React.FC<CollegeApplicationTimelineProp
 
           <button
             onClick={() => setIsAddingCustom(true)}
-            className="glass-btn-secondary px-3 py-1.5 rounded-xl text-[12px] font-bold flex items-center gap-1 cursor-pointer hover:border-indigo-400/40 transition-colors"
+            className="glass-btn-secondary px-3 py-1.5 rounded-xl text-[13px] font-bold flex items-center gap-1 cursor-pointer hover:border-indigo-400/40 transition-colors"
           >
             <span className="material-symbols-outlined text-[15px]">add</span>
             <span>Add Milestone</span>
@@ -370,7 +370,7 @@ export const CollegeApplicationTimeline: React.FC<CollegeApplicationTimelineProp
 
           <button
             onClick={() => onNavigate('colleges')}
-            className="glass-btn-primary px-3 py-1.5 rounded-xl text-[12px] font-bold flex items-center gap-1 cursor-pointer shadow-md shadow-indigo-500/20"
+            className="glass-btn-primary px-3 py-1.5 rounded-xl text-[13px] font-bold flex items-center gap-1 cursor-pointer"
           >
             <span className="material-symbols-outlined text-[15px]">hub</span>
             <span>Colleges Hub</span>
@@ -380,7 +380,7 @@ export const CollegeApplicationTimeline: React.FC<CollegeApplicationTimelineProp
 
       {/* Next Priority Alert Banner */}
       {nextUrgentDeadline && (
-        <div className="p-3.5 md:p-4 rounded-xl bg-gradient-to-r from-indigo-950/40 via-purple-950/30 to-indigo-950/20 border border-indigo-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-inner">
+        <div className="p-3.5 md:p-4 rounded-xl bg-[var(--c-surface)] border border-indigo-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <div className="w-9 h-9 rounded-xl bg-indigo-500/20 border border-indigo-400/30 flex items-center justify-center shrink-0">
               <span className="material-symbols-outlined text-indigo-300 text-[20px]">
@@ -389,11 +389,11 @@ export const CollegeApplicationTimeline: React.FC<CollegeApplicationTimelineProp
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <span className="text-[10px] font-extrabold uppercase tracking-wider text-amber-300 flex items-center gap-1">
+                <span className="text-[12px] font-extrabold text-amber-300 flex items-center gap-1">
                   <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-ping"></span>
                   Next Critical Milestone
                 </span>
-                <span className="text-[11px] text-slate-400">• {nextUrgentDeadline.dateStr}</span>
+                <span className="text-[12.5px] text-slate-400">• {nextUrgentDeadline.dateStr}</span>
               </div>
               <h4 className="text-[14px] font-bold text-white">
                 {nextUrgentDeadline.title} <span className="text-indigo-300 font-medium">({nextUrgentDeadline.round})</span>
@@ -402,13 +402,13 @@ export const CollegeApplicationTimeline: React.FC<CollegeApplicationTimelineProp
           </div>
 
           <div className="flex items-center gap-2.5 shrink-0 self-start sm:self-auto">
-            <span className={`px-3 py-1 rounded-full text-[11px] font-extrabold border ${getUrgencyBadge(nextUrgentDeadline.daysRemaining, nextUrgentDeadline.status).bg}`}>
+            <span className={`px-3 py-1 rounded text-[12.5px] font-extrabold border ${getUrgencyBadge(nextUrgentDeadline.daysRemaining, nextUrgentDeadline.status).bg}`}>
               {getUrgencyBadge(nextUrgentDeadline.daysRemaining, nextUrgentDeadline.status).label}
             </span>
             {nextUrgentDeadline.collegeId ? (
               <button
                 onClick={() => onNavigate('colleges')}
-                className="px-3 py-1 glass-btn-secondary rounded-lg text-[11.5px] font-bold flex items-center gap-1 cursor-pointer"
+                className="px-3 py-1 glass-btn-secondary rounded-lg text-[12.5px] font-bold flex items-center gap-1 cursor-pointer"
               >
                 <span>View Requirements</span>
                 <span className="material-symbols-outlined text-[14px]">arrow_forward</span>
@@ -419,7 +419,7 @@ export const CollegeApplicationTimeline: React.FC<CollegeApplicationTimelineProp
       )}
 
       {/* Filter Tabs */}
-      <div className="flex items-center justify-between gap-2 overflow-x-auto pb-1 text-[11.5px] scrollbar-none">
+      <div className="flex items-center justify-between gap-2 overflow-x-auto pb-1 text-[12.5px] scrollbar-none">
         <div className="flex items-center gap-1.5">
           <button
             onClick={() => setFilter('all')}
@@ -500,7 +500,7 @@ export const CollegeApplicationTimeline: React.FC<CollegeApplicationTimelineProp
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div className="sm:col-span-2">
-                <label className="block text-[11px] font-semibold text-slate-300 mb-1">
+                <label className="block text-[12.5px] font-semibold text-slate-300 mb-1">
                   Milestone / Task Name
                 </label>
                 <input
@@ -514,7 +514,7 @@ export const CollegeApplicationTimeline: React.FC<CollegeApplicationTimelineProp
               </div>
 
               <div>
-                <label className="block text-[11px] font-semibold text-slate-300 mb-1">
+                <label className="block text-[12.5px] font-semibold text-slate-300 mb-1">
                   Target Deadline Date
                 </label>
                 <input
@@ -530,16 +530,16 @@ export const CollegeApplicationTimeline: React.FC<CollegeApplicationTimelineProp
 
             <div className="flex items-center justify-between pt-1">
               <div className="flex items-center gap-2">
-                <label className="text-[11px] text-slate-400 font-semibold">Category:</label>
+                <label className="text-[12.5px] text-slate-400 font-semibold">Category:</label>
                 <select
                   value={customType}
                   onChange={(e) => setCustomType(e.target.value as any)}
-                  className="px-2 py-1 rounded-md bg-white/5 border border-white/15 text-[12px] text-slate-200 focus:outline-none"
+                  className="px-2 py-1 rounded-md bg-white/5 border border-white/15 text-[13px] text-slate-200 focus:outline-none"
                 >
-                  <option value="essay" className="bg-[#111122]">Essay &amp; Writing</option>
-                  <option value="financial" className="bg-[#111122]">Financial Aid (FAFSA/CSS)</option>
-                  <option value="testing" className="bg-[#111122]">Testing &amp; Scores</option>
-                  <option value="college_deadline" className="bg-[#111122]">College Submission</option>
+                  <option value="essay" className="bg-[var(--c-surface)]">Essay &amp; Writing</option>
+                  <option value="financial" className="bg-[var(--c-surface)]">Financial Aid (FAFSA/CSS)</option>
+                  <option value="testing" className="bg-[var(--c-surface)]">Testing &amp; Scores</option>
+                  <option value="college_deadline" className="bg-[var(--c-surface)]">College Submission</option>
                 </select>
               </div>
 
@@ -547,13 +547,13 @@ export const CollegeApplicationTimeline: React.FC<CollegeApplicationTimelineProp
                 <button
                   type="button"
                   onClick={() => setIsAddingCustom(false)}
-                  className="px-3 py-1.5 rounded-lg text-[12px] font-semibold text-slate-400 hover:text-white"
+                  className="px-3 py-1.5 rounded-lg text-[13px] font-semibold text-slate-400 hover:text-white"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="glass-btn-primary px-4 py-1.5 rounded-lg text-[12px] font-bold"
+                  className="glass-btn-primary px-4 py-1.5 rounded-lg text-[13px] font-bold"
                 >
                   Save Milestone
                 </button>
@@ -568,8 +568,8 @@ export const CollegeApplicationTimeline: React.FC<CollegeApplicationTimelineProp
         <div className="relative pl-6 md:pl-8 border-l-2 border-indigo-500/25 space-y-5 my-2">
           {/* Today Indicator Line */}
           <div className="relative flex items-center gap-2 -ml-[31px] md:-ml-[39px] mb-6">
-            <div className="w-4 h-4 rounded-full bg-indigo-400 border-4 border-[#0c0c14] shadow-[0_0_10px_rgba(129,140,248,0.9)] animate-pulse"></div>
-            <div className="px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-500/40 text-[11px] font-bold text-indigo-300 flex items-center gap-1.5 backdrop-blur-md shadow-sm">
+            <div className="w-4 h-4 rounded-full bg-indigo-400 border-4 border-[var(--c-bg)] animate-pulse"></div>
+            <div className="px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-500/40 text-[12.5px] font-bold text-indigo-300 flex items-center gap-1.5 backdrop-blur-md shadow-sm">
               <span className="w-1.5 h-1.5 rounded-full bg-indigo-400"></span>
               <span>Current Date: {today.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</span>
             </div>
@@ -592,14 +592,14 @@ export const CollegeApplicationTimeline: React.FC<CollegeApplicationTimelineProp
                   animate={{ opacity: 1, x: 0 }}
                   className={`relative group p-4 rounded-xl border transition-all cursor-pointer ${
                     isSelected
-                      ? 'bg-white/[0.08] border-indigo-400/50 shadow-lg shadow-indigo-500/10'
+                      ? 'bg-white/[0.08] border-indigo-400/50 shadow-lg'
                       : 'bg-white/[0.03] hover:bg-white/[0.06] border-white/10 hover:border-white/20'
                   }`}
                   onClick={() => setSelectedMilestoneId(isSelected ? null : item.id)}
                 >
                   {/* Timeline Dot Node */}
                   <div
-                    className={`absolute -left-[31px] md:-left-[39px] top-5 w-3.5 h-3.5 rounded-full border-2 border-[#0e0e18] shadow-sm transition-transform group-hover:scale-125 ${
+                    className={`absolute -left-[31px] md:-left-[39px] top-5 w-3.5 h-3.5 rounded-full border-2 border-[var(--c-surface)] shadow-sm transition-transform group-hover:scale-125 ${
                       item.status === 'submitted' || item.status === 'accepted'
                         ? 'bg-emerald-400'
                         : item.daysRemaining <= 14
@@ -632,12 +632,12 @@ export const CollegeApplicationTimeline: React.FC<CollegeApplicationTimelineProp
                             {item.title}
                           </h4>
                           {item.round && (
-                            <span className="text-[11.5px] text-slate-400 font-medium">
+                            <span className="text-[12.5px] text-slate-400 font-medium">
                               • {item.round}
                             </span>
                           )}
                           {item.category && item.category !== 'general' && (
-                            <span className={`px-2 py-0.2 rounded-full text-[9.5px] font-extrabold uppercase ${
+                            <span className={`px-2 py-0.2 rounded text-[12px] font-semibold ${
                               item.category === 'reach' ? 'bg-rose-500/20 text-rose-300' :
                               item.category === 'target' ? 'bg-indigo-500/20 text-indigo-300' : 'bg-emerald-500/20 text-emerald-300'
                             }`}>
@@ -646,7 +646,7 @@ export const CollegeApplicationTimeline: React.FC<CollegeApplicationTimelineProp
                           )}
                         </div>
 
-                        <p className="text-[12px] text-slate-300 mt-0.5 line-clamp-1">
+                        <p className="text-[13px] text-slate-300 mt-0.5 line-clamp-1">
                           {item.description}
                         </p>
                       </div>
@@ -654,15 +654,15 @@ export const CollegeApplicationTimeline: React.FC<CollegeApplicationTimelineProp
 
                     <div className="flex items-center gap-2.5 shrink-0 self-end sm:self-auto">
                       <div className="text-right">
-                        <span className="text-[12.5px] font-bold text-white block">
+                        <span className="text-[13px] font-bold text-white block">
                           {item.dateStr}
                         </span>
-                        <span className="text-[10px] text-slate-400 block">
+                        <span className="text-[12px] text-slate-400 block">
                           {item.calculatedDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
                         </span>
                       </div>
 
-                      <span className={`px-2.5 py-1 rounded-full text-[10.5px] font-extrabold border ${urgency.bg}`}>
+                      <span className={`px-2.5 py-1 rounded text-[12px] font-extrabold border ${urgency.bg}`}>
                         {urgency.label}
                       </span>
                     </div>
@@ -675,7 +675,7 @@ export const CollegeApplicationTimeline: React.FC<CollegeApplicationTimelineProp
                         initial={{ opacity: 0, height: 0 }}
                         animate={{ opacity: 1, height: 'auto' }}
                         exit={{ opacity: 0, height: 0 }}
-                        className="mt-3 pt-3 border-t border-white/10 flex flex-col gap-2.5 text-[12px]"
+                        className="mt-3 pt-3 border-t border-white/10 flex flex-col gap-2.5 text-[13px]"
                       >
                         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-slate-300">
                           <div>
@@ -711,7 +711,7 @@ export const CollegeApplicationTimeline: React.FC<CollegeApplicationTimelineProp
 
                         {item.checklistTotal !== undefined && item.checklistTotal > 0 && (
                           <div className="bg-white/5 p-2 rounded-lg flex items-center justify-between gap-3">
-                            <span className="text-[11px] text-slate-400">
+                            <span className="text-[12.5px] text-slate-400">
                               Application Checklist: <strong>{item.checklistCompleted} / {item.checklistTotal}</strong> requirements completed
                             </span>
                             <div className="w-28 h-1.5 bg-white/10 rounded-full overflow-hidden">
@@ -748,13 +748,13 @@ export const CollegeApplicationTimeline: React.FC<CollegeApplicationTimelineProp
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-2">
-                    <span className="text-[11px] font-bold text-slate-400 flex items-center gap-1">
+                    <span className="text-[12.5px] font-bold text-slate-400 flex items-center gap-1">
                       <span className="material-symbols-outlined text-[14px] text-indigo-400">
                         {getTypeIcon(item.type, item.category)}
                       </span>
                       {item.round || 'Deadline'}
                     </span>
-                    <span className={`px-2 py-0.5 rounded-full text-[10px] font-extrabold border ${urgency.bg}`}>
+                    <span className={`px-2 py-0.5 rounded text-[12px] font-extrabold border ${urgency.bg}`}>
                       {urgency.label}
                     </span>
                   </div>
@@ -762,12 +762,12 @@ export const CollegeApplicationTimeline: React.FC<CollegeApplicationTimelineProp
                   <h4 className="text-[14.5px] font-bold text-white line-clamp-1 mb-1">
                     {item.title}
                   </h4>
-                  <p className="text-[12px] text-slate-400 line-clamp-2 leading-relaxed">
+                  <p className="text-[13px] text-slate-400 line-clamp-2 leading-relaxed">
                     {item.description}
                   </p>
                 </div>
 
-                <div className="pt-3 border-t border-white/5 flex items-center justify-between text-[11.5px]">
+                <div className="pt-3 border-t border-white/5 flex items-center justify-between text-[12.5px]">
                   <div className="font-semibold text-indigo-300 flex items-center gap-1">
                     <span className="material-symbols-outlined text-[14px]">event</span>
                     <span>{item.dateStr}</span>

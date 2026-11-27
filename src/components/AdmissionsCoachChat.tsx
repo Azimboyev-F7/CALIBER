@@ -68,19 +68,19 @@ export const AdmissionsCoachChat: React.FC<AdmissionsCoachChatProps> = ({
   };
 
   return (
-    <div className="glass-panel rounded-2xl border border-white/15 overflow-hidden flex flex-col shadow-[0_10px_35px_rgba(0,0,0,0.4)]">
+    <div className="glass-panel rounded-xl border border-white/15 overflow-hidden flex flex-col">
       {/* Header */}
       <div className="px-4 py-3 border-b border-white/10 flex items-center justify-between bg-white/[0.02] backdrop-blur-md">
         <div className="flex items-center gap-2.5">
           <div className="relative">
-            <div className="w-6 h-6 rounded-lg bg-gradient-to-tr from-indigo-600 via-purple-600 to-amber-500 p-0.5 flex items-center justify-center shadow-md">
-              <div className="w-full h-full bg-[#0a0a0f] rounded-[6px] flex items-center justify-center">
+            <div className="w-6 h-6 rounded-lg border border-[var(--c-line-strong)] text-slate-200 p-0.5 flex items-center justify-center">
+              <div className="w-full h-full bg-[var(--c-bg)] rounded-[6px] flex items-center justify-center">
                 <span className="material-symbols-outlined text-indigo-300 text-[13px]">
                   psychology
                 </span>
               </div>
             </div>
-            <span className="absolute -bottom-0.5 -right-0.5 w-2 h-2 bg-emerald-400 border border-[#0a0a0f] rounded-full animate-pulse"></span>
+            <span className="absolute -bottom-0.5 -right-0.5 w-2 h-2 bg-emerald-400 border border-[var(--c-bg)] rounded-full animate-pulse"></span>
           </div>
 
           <div>
@@ -88,12 +88,12 @@ export const AdmissionsCoachChat: React.FC<AdmissionsCoachChatProps> = ({
               <h3 className="text-[13px] font-bold text-white tracking-tight">
                 Admission coach
               </h3>
-              <span className="text-[9.5px] font-semibold text-emerald-300 bg-emerald-500/15 border border-emerald-500/30 px-1.5 py-0.2 rounded-full flex items-center gap-1">
+              <span className="text-[12px] font-semibold text-emerald-300 bg-emerald-500/15 border border-emerald-500/30 px-1.5 py-0.2 rounded flex items-center gap-1">
                 <span className="w-1 h-1 rounded-full bg-emerald-400"></span>
                 Active Advisor
               </span>
             </div>
-            <p className="text-[11px] text-slate-400">
+            <p className="text-[12.5px] text-slate-400">
               Direct, expert admissions strategy grounded in your evaluated data
             </p>
           </div>
@@ -103,7 +103,7 @@ export const AdmissionsCoachChat: React.FC<AdmissionsCoachChatProps> = ({
           <button
             onClick={clearChat}
             title="Reset Chat Session"
-            className="p-1.5 text-slate-400 hover:text-white hover:bg-white/5 rounded-lg transition-colors cursor-pointer text-[12px] flex items-center gap-1"
+            className="p-1.5 text-slate-400 hover:text-white hover:bg-white/5 rounded-lg transition-colors cursor-pointer text-[13px] flex items-center gap-1"
           >
             <span className="material-symbols-outlined text-[16px]">restart_alt</span>
             <span className="hidden sm:inline">Reset</span>
@@ -112,25 +112,25 @@ export const AdmissionsCoachChat: React.FC<AdmissionsCoachChatProps> = ({
       </div>
 
       {/* Weakness & Vulnerability Quick Actions Bar */}
-      <div className="border-b border-white/10 bg-gradient-to-r from-rose-950/20 via-[#0a0a0f] to-indigo-950/20 p-3 space-y-2">
+      <div className="border-b border-white/10 bg-[var(--c-surface)] p-3 space-y-2">
         <div className="flex items-center justify-between gap-2 flex-wrap">
           <div className="flex items-center gap-1.5">
             <button
               onClick={() => setActiveTab('weaknesses')}
-              className={`px-3 py-1 rounded-lg text-[11.5px] font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
+              className={`px-3 py-1 rounded-lg text-[12.5px] font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
                 activeTab === 'weaknesses'
-                  ? 'bg-rose-500/25 text-rose-200 border border-rose-500/50 shadow-[0_0_12px_rgba(244,63,94,0.3)]'
+                  ? 'bg-rose-500/25 text-rose-200 border border-rose-500/50'
                   : 'text-slate-400 hover:text-slate-200 hover:bg-white/5 border border-transparent'
               }`}
             >
               <span className="w-2 h-2 rounded-full bg-rose-500"></span>
-              <span>⚠️ Critical Red Flags ({gapsList.length})</span>
+              <span>Critical Red Flags ({gapsList.length})</span>
             </button>
             <button
               onClick={() => setActiveTab('strategy')}
-              className={`px-3 py-1 rounded-lg text-[11.5px] font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
+              className={`px-3 py-1 rounded-lg text-[12.5px] font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
                 activeTab === 'strategy'
-                  ? 'bg-indigo-500/25 text-indigo-200 border border-indigo-500/50 shadow-[0_0_12px_rgba(99,102,241,0.3)]'
+                  ? 'bg-indigo-500/25 text-indigo-200 border border-indigo-500/50'
                   : 'text-slate-400 hover:text-slate-200 hover:bg-white/5 border border-transparent'
               }`}
             >
@@ -139,7 +139,7 @@ export const AdmissionsCoachChat: React.FC<AdmissionsCoachChatProps> = ({
             </button>
           </div>
 
-          <span className="text-[10.5px] text-rose-300 font-semibold hidden md:inline flex items-center gap-1">
+          <span className="text-[12px] text-rose-300 font-semibold hidden md:inline flex items-center gap-1">
             <span className="material-symbols-outlined text-[13px]">shield_with_heart</span>
             Background session preserved across all tabs
           </span>
@@ -148,8 +148,8 @@ export const AdmissionsCoachChat: React.FC<AdmissionsCoachChatProps> = ({
         {/* Tab Content: Weakness Action Pills */}
         {activeTab === 'weaknesses' ? (
           <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pt-1 pb-0.5">
-            <span className="text-[10px] uppercase font-bold text-rose-400 shrink-0 flex items-center gap-1 bg-rose-500/10 px-2 py-1 rounded border border-rose-500/20">
-              <span className="material-symbols-outlined text-[12px]">error</span>
+            <span className="text-[12px] font-bold text-rose-400 shrink-0 flex items-center gap-1 bg-rose-500/10 px-2 py-1 rounded border border-rose-500/20">
+              <span className="material-symbols-outlined text-[13px]">error</span>
               Fix Vulnerability:
             </span>
             {gapsList.map((gap, idx) => (
@@ -164,11 +164,11 @@ export const AdmissionsCoachChat: React.FC<AdmissionsCoachChatProps> = ({
                 }
                 disabled={isLoading}
                 title={`Discuss: ${gap.title}`}
-                className="shrink-0 max-w-[280px] truncate px-3 py-1.5 rounded-lg text-[11px] text-rose-200 bg-rose-500/15 hover:bg-rose-500/30 border border-rose-500/40 hover:border-rose-400 transition-all cursor-pointer disabled:opacity-50 font-medium flex items-center gap-1.5 shadow-sm"
+                className="shrink-0 max-w-[280px] truncate px-3 py-1.5 rounded-lg text-[12.5px] text-rose-200 bg-rose-500/15 hover:bg-rose-500/30 border border-rose-500/40 hover:border-rose-400 transition-all cursor-pointer disabled:opacity-50 font-medium flex items-center gap-1.5 shadow-sm"
               >
                 <span className="w-1.5 h-1.5 rounded-full bg-rose-400 shrink-0"></span>
                 <span className="truncate">{gap.title}</span>
-                <span className="material-symbols-outlined text-[12px] opacity-70 shrink-0">arrow_forward</span>
+                <span className="material-symbols-outlined text-[13px] opacity-70 shrink-0">arrow_forward</span>
               </button>
             ))}
 
@@ -182,9 +182,9 @@ export const AdmissionsCoachChat: React.FC<AdmissionsCoachChatProps> = ({
                   )
                 }
                 disabled={isLoading}
-                className="shrink-0 px-3 py-1.5 rounded-lg text-[11px] text-amber-200 bg-amber-500/15 hover:bg-amber-500/30 border border-amber-500/40 transition-all cursor-pointer disabled:opacity-50 font-medium flex items-center gap-1"
+                className="shrink-0 px-3 py-1.5 rounded-lg text-[12.5px] text-amber-200 bg-white/[0.03] hover:bg-amber-500/30 border border-[var(--c-line-strong)] transition-all cursor-pointer disabled:opacity-50 font-medium flex items-center gap-1"
               >
-                <span className="material-symbols-outlined text-[12px] text-amber-400">priority_high</span>
+                <span className="material-symbols-outlined text-[13px] text-amber-400">priority_high</span>
                 <span>Execute Priority Plan</span>
               </button>
             )}
@@ -196,7 +196,7 @@ export const AdmissionsCoachChat: React.FC<AdmissionsCoachChatProps> = ({
                 key={idx}
                 onClick={() => sendMessage(prompt, userProfile, analysis)}
                 disabled={isLoading}
-                className="shrink-0 px-2.5 py-1 rounded-lg text-[11px] text-slate-300 bg-white/[0.04] hover:bg-indigo-500/20 hover:text-indigo-200 border border-white/10 hover:border-indigo-500/40 transition-all cursor-pointer disabled:opacity-50"
+                className="shrink-0 px-2.5 py-1 rounded-lg text-[12.5px] text-slate-300 bg-white/[0.04] hover:bg-indigo-500/20 hover:text-indigo-200 border border-white/10 hover:border-indigo-500/40 transition-all cursor-pointer disabled:opacity-50"
               >
                 {prompt}
               </button>
@@ -206,7 +206,7 @@ export const AdmissionsCoachChat: React.FC<AdmissionsCoachChatProps> = ({
       </div>
 
       {/* Message History */}
-      <div className="p-4 md:p-5 flex-1 min-h-[300px] max-h-[440px] overflow-y-auto space-y-3.5 bg-black/20">
+      <div className="p-4 md:p-5 flex-1 min-h-[300px] max-h-[440px] overflow-y-auto space-y-3.5 bg-[var(--c-bg)]">
         {messages.map((msg) => {
           const isCoach = msg.sender === 'coach';
           return (
@@ -216,15 +216,15 @@ export const AdmissionsCoachChat: React.FC<AdmissionsCoachChatProps> = ({
             >
               {isCoach && (
                 <div className="w-5 h-5 rounded-md bg-indigo-500/20 border border-indigo-500/40 flex items-center justify-center shrink-0 mt-0.5 text-indigo-300 shadow-sm">
-                  <span className="material-symbols-outlined text-[12px]">school</span>
+                  <span className="material-symbols-outlined text-[13px]">school</span>
                 </div>
               )}
 
               <div
-                className={`max-w-[88%] md:max-w-[80%] rounded-2xl px-4 py-3 text-[14px] leading-relaxed relative group ${
+                className={`max-w-[88%] md:max-w-[80%] rounded-xl px-4 py-3 text-[14px] leading-relaxed relative group ${
                   isCoach
                     ? 'bg-white/[0.05] border border-white/10 text-slate-200 backdrop-blur-md shadow-md'
-                    : 'bg-gradient-to-r from-indigo-600/80 to-purple-600/80 border border-indigo-400/30 text-white font-medium shadow-[0_4px_15px_rgba(99,102,241,0.25)]'
+                    : 'bg-white/[0.04] border border-indigo-400/30 text-white font-medium'
                 }`}
               >
                 {isCoach ? (
@@ -236,7 +236,7 @@ export const AdmissionsCoachChat: React.FC<AdmissionsCoachChatProps> = ({
                   <p className="whitespace-pre-wrap text-[14px]">{msg.text}</p>
                 )}
 
-                <div className="flex items-center justify-between gap-3 mt-1 pt-1 border-t border-white/5 text-[10.5px] text-slate-400">
+                <div className="flex items-center justify-between gap-3 mt-1 pt-1 border-t border-white/5 text-[12px] text-slate-400">
                   <span>{msg.timestamp}</span>
                   {isCoach && (
                     <button
@@ -266,13 +266,13 @@ export const AdmissionsCoachChat: React.FC<AdmissionsCoachChatProps> = ({
             <div className="w-7 h-7 rounded-lg bg-indigo-500/20 border border-indigo-500/40 flex items-center justify-center shrink-0 mt-0.5 text-indigo-300 animate-pulse">
               <span className="material-symbols-outlined text-[15px]">school</span>
             </div>
-            <div className="bg-white/[0.05] border border-white/10 rounded-2xl px-4 py-3 text-slate-300 text-[12.5px] flex items-center gap-2 shadow-md">
+            <div className="bg-white/[0.05] border border-white/10 rounded-xl px-4 py-3 text-slate-300 text-[13px] flex items-center gap-2">
               <div className="flex gap-1.5">
                 <span className="w-2 h-2 rounded-full bg-indigo-400 animate-bounce" style={{ animationDelay: '0ms' }}></span>
                 <span className="w-2 h-2 rounded-full bg-purple-400 animate-bounce" style={{ animationDelay: '150ms' }}></span>
                 <span className="w-2 h-2 rounded-full bg-amber-400 animate-bounce" style={{ animationDelay: '300ms' }}></span>
               </div>
-              <span className="text-slate-400 text-[11.5px] ml-1 font-medium">Admissions Coach evaluating in background...</span>
+              <span className="text-slate-400 text-[12.5px] ml-1 font-medium">Admissions Coach evaluating in background...</span>
             </div>
           </div>
         )}
@@ -304,14 +304,14 @@ export const AdmissionsCoachChat: React.FC<AdmissionsCoachChatProps> = ({
           <button
             type="submit"
             disabled={!activePrompt.trim() || isLoading}
-            className="glass-btn-primary px-3.5 py-2.5 rounded-xl text-[12.5px] font-bold flex items-center justify-center gap-1 shrink-0 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-all h-[39px]"
+            className="glass-btn-primary px-3.5 py-2.5 rounded-xl text-[13px] font-bold flex items-center justify-center gap-1 shrink-0 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-all h-[39px]"
           >
             <span className="material-symbols-outlined text-[16px]">send</span>
             <span className="hidden sm:inline">Ask Coach</span>
           </button>
         </form>
-        <p className="text-[10px] text-slate-400 text-center mt-1.5">
-          Press <kbd className="bg-white/10 px-1 py-0.5 rounded text-[9.5px]">Enter</kbd> to send, <kbd className="bg-white/10 px-1 py-0.5 rounded text-[9.5px]">Shift + Enter</kbd> for a new line.
+        <p className="text-[12px] text-slate-400 text-center mt-1.5">
+          Press <kbd className="bg-white/10 px-1 py-0.5 rounded text-[12px]">Enter</kbd> to send, <kbd className="bg-white/10 px-1 py-0.5 rounded text-[12px]">Shift + Enter</kbd> for a new line.
         </p>
       </div>
     </div>

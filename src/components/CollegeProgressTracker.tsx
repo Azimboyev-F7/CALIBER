@@ -64,7 +64,7 @@ const STATUS_CONFIG: Record<
   in_progress: {
     label: 'Drafting / In Progress',
     icon: 'edit_note',
-    badgeClass: 'bg-amber-500/15 text-amber-300 border-amber-500/30',
+    badgeClass: 'bg-white/[0.03] text-amber-300 border-[var(--c-line-strong)]',
     dotColor: 'bg-amber-400'
   },
   ready: {
@@ -322,14 +322,14 @@ export const CollegeProgressTracker: React.FC<CollegeProgressTrackerProps> = ({
   return (
     <div className="space-y-5">
       {/* Top Application Status Summary Dashboard */}
-      <div className="glass-card rounded-2xl p-5 md:p-6 border border-white/15 bg-gradient-to-br from-indigo-950/40 via-[#10101a] to-[#0a0a0f] shadow-[0_8px_32px_0_rgba(0,0,0,0.36)] space-y-5">
+      <div className="glass-card rounded-xl p-5 md:p-6 border border-white/15 bg-[var(--c-surface)] space-y-5">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-white/10 pb-4">
           <div>
             <div className="flex items-center gap-2 mb-1">
-              <span className="px-2.5 py-0.5 rounded-full text-[10.5px] font-bold uppercase tracking-wider bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+              <span className="px-2.5 py-0.5 rounded text-[12px] font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
                 Application Status Hub
               </span>
-              <span className="text-[12px] text-slate-400">
+              <span className="text-[13px] text-slate-400">
                 {colleges.length} Total Dream Institutions
               </span>
             </div>
@@ -349,7 +349,7 @@ export const CollegeProgressTracker: React.FC<CollegeProgressTrackerProps> = ({
             <div className="relative">
               <button
                 onClick={() => setShowPresetsDropdown(!showPresetsDropdown)}
-                className="glass-btn-secondary px-3.5 py-2 rounded-xl text-[12.5px] font-semibold flex items-center gap-1.5 cursor-pointer shadow-sm"
+                className="glass-btn-secondary px-3.5 py-2 rounded-xl text-[13px] font-semibold flex items-center gap-1.5 cursor-pointer"
               >
                 <span className="material-symbols-outlined text-[16px] text-indigo-400">add_circle</span>
                 <span>Quick Add T20/T50</span>
@@ -358,14 +358,14 @@ export const CollegeProgressTracker: React.FC<CollegeProgressTrackerProps> = ({
 
               {/* Presets Dropdown */}
               {showPresetsDropdown && (
-                <div className="absolute right-0 top-full mt-2 w-72 max-h-80 overflow-y-auto bg-[#101018] border border-white/20 rounded-xl shadow-2xl p-2 z-50 animate-fade-in backdrop-blur-xl">
+                <div className="absolute right-0 top-full mt-2 w-72 max-h-80 overflow-y-auto bg-[var(--c-surface)] border border-white/20 rounded-xl shadow-2xl p-2 z-50 animate-fade-in backdrop-blur-xl">
                   <div className="p-2 border-b border-white/10 mb-1">
                     <input
                       type="text"
                       placeholder="Search universities..."
                       value={presetSearch}
                       onChange={(e) => setPresetSearch(e.target.value)}
-                      className="input-minimal w-full px-2.5 py-1.5 text-[12px]"
+                      className="input-minimal w-full px-2.5 py-1.5 text-[13px]"
                       autoFocus
                     />
                   </div>
@@ -376,7 +376,7 @@ export const CollegeProgressTracker: React.FC<CollegeProgressTrackerProps> = ({
                         <div
                           key={p.name}
                           onClick={() => !isAdded && handleAddPresetSchool(p)}
-                          className={`p-2 rounded-lg flex items-center justify-between text-[12px] transition-all ${
+                          className={`p-2 rounded-lg flex items-center justify-between text-[13px] transition-all ${
                             isAdded
                               ? 'opacity-40 cursor-not-allowed bg-white/[0.02]'
                               : 'hover:bg-white/[0.08] cursor-pointer text-white'
@@ -384,9 +384,9 @@ export const CollegeProgressTracker: React.FC<CollegeProgressTrackerProps> = ({
                         >
                           <div>
                             <div className="font-semibold">{p.name}</div>
-                            <div className="text-[10px] text-slate-400">{p.location} • {p.acceptanceRate}</div>
+                            <div className="text-[12px] text-slate-400">{p.location} • {p.acceptanceRate}</div>
                           </div>
-                          <span className={`text-[9.5px] font-extrabold uppercase px-1.5 py-0.5 rounded border ${
+                          <span className={`text-[12px] font-semibold px-1.5 py-0.5 rounded border ${
                             p.category === 'reach' ? 'bg-rose-500/20 text-rose-300 border-rose-500/30' :
                             p.category === 'target' ? 'bg-indigo-500/20 text-indigo-300 border-indigo-500/30' :
                             'bg-emerald-500/20 text-emerald-300 border-emerald-500/30'
@@ -403,7 +403,7 @@ export const CollegeProgressTracker: React.FC<CollegeProgressTrackerProps> = ({
 
             <button
               onClick={() => setIsAddingCustom(!isAddingCustom)}
-              className="glass-btn-primary px-3.5 py-2 rounded-xl text-[12.5px] font-bold flex items-center gap-1.5 cursor-pointer shadow-md shadow-indigo-500/25"
+              className="glass-btn-primary px-3.5 py-2 rounded-xl text-[13px] font-bold flex items-center gap-1.5 cursor-pointer"
             >
               <span className="material-symbols-outlined text-[16px]">add</span>
               <span>Custom School</span>
@@ -416,7 +416,7 @@ export const CollegeProgressTracker: React.FC<CollegeProgressTrackerProps> = ({
           {/* Overall Completion Progress */}
           <div className="md:col-span-6 bg-white/[0.03] p-4 rounded-xl border border-white/10 space-y-3">
             <div className="flex items-center justify-between">
-              <span className="text-[12px] font-bold text-slate-300 flex items-center gap-1.5 uppercase tracking-wider">
+              <span className="text-[13px] font-bold text-slate-300 flex items-center gap-1.5 uppercase tracking-wider">
                 <span className="material-symbols-outlined text-indigo-400 text-[16px]">trending_up</span>
                 Application Cycle Progress
               </span>
@@ -428,19 +428,19 @@ export const CollegeProgressTracker: React.FC<CollegeProgressTrackerProps> = ({
             {/* Visual Multi-Segment Progress Bar */}
             <div className="h-3 w-full bg-white/10 rounded-full overflow-hidden flex">
               <div
-                className="h-full bg-gradient-to-r from-emerald-400 to-emerald-500 transition-all duration-700"
+                className="h-full bg-emerald-400 transition-all duration-700"
                 style={{ width: `${colleges.length > 0 ? (submittedOrAcceptedCount / colleges.length) * 100 : 0}%` }}
                 title={`Submitted/Accepted: ${submittedOrAcceptedCount}`}
               ></div>
               <div
-                className="h-full bg-gradient-to-r from-amber-400 to-amber-500 transition-all duration-700"
+                className="h-full bg-amber-400 transition-all duration-700"
                 style={{ width: `${colleges.length > 0 ? (inProgressCount / colleges.length) * 100 : 0}%` }}
                 title={`In Progress: ${inProgressCount}`}
               ></div>
             </div>
 
             {/* Legend Counts */}
-            <div className="flex flex-wrap items-center justify-between text-[11.5px] text-slate-300 pt-1">
+            <div className="flex flex-wrap items-center justify-between text-[12.5px] text-slate-300 pt-1">
               <div className="flex items-center gap-1.5">
                 <span className="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
                 <span>Submitted / Admitted ({submittedOrAcceptedCount})</span>
@@ -459,36 +459,36 @@ export const CollegeProgressTracker: React.FC<CollegeProgressTrackerProps> = ({
           {/* Tier Balance Breakdown */}
           <div className="md:col-span-6 bg-white/[0.03] p-4 rounded-xl border border-white/10 flex flex-col justify-between space-y-2">
             <div className="flex items-center justify-between">
-              <span className="text-[12px] font-bold text-slate-300 flex items-center gap-1.5 uppercase tracking-wider">
+              <span className="text-[13px] font-bold text-slate-300 flex items-center gap-1.5 uppercase tracking-wider">
                 <span className="material-symbols-outlined text-purple-400 text-[16px]">balance</span>
                 Admissions Tier Distribution
               </span>
-              <span className={`text-[11px] font-bold ${advisory.color}`}>
+              <span className={`text-[12.5px] font-bold ${advisory.color}`}>
                 {advisory.title}
               </span>
             </div>
 
             <div className="grid grid-cols-3 gap-2 py-1">
               <div className="p-2 rounded-lg bg-rose-500/10 border border-rose-500/25 flex flex-col items-center justify-center text-center">
-                <span className="text-[10.5px] font-bold text-rose-300 uppercase tracking-wider">Reach</span>
+                <span className="text-[12px] font-bold text-rose-300">Reach</span>
                 <span className="text-[18px] font-extrabold text-white">{reachColleges.length}</span>
-                <span className="text-[9.5px] text-slate-400">&lt; 15% Admit</span>
+                <span className="text-[12px] text-slate-400">&lt; 15% Admit</span>
               </div>
 
               <div className="p-2 rounded-lg bg-indigo-500/10 border border-indigo-500/25 flex flex-col items-center justify-center text-center">
-                <span className="text-[10.5px] font-bold text-indigo-300 uppercase tracking-wider">Target</span>
+                <span className="text-[12px] font-bold text-indigo-300">Target</span>
                 <span className="text-[18px] font-extrabold text-white">{targetColleges.length}</span>
-                <span className="text-[9.5px] text-slate-400">15% - 40%</span>
+                <span className="text-[12px] text-slate-400">15% - 40%</span>
               </div>
 
               <div className="p-2 rounded-lg bg-emerald-500/10 border border-emerald-500/25 flex flex-col items-center justify-center text-center">
-                <span className="text-[10.5px] font-bold text-emerald-300 uppercase tracking-wider">Safety</span>
+                <span className="text-[12px] font-bold text-emerald-300">Safety</span>
                 <span className="text-[18px] font-extrabold text-white">{safetyColleges.length}</span>
-                <span className="text-[9.5px] text-slate-400">&gt; 40% Admit</span>
+                <span className="text-[12px] text-slate-400">&gt; 40% Admit</span>
               </div>
             </div>
 
-            <p className="text-[11px] text-slate-400 italic leading-tight">
+            <p className="text-[12.5px] text-slate-400 italic leading-tight">
               Tip: {advisory.tip}
             </p>
           </div>
@@ -505,7 +505,7 @@ export const CollegeProgressTracker: React.FC<CollegeProgressTrackerProps> = ({
               <button
                 type="button"
                 onClick={() => setIsAddingCustom(false)}
-                className="text-slate-400 hover:text-white text-[12px] cursor-pointer"
+                className="text-slate-400 hover:text-white text-[13px] cursor-pointer"
               >
                 Cancel
               </button>
@@ -513,23 +513,23 @@ export const CollegeProgressTracker: React.FC<CollegeProgressTrackerProps> = ({
 
             <div className="grid grid-cols-1 sm:grid-cols-12 gap-3">
               <div className="sm:col-span-5">
-                <label className="block text-[11px] text-slate-300 mb-1 font-medium">Institution Name</label>
+                <label className="block text-[12.5px] text-slate-300 mb-1 font-medium">Institution Name</label>
                 <input
                   type="text"
                   placeholder="e.g. Northwestern University"
                   value={newSchoolName}
                   onChange={(e) => setNewSchoolName(e.target.value)}
-                  className="input-minimal w-full px-3 py-1.5 text-[12.5px]"
+                  className="input-minimal w-full px-3 py-1.5 text-[13px]"
                   required
                 />
               </div>
 
               <div className="sm:col-span-3">
-                <label className="block text-[11px] text-slate-300 mb-1 font-medium">Admissions Category</label>
+                <label className="block text-[12.5px] text-slate-300 mb-1 font-medium">Admissions Category</label>
                 <select
                   value={newSchoolCategory}
                   onChange={(e) => setNewSchoolCategory(e.target.value as CollegeCategory)}
-                  className="input-minimal w-full px-2.5 py-1.5 text-[12.5px] bg-[#0a0a0f] text-white cursor-pointer"
+                  className="input-minimal w-full px-2.5 py-1.5 text-[13px] bg-[var(--c-bg)] text-white cursor-pointer"
                 >
                   <option value="reach">Reach (&lt; 15% Admit)</option>
                   <option value="target">Target (15% - 40%)</option>
@@ -538,53 +538,53 @@ export const CollegeProgressTracker: React.FC<CollegeProgressTrackerProps> = ({
               </div>
 
               <div className="sm:col-span-2">
-                <label className="block text-[11px] text-slate-300 mb-1 font-medium">Acceptance Rate</label>
+                <label className="block text-[12.5px] text-slate-300 mb-1 font-medium">Acceptance Rate</label>
                 <input
                   type="text"
                   placeholder="e.g. 7.5%"
                   value={newSchoolRate}
                   onChange={(e) => setNewSchoolRate(e.target.value)}
-                  className="input-minimal w-full px-3 py-1.5 text-[12.5px]"
+                  className="input-minimal w-full px-3 py-1.5 text-[13px]"
                 />
               </div>
 
               <div className="sm:col-span-2">
-                <label className="block text-[11px] text-slate-300 mb-1 font-medium">Deadline</label>
+                <label className="block text-[12.5px] text-slate-300 mb-1 font-medium">Deadline</label>
                 <input
                   type="text"
                   placeholder="e.g. Nov 1"
                   value={newSchoolDeadline}
                   onChange={(e) => setNewSchoolDeadline(e.target.value)}
-                  className="input-minimal w-full px-3 py-1.5 text-[12.5px]"
+                  className="input-minimal w-full px-3 py-1.5 text-[13px]"
                 />
               </div>
 
               <div className="sm:col-span-4">
-                <label className="block text-[11px] text-slate-300 mb-1 font-medium">Location</label>
+                <label className="block text-[12.5px] text-slate-300 mb-1 font-medium">Location</label>
                 <input
                   type="text"
                   placeholder="e.g. Evanston, IL"
                   value={newSchoolLocation}
                   onChange={(e) => setNewSchoolLocation(e.target.value)}
-                  className="input-minimal w-full px-3 py-1.5 text-[12.5px]"
+                  className="input-minimal w-full px-3 py-1.5 text-[13px]"
                 />
               </div>
 
               <div className="sm:col-span-4">
-                <label className="block text-[11px] text-slate-300 mb-1 font-medium">Application Round</label>
+                <label className="block text-[12.5px] text-slate-300 mb-1 font-medium">Application Round</label>
                 <input
                   type="text"
                   placeholder="e.g. Early Decision (ED)"
                   value={newSchoolRound}
                   onChange={(e) => setNewSchoolRound(e.target.value)}
-                  className="input-minimal w-full px-3 py-1.5 text-[12.5px]"
+                  className="input-minimal w-full px-3 py-1.5 text-[13px]"
                 />
               </div>
 
               <div className="sm:col-span-4 flex items-end">
                 <button
                   type="submit"
-                  className="w-full py-1.5 glass-btn-primary font-bold text-[12.5px] rounded-lg flex items-center justify-center gap-1.5 cursor-pointer shadow-md"
+                  className="w-full py-1.5 glass-btn-primary font-bold text-[13px] rounded-lg flex items-center justify-center gap-1.5 cursor-pointer shadow-md"
                 >
                   <span className="material-symbols-outlined text-[16px]">check</span>
                   <span>Save to College List</span>
@@ -596,15 +596,15 @@ export const CollegeProgressTracker: React.FC<CollegeProgressTrackerProps> = ({
       </div>
 
       {/* Filter and Control Bar */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 bg-white/[0.02] p-3 rounded-2xl border border-white/10">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 bg-white/[0.02] p-3 rounded-xl border border-white/10">
         {/* Category & Status Filter Tabs */}
         <div className="flex flex-wrap items-center gap-1.5">
-          <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider mr-1">
+          <span className="text-[12.5px] font-bold text-slate-400 mr-1">
             Category:
           </span>
           <button
             onClick={() => setSelectedCategoryFilter('all')}
-            className={`px-2.5 py-1 rounded-lg text-[11.5px] font-bold transition-all cursor-pointer ${
+            className={`px-2.5 py-1 rounded-lg text-[12.5px] font-bold transition-all cursor-pointer ${
               selectedCategoryFilter === 'all'
                 ? 'bg-indigo-600 text-white'
                 : 'text-slate-400 hover:text-white bg-white/[0.04]'
@@ -614,7 +614,7 @@ export const CollegeProgressTracker: React.FC<CollegeProgressTrackerProps> = ({
           </button>
           <button
             onClick={() => setSelectedCategoryFilter('reach')}
-            className={`px-2.5 py-1 rounded-lg text-[11.5px] font-bold transition-all cursor-pointer ${
+            className={`px-2.5 py-1 rounded-lg text-[12.5px] font-bold transition-all cursor-pointer ${
               selectedCategoryFilter === 'reach'
                 ? 'bg-rose-600 text-white'
                 : 'text-rose-300 hover:text-white bg-rose-500/10 border border-rose-500/20'
@@ -624,7 +624,7 @@ export const CollegeProgressTracker: React.FC<CollegeProgressTrackerProps> = ({
           </button>
           <button
             onClick={() => setSelectedCategoryFilter('target')}
-            className={`px-2.5 py-1 rounded-lg text-[11.5px] font-bold transition-all cursor-pointer ${
+            className={`px-2.5 py-1 rounded-lg text-[12.5px] font-bold transition-all cursor-pointer ${
               selectedCategoryFilter === 'target'
                 ? 'bg-indigo-600 text-white'
                 : 'text-indigo-300 hover:text-white bg-indigo-500/10 border border-indigo-500/20'
@@ -634,7 +634,7 @@ export const CollegeProgressTracker: React.FC<CollegeProgressTrackerProps> = ({
           </button>
           <button
             onClick={() => setSelectedCategoryFilter('safety')}
-            className={`px-2.5 py-1 rounded-lg text-[11.5px] font-bold transition-all cursor-pointer ${
+            className={`px-2.5 py-1 rounded-lg text-[12.5px] font-bold transition-all cursor-pointer ${
               selectedCategoryFilter === 'safety'
                 ? 'bg-emerald-600 text-white'
                 : 'text-emerald-300 hover:text-white bg-emerald-500/10 border border-emerald-500/20'
@@ -652,14 +652,14 @@ export const CollegeProgressTracker: React.FC<CollegeProgressTrackerProps> = ({
               placeholder="Search school..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="input-minimal px-2.5 py-1 text-[12px] w-36 sm:w-44"
+              className="input-minimal px-2.5 py-1 text-[13px] w-36 sm:w-44"
             />
           </div>
 
           <select
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value as any)}
-            className="input-minimal px-2 py-1 text-[12px] bg-[#0a0a0f] text-white cursor-pointer"
+            className="input-minimal px-2 py-1 text-[13px] bg-[var(--c-bg)] text-white cursor-pointer"
           >
             <option value="category">Sort: Category Tier</option>
             <option value="status">Sort: App Status</option>
@@ -672,12 +672,12 @@ export const CollegeProgressTracker: React.FC<CollegeProgressTrackerProps> = ({
       {/* College Target Cards Grid */}
       <div className="space-y-3">
         {filteredColleges.length === 0 ? (
-          <div className="glass-card rounded-2xl p-8 text-center space-y-2 border border-white/10">
+          <div className="glass-card rounded-xl p-8 text-center space-y-2 border border-white/10">
             <span className="material-symbols-outlined text-slate-500 text-[36px]">
               school
             </span>
             <h4 className="text-[15px] font-bold text-white">No institutions match this filter</h4>
-            <p className="text-[12px] text-slate-400 max-w-sm mx-auto">
+            <p className="text-[13px] text-slate-400 max-w-sm mx-auto">
               Try adjusting your category or search filters, or click Quick Add to explore colleges.
             </p>
           </div>
@@ -702,7 +702,7 @@ export const CollegeProgressTracker: React.FC<CollegeProgressTrackerProps> = ({
             return (
               <div
                 key={college.id}
-                className={`glass-card rounded-2xl p-4 md:p-5 border border-white/10 transition-all shadow-[0_4px_20px_0_rgba(0,0,0,0.25)] ${borderHighlight} bg-gradient-to-r from-white/[0.02] to-transparent`}
+                className={`glass-card rounded-xl p-4 md:p-5 border border-white/10 transition-all ${borderHighlight}`}
               >
                 <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                   {/* Left: School Info & Badges */}
@@ -711,12 +711,12 @@ export const CollegeProgressTracker: React.FC<CollegeProgressTrackerProps> = ({
                       <h4 className="text-[16px] md:text-[17px] font-extrabold text-white">
                         {college.name}
                       </h4>
-                      <span className="text-[11.5px] text-slate-400 font-normal">
+                      <span className="text-[12.5px] text-slate-400 font-normal">
                         • {college.location}
                       </span>
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-2.5 text-[12px] text-slate-300">
+                    <div className="flex flex-wrap items-center gap-2.5 text-[13px] text-slate-300">
                       <span className="flex items-center gap-1 font-semibold text-slate-200">
                         <span className="material-symbols-outlined text-[15px] text-indigo-400">percent</span>
                         Admit Rate: <strong className="text-white">{college.acceptanceRate}</strong>
@@ -738,9 +738,9 @@ export const CollegeProgressTracker: React.FC<CollegeProgressTrackerProps> = ({
                       <button
                         onClick={() => handleCategoryChange(college.id, 'reach')}
                         title="Mark as Reach (&lt; 15% Admit Rate)"
-                        className={`px-2.5 py-1 rounded-lg text-[11px] font-extrabold uppercase transition-all cursor-pointer ${
+                        className={`px-2.5 py-1 rounded-lg text-[12.5px] font-semibold transition-all cursor-pointer ${
                           isReach
-                            ? 'bg-rose-500 text-white shadow-md shadow-rose-500/30'
+                            ? 'bg-rose-500 text-white shadow-md'
                             : 'text-slate-400 hover:text-rose-300 hover:bg-rose-500/10'
                         }`}
                       >
@@ -749,9 +749,9 @@ export const CollegeProgressTracker: React.FC<CollegeProgressTrackerProps> = ({
                       <button
                         onClick={() => handleCategoryChange(college.id, 'target')}
                         title="Mark as Target (15% - 40% Admit Rate)"
-                        className={`px-2.5 py-1 rounded-lg text-[11px] font-extrabold uppercase transition-all cursor-pointer ${
+                        className={`px-2.5 py-1 rounded-lg text-[12.5px] font-semibold transition-all cursor-pointer ${
                           isTarget
-                            ? 'bg-indigo-600 text-white shadow-md shadow-indigo-500/30'
+                            ? 'bg-indigo-600 text-white shadow-md'
                             : 'text-slate-400 hover:text-indigo-300 hover:bg-indigo-500/10'
                         }`}
                       >
@@ -760,9 +760,9 @@ export const CollegeProgressTracker: React.FC<CollegeProgressTrackerProps> = ({
                       <button
                         onClick={() => handleCategoryChange(college.id, 'safety')}
                         title="Mark as Safety (&gt; 40% Admit Rate)"
-                        className={`px-2.5 py-1 rounded-lg text-[11px] font-extrabold uppercase transition-all cursor-pointer ${
+                        className={`px-2.5 py-1 rounded-lg text-[12.5px] font-semibold transition-all cursor-pointer ${
                           isSafety
-                            ? 'bg-emerald-600 text-white shadow-md shadow-emerald-500/30'
+                            ? 'bg-emerald-600 text-white shadow-md'
                             : 'text-slate-400 hover:text-emerald-300 hover:bg-emerald-500/10'
                         }`}
                       >
@@ -775,16 +775,16 @@ export const CollegeProgressTracker: React.FC<CollegeProgressTrackerProps> = ({
                       <select
                         value={currentStatus}
                         onChange={(e) => handleStatusChange(college.id, e.target.value as CollegeApplicationStatus)}
-                        className={`px-3 py-1.5 rounded-xl text-[12px] font-bold border transition-all cursor-pointer appearance-none pr-8 ${statusInfo.badgeClass} bg-[#0e0e17]`}
+                        className={`px-3 py-1.5 rounded-xl text-[13px] font-bold border transition-all cursor-pointer appearance-none pr-8 ${statusInfo.badgeClass} bg-[var(--c-surface)]`}
                       >
-                        <option value="not_started">⚪ Not Started</option>
-                        <option value="in_progress">🟡 Drafting Essays / In Progress</option>
-                        <option value="ready">🔵 Ready for Final Review</option>
-                        <option value="submitted">🟢 Submitted 🎉</option>
-                        <option value="accepted">🟣 Admitted / Accepted 🎓</option>
-                        <option value="deferred">🟠 Deferred</option>
+                        <option value="not_started">Not Started</option>
+                        <option value="in_progress">Drafting Essays / In Progress</option>
+                        <option value="ready">Ready for Final Review</option>
+                        <option value="submitted">Submitted</option>
+                        <option value="accepted">Admitted / Accepted</option>
+                        <option value="deferred">Deferred</option>
                         <option value="waitlisted">⏸️ Waitlisted</option>
-                        <option value="rejected">🔴 Denied</option>
+                        <option value="rejected">Denied</option>
                       </select>
                       <span className="material-symbols-outlined text-[16px] absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none text-slate-400">
                         arrow_drop_down
@@ -794,7 +794,7 @@ export const CollegeProgressTracker: React.FC<CollegeProgressTrackerProps> = ({
                     {/* Expand Milestones / Checklist Toggle */}
                     <button
                       onClick={() => setExpandedCollegeId(isExpanded ? null : college.id)}
-                      className={`px-3 py-1.5 rounded-xl text-[12px] font-semibold flex items-center gap-1.5 transition-all cursor-pointer border ${
+                      className={`px-3 py-1.5 rounded-xl text-[13px] font-semibold flex items-center gap-1.5 transition-all cursor-pointer border ${
                         isExpanded
                           ? 'bg-indigo-500/20 text-indigo-300 border-indigo-500/40'
                           : 'bg-white/[0.04] text-slate-300 border-white/10 hover:bg-white/[0.08]'
@@ -821,7 +821,7 @@ export const CollegeProgressTracker: React.FC<CollegeProgressTrackerProps> = ({
 
                 {/* Notes if available */}
                 {college.notes && !isExpanded && (
-                  <div className="mt-2.5 text-[11.5px] text-slate-400 italic flex items-center gap-1.5 pl-1">
+                  <div className="mt-2.5 text-[12.5px] text-slate-400 italic flex items-center gap-1.5 pl-1">
                     <span className="material-symbols-outlined text-[14px] text-indigo-400 shrink-0">edit_note</span>
                     <span>{college.notes}</span>
                   </div>
@@ -831,11 +831,11 @@ export const CollegeProgressTracker: React.FC<CollegeProgressTrackerProps> = ({
                 {isExpanded && (
                   <div className="mt-4 pt-3.5 border-t border-white/10 space-y-3 animate-fade-in bg-white/[0.02] p-3.5 rounded-xl">
                     <div className="flex items-center justify-between">
-                      <h5 className="text-[12px] font-bold text-white flex items-center gap-1.5 uppercase tracking-wider">
+                      <h5 className="text-[13px] font-bold text-white flex items-center gap-1.5 uppercase tracking-wider">
                         <span className="material-symbols-outlined text-indigo-400 text-[16px]">task</span>
                         {college.name} Application Milestones
                       </h5>
-                      <span className="text-[11px] text-slate-400 font-semibold">
+                      <span className="text-[12.5px] text-slate-400 font-semibold">
                         {Math.round((completedCount / checklist.length) * 100)}% Tasks Complete
                       </span>
                     </div>
@@ -845,7 +845,7 @@ export const CollegeProgressTracker: React.FC<CollegeProgressTrackerProps> = ({
                       {checklist.map((item) => (
                         <label
                           key={item.id}
-                          className={`p-2 rounded-lg border transition-all cursor-pointer flex items-center gap-2 text-[12px] ${
+                          className={`p-2 rounded-lg border transition-all cursor-pointer flex items-center gap-2 text-[13px] ${
                             item.completed
                               ? 'bg-emerald-500/10 border-emerald-500/25 text-slate-300 line-through'
                               : 'bg-white/[0.03] border-white/10 hover:bg-white/[0.06] text-white'

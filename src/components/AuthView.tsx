@@ -187,20 +187,19 @@ export const AuthView: React.FC<AuthViewProps> = ({
   return (
     <div className="min-h-[85vh] flex flex-col items-center justify-center px-4 py-8 relative">
       {/* Background Accent */}
-      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[450px] h-[450px] bg-indigo-600/10 rounded-full blur-[100px] pointer-events-none"></div>
 
       <div className="w-full max-w-md space-y-5 relative z-10">
         {/* Brand Header */}
         <div className="text-center space-y-2 relative">
           <button
             onClick={() => onNavigate('landing')}
-            className="absolute top-0 right-0 p-1.5 text-slate-400 hover:text-white hover:bg-white/5 rounded-lg transition-all cursor-pointer flex items-center gap-1 text-[12px]"
+            className="absolute top-0 right-0 p-1.5 text-slate-400 hover:text-white hover:bg-white/5 rounded-lg transition-all cursor-pointer flex items-center gap-1 text-[13px]"
             title="Return to Home"
           >
             <span className="material-symbols-outlined text-[18px]">close</span>
           </button>
 
-          <div className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-indigo-600/20 border border-indigo-500/30 text-indigo-400 mb-1 shadow-lg shadow-indigo-500/10">
+          <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-indigo-600/20 border border-indigo-500/30 text-indigo-400 mb-1">
             <span className="material-symbols-outlined text-[24px]">school</span>
           </div>
           <h2 className="text-[24px] md:text-[28px] font-extrabold text-white tracking-tight">
@@ -216,10 +215,10 @@ export const AuthView: React.FC<AuthViewProps> = ({
         </div>
 
         {/* Main Card */}
-        <div className="glass-card rounded-2xl p-6 sm:p-8 space-y-5 shadow-[0_8px_32px_0_rgba(0,0,0,0.45)]">
+        <div className="glass-card rounded-xl p-6 sm:p-8 space-y-5">
           {/* Pending Target Banner */}
           {pendingScreen && pendingScreen !== 'landing' && pendingScreen !== 'auth' && (
-            <div className="p-3 rounded-xl bg-indigo-500/15 border border-indigo-500/30 text-indigo-300 text-[12.5px] flex items-center gap-2 animate-fade-in shadow-sm">
+            <div className="p-3 rounded-xl bg-indigo-500/15 border border-indigo-500/30 text-indigo-300 text-[13px] flex items-center gap-2 animate-fade-in">
               <span className="material-symbols-outlined text-[18px] text-indigo-400 shrink-0">lock</span>
               <span>
                 Please log in or create an account to access <strong>{SCREEN_TITLES[pendingScreen] || pendingScreen}</strong>.
@@ -233,7 +232,7 @@ export const AuthView: React.FC<AuthViewProps> = ({
               <button
                 type="button"
                 onClick={() => switchMode('signin')}
-                className={`flex-1 py-2 text-[12.5px] font-bold rounded-lg transition-all cursor-pointer ${
+                className={`flex-1 py-2 text-[13px] font-bold rounded-lg transition-all cursor-pointer ${
                   authMode === 'signin'
                     ? 'bg-indigo-600 text-white shadow-md'
                     : 'text-slate-400 hover:text-white'
@@ -244,7 +243,7 @@ export const AuthView: React.FC<AuthViewProps> = ({
               <button
                 type="button"
                 onClick={() => switchMode('signup')}
-                className={`flex-1 py-2 text-[12.5px] font-bold rounded-lg transition-all cursor-pointer ${
+                className={`flex-1 py-2 text-[13px] font-bold rounded-lg transition-all cursor-pointer ${
                   authMode === 'signup'
                     ? 'bg-indigo-600 text-white shadow-md'
                     : 'text-slate-400 hover:text-white'
@@ -257,14 +256,14 @@ export const AuthView: React.FC<AuthViewProps> = ({
 
           {/* Feedback alerts */}
           {errorMsg && (
-            <div className="p-3.5 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-300 text-[12.5px] flex items-start gap-2 animate-fade-in">
+            <div className="p-3.5 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-300 text-[13px] flex items-start gap-2 animate-fade-in">
               <span className="material-symbols-outlined text-[17px] shrink-0 mt-0.5">error</span>
               <span>{errorMsg}</span>
             </div>
           )}
 
           {successMsg && (
-            <div className="p-3.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-[12.5px] flex items-start gap-2 animate-fade-in">
+            <div className="p-3.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-[13px] flex items-start gap-2 animate-fade-in">
               <span className="material-symbols-outlined text-[17px] shrink-0 mt-0.5">check_circle</span>
               <span>{successMsg}</span>
             </div>
@@ -274,7 +273,7 @@ export const AuthView: React.FC<AuthViewProps> = ({
           {authMode === 'signin' && (
             <form onSubmit={handleSignIn} className="space-y-4">
               <div>
-                <label className="block text-[12px] font-semibold text-slate-300 mb-1.5">
+                <label className="block text-[13px] font-semibold text-slate-300 mb-1.5">
                   Username or Email Address
                 </label>
                 <div className="relative">
@@ -295,13 +294,13 @@ export const AuthView: React.FC<AuthViewProps> = ({
 
               <div>
                 <div className="flex items-center justify-between mb-1.5">
-                  <label className="block text-[12px] font-semibold text-slate-300">
+                  <label className="block text-[13px] font-semibold text-slate-300">
                     Password
                   </label>
                   <button
                     type="button"
                     onClick={() => switchMode('forgot')}
-                    className="text-[11.5px] text-indigo-400 hover:text-indigo-300 font-semibold cursor-pointer"
+                    className="text-[12.5px] text-indigo-400 hover:text-indigo-300 font-semibold cursor-pointer"
                   >
                     Forgot password?
                   </button>
@@ -326,7 +325,7 @@ export const AuthView: React.FC<AuthViewProps> = ({
                 id="submit-signin-btn"
                 type="submit"
                 disabled={isLoading}
-                className="w-full glass-btn-primary py-2.5 rounded-xl font-bold text-[13.5px] flex items-center justify-center gap-2 cursor-pointer shadow-lg shadow-indigo-500/25 disabled:opacity-50 mt-2"
+                className="w-full glass-btn-primary py-2.5 rounded-xl font-bold text-[13.5px] flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 mt-2"
               >
                 {isLoading ? (
                   <>
@@ -348,7 +347,7 @@ export const AuthView: React.FC<AuthViewProps> = ({
             <form onSubmit={handleSignUp} className="space-y-3.5">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[12px] font-semibold text-slate-300 mb-1.5">
+                  <label className="block text-[13px] font-semibold text-slate-300 mb-1.5">
                     Full Name
                   </label>
                   <div className="relative">
@@ -368,7 +367,7 @@ export const AuthView: React.FC<AuthViewProps> = ({
                 </div>
 
                 <div>
-                  <label className="block text-[12px] font-semibold text-slate-300 mb-1.5">
+                  <label className="block text-[13px] font-semibold text-slate-300 mb-1.5">
                     Username
                   </label>
                   <div className="relative">
@@ -388,7 +387,7 @@ export const AuthView: React.FC<AuthViewProps> = ({
               </div>
 
               <div>
-                <label className="block text-[12px] font-semibold text-slate-300 mb-1.5">
+                <label className="block text-[13px] font-semibold text-slate-300 mb-1.5">
                   Email Address
                 </label>
                 <div className="relative">
@@ -409,13 +408,13 @@ export const AuthView: React.FC<AuthViewProps> = ({
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[12px] font-semibold text-slate-300 mb-1.5">
+                  <label className="block text-[13px] font-semibold text-slate-300 mb-1.5">
                     Target Major
                   </label>
                   <select
                     value={intendedMajor}
                     onChange={(e) => setIntendedMajor(e.target.value)}
-                    className="input-minimal w-full px-3 py-2.5 text-[13px] rounded-xl bg-[#0a0a0f] text-white"
+                    className="input-minimal w-full px-3 py-2.5 text-[13px] rounded-xl bg-[var(--c-bg)] text-white"
                   >
                     <option value="Computer Science">Computer Science</option>
                     <option value="Biomedical Engineering">Biomedical Engineering</option>
@@ -426,7 +425,7 @@ export const AuthView: React.FC<AuthViewProps> = ({
                   </select>
                 </div>
                 <div>
-                  <label className="block text-[12px] font-semibold text-slate-300 mb-1.5">
+                  <label className="block text-[13px] font-semibold text-slate-300 mb-1.5">
                     High School (Optional)
                   </label>
                   <input
@@ -441,7 +440,7 @@ export const AuthView: React.FC<AuthViewProps> = ({
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[12px] font-semibold text-slate-300 mb-1.5">
+                  <label className="block text-[13px] font-semibold text-slate-300 mb-1.5">
                     Password (min 6)
                   </label>
                   <input
@@ -456,7 +455,7 @@ export const AuthView: React.FC<AuthViewProps> = ({
                   />
                 </div>
                 <div>
-                  <label className="block text-[12px] font-semibold text-slate-300 mb-1.5">
+                  <label className="block text-[13px] font-semibold text-slate-300 mb-1.5">
                     Confirm Password
                   </label>
                   <input
@@ -472,7 +471,7 @@ export const AuthView: React.FC<AuthViewProps> = ({
                 </div>
               </div>
 
-              <label className="flex items-start gap-2.5 text-[12px] text-slate-300 cursor-pointer">
+              <label className="flex items-start gap-2.5 text-[13px] text-slate-300 cursor-pointer">
                 <input
                   id="signup-terms-checkbox"
                   type="checkbox"
@@ -494,7 +493,7 @@ export const AuthView: React.FC<AuthViewProps> = ({
                 id="submit-signup-btn"
                 type="submit"
                 disabled={isLoading}
-                className="w-full glass-btn-primary py-2.5 rounded-xl font-bold text-[13.5px] flex items-center justify-center gap-2 cursor-pointer shadow-lg shadow-indigo-500/25 disabled:opacity-50 mt-3"
+                className="w-full glass-btn-primary py-2.5 rounded-xl font-bold text-[13.5px] flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 mt-3"
               >
                 {isLoading ? (
                   <>
@@ -515,7 +514,7 @@ export const AuthView: React.FC<AuthViewProps> = ({
           {authMode === 'forgot' && (
             <form onSubmit={handleForgotPassword} className="space-y-4">
               <div>
-                <label className="block text-[12px] font-semibold text-slate-300 mb-1.5">
+                <label className="block text-[13px] font-semibold text-slate-300 mb-1.5">
                   Your Account Email
                 </label>
                 <div className="relative">
@@ -557,7 +556,7 @@ export const AuthView: React.FC<AuthViewProps> = ({
             <div className="absolute inset-0 flex items-center">
               <div className="w-full border-t border-white/10"></div>
             </div>
-            <span className="relative bg-[#0d0d14] px-3 text-[11px] font-semibold uppercase text-slate-400 tracking-wider">
+            <span className="relative bg-[var(--c-bg)] px-3 text-[12.5px] font-semibold text-slate-400">
               Or Fast Track
             </span>
           </div>
@@ -574,7 +573,7 @@ export const AuthView: React.FC<AuthViewProps> = ({
           </button>
 
           {/* Supabase connection status */}
-          <div className={`flex items-center justify-center gap-1.5 pt-1 text-[11px] font-medium ${isSupabaseConfigured() ? 'text-emerald-400/70' : 'text-amber-400/70'}`}>
+          <div className={`flex items-center justify-center gap-1.5 pt-1 text-[12.5px] font-medium ${isSupabaseConfigured() ? 'text-emerald-400/70' : 'text-amber-400/70'}`}>
             <span className={`w-1.5 h-1.5 rounded-full ${isSupabaseConfigured() ? 'bg-emerald-400' : 'bg-amber-400'}`}></span>
             {isSupabaseConfigured() ? 'Connected to Supabase' : 'Offline mode — accounts saved locally'}
           </div>

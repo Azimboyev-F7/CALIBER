@@ -18,6 +18,7 @@ import { ContextNotesModal } from './components/ContextNotesModal';
 import { ReviewDraftsModal } from './components/ReviewDraftsModal';
 import { UpgradeModal } from './components/UpgradeModal';
 import { SaveStatusIndicator } from './components/SaveStatusIndicator';
+import { ThemeToggle } from './components/ThemeToggle';
 import { ProfileGateOverlay } from './components/ProfileGateOverlay';
 import { CoachChatProvider } from './context/CoachChatContext';
 import { getStoredAuthUser, signOutUser, syncSessionFromSupabase, getSessionToken } from './lib/supabaseClient';
@@ -57,27 +58,6 @@ const getScreenTitle = (screen: ActiveScreen) => {
       return 'Settings';
     default:
       return 'Dashboard';
-  }
-};
-
-const getScreenIcon = (screen: ActiveScreen) => {
-  switch (screen) {
-    case 'dashboard':
-      return 'dashboard';
-    case 'coach':
-      return 'psychology';
-    case 'colleges':
-      return 'school';
-    case 'builder':
-      return 'edit_note';
-    case 'activities':
-      return 'history_edu';
-    case 'results':
-      return 'insights';
-    case 'settings':
-      return 'settings';
-    default:
-      return 'dashboard';
   }
 };
 
@@ -549,7 +529,7 @@ function StudentApp() {
 
   return (
     <CoachChatProvider key={currentUser?.id || 'guest'} userProfile={userProfile} analysis={analysisResult} storageScope={currentUser?.id || 'guest'}>
-      <div className="min-h-screen bg-[#0a0a0f] text-[#f1f5f9] flex flex-col font-sans relative selection:bg-indigo-500/30 selection:text-white">
+      <div className="min-h-screen bg-[var(--c-bg)] text-[var(--c-ink)] flex flex-col font-sans relative selection:bg-indigo-500/30 selection:text-white">
         {needsTermsAcceptance(currentUser) && (
           <TermsAcceptanceModal onAccepted={handleAccountChange} onDecline={handleSignOut} />
         )}
@@ -558,9 +538,6 @@ function StudentApp() {
           {syncError}<button className="ml-4 underline" onClick={() => setSyncError(null)}>Dismiss</button>
         </div>}
         {/* Global Ambient Glow Orbs for Frosted Glass depth */}
-        <div className="fixed top-[-10%] left-[-5%] w-[600px] h-[600px] rounded-full bg-indigo-600/10 blur-[130px] pointer-events-none -z-10 animate-float"></div>
-        <div className="fixed bottom-[-10%] right-[-5%] w-[650px] h-[650px] rounded-full bg-purple-600/10 blur-[150px] pointer-events-none -z-10 animate-float" style={{ animationDelay: '3s' }}></div>
-        <div className="fixed top-[40%] right-[20%] w-[450px] h-[450px] rounded-full bg-blue-600/8 blur-[120px] pointer-events-none -z-10"></div>
 
         {/* If Landing view is selected, render full Landing page with top nav */}
         {activeScreen === 'landing' ? (
@@ -575,7 +552,7 @@ function StudentApp() {
             isAnalyzing={isAnalyzing}
           />
         ) : activeScreen === 'auth' ? (
-          <div className="min-h-screen bg-[#0a0a0f] flex flex-col">
+          <div className="min-h-screen bg-[var(--c-bg)] flex flex-col">
             <LandingView
               onNavigate={handleNavigate}
               onOpenUpgrade={() => setIsUpgradeOpen(true)}
@@ -586,7 +563,7 @@ function StudentApp() {
               onReanalyze={handleRunAnalysis}
               isAnalyzing={isAnalyzing}
             />
-            <div className="fixed inset-0 z-50 bg-[#0a0a0f]/95 backdrop-blur-2xl overflow-y-auto pt-10 pb-16">
+            <div className="fixed inset-0 z-50 bg-[var(--c-bg)]/95 backdrop-blur-2xl overflow-y-auto pt-10 pb-16">
               <AuthView
                 onNavigate={handleNavigate}
                 currentUser={currentUser}
@@ -597,7 +574,7 @@ function StudentApp() {
           </div>
         ) : (
           /* App View with Side Navigation */
-          <div className="flex h-screen overflow-hidden bg-[#0a0a0f]/90 relative">
+          <div className="flex h-screen overflow-hidden bg-[var(--c-bg)] relative">
             {/* Desktop Left Sidebar */}
             <Sidebar
               currentScreen={activeScreen}
@@ -610,112 +587,44 @@ function StudentApp() {
 
             {/* Mobile Drawer */}
             {mobileMenuOpen && (
-              <div className="md:hidden fixed inset-0 top-14 z-50 bg-[#0a0a0f]/95 backdrop-blur-2xl border-b border-white/10 p-6 space-y-3.5 flex flex-col overflow-y-auto">
-                <button
-                  onClick={() => {
-                    setActiveScreen('dashboard');
-                    setMobileMenuOpen(false);
-                  }}
-                  className={`p-3 rounded-xl text-left font-semibold transition-all ${
-                    activeScreen === 'dashboard' ? 'glass-pill text-white font-bold border-indigo-500/40 bg-indigo-500/20' : 'text-slate-400 hover:text-white'
-                  }`}
-                >
-                  Dashboard
-                </button>
-                <button
-                  onClick={() => {
-                    setActiveScreen('coach');
-                    setMobileMenuOpen(false);
-                  }}
-                  className={`p-3 rounded-xl text-left font-semibold transition-all flex items-center justify-between ${
-                    activeScreen === 'coach' ? 'glass-pill text-white font-bold border-indigo-500/40 bg-indigo-500/25 shadow-lg' : 'text-indigo-300 hover:text-white bg-indigo-500/10'
-                  }`}
-                >
-                  <div className="flex items-center gap-2">
-                    <span className="material-symbols-outlined text-[18px] text-indigo-400">psychology</span>
-                    <span>AI Admissions Coach</span>
-                  </div>
-                  <span className="text-[9px] bg-indigo-500 text-white font-extrabold uppercase px-1.5 py-0.5 rounded">
-                    AI LIVE
-                  </span>
-                </button>
-                <button
-                  onClick={() => {
-                    setActiveScreen('colleges');
-                    setMobileMenuOpen(false);
-                  }}
-                  className={`p-3 rounded-xl text-left font-semibold transition-all flex items-center gap-2 ${
-                    activeScreen === 'colleges' ? 'glass-pill text-white font-bold border-indigo-500/40 bg-indigo-500/20' : 'text-slate-400 hover:text-white'
-                  }`}
-                >
-                  <span className="material-symbols-outlined text-[18px] text-indigo-400">school</span>
-                  <span>Target Universities</span>
-                </button>
-                <button
-                  onClick={() => {
-                    setActiveScreen('builder');
-                    setMobileMenuOpen(false);
-                  }}
-                  className={`p-3 rounded-xl text-left font-semibold transition-all ${
-                    activeScreen === 'builder' ? 'glass-pill text-white font-bold border-indigo-500/40 bg-indigo-500/20' : 'text-slate-400 hover:text-white'
-                  }`}
-                >
-                  Profile Builder
-                </button>
-                <button
-                  onClick={() => {
-                    setActiveScreen('activities');
-                    setMobileMenuOpen(false);
-                  }}
-                  className={`p-3 rounded-xl text-left font-semibold transition-all ${
-                    activeScreen === 'activities' ? 'glass-pill text-white font-bold border-indigo-500/40 bg-indigo-500/20' : 'text-slate-400 hover:text-white'
-                  }`}
-                >
-                  My Activities
-                </button>
-                <button
-                  onClick={() => {
-                    setActiveScreen('results');
-                    setMobileMenuOpen(false);
-                  }}
-                  className={`p-3 rounded-xl text-left font-semibold transition-all ${
-                    activeScreen === 'results' ? 'glass-pill text-white font-bold border-indigo-500/40 bg-indigo-500/20' : 'text-slate-400 hover:text-white'
-                  }`}
-                >
-                  Results &amp; Spike
-                </button>
-                {!currentUser && (
+              <div className="md:hidden fixed inset-0 top-14 z-50 bg-[var(--c-bg)] border-t border-[var(--c-line)] px-4 py-4 flex flex-col gap-0.5 overflow-y-auto">
+                {([
+                  ['dashboard', 'Dashboard', 'dashboard'],
+                  ['coach', 'AI Admissions Coach', 'psychology'],
+                  ['colleges', 'Target Universities', 'school'],
+                  ['builder', 'Profile Builder', 'edit_note'],
+                  ['activities', 'My Activities', 'history_edu'],
+                  ['results', 'Results & Spike', 'insights'],
+                  ...(!currentUser ? [['auth', 'Sign In / Register', 'login']] : []),
+                  ['settings', 'Settings', 'settings'],
+                ] as Array<[ActiveScreen, string, string]>).map(([screen, label, icon]) => (
                   <button
+                    key={screen}
                     onClick={() => {
-                      setActiveScreen('auth');
+                      setActiveScreen(screen);
                       setMobileMenuOpen(false);
                     }}
-                    className="p-3 rounded-xl text-left font-semibold transition-all flex items-center gap-2 text-slate-400 hover:text-white"
+                    aria-current={activeScreen === screen ? 'page' : undefined}
+                    className={`px-3 py-3 rounded-lg text-left text-[16px] flex items-center gap-3 transition-colors ${
+                      activeScreen === screen ? 'bg-[var(--c-surface-2)] text-white font-medium' : 'text-slate-300 hover:text-white'
+                    }`}
                   >
-                    <span className="material-symbols-outlined text-[18px] text-indigo-400">
-                      login
+                    <span
+                      className={`material-symbols-outlined text-[20px] ${activeScreen === screen ? 'text-[var(--c-accent)]' : 'text-slate-400'}`}
+                      aria-hidden="true"
+                    >
+                      {icon}
                     </span>
-                    <span>Sign In / Register</span>
+                    {label}
                   </button>
-                )}
-                <button
-                  onClick={() => {
-                    setActiveScreen('settings');
-                    setMobileMenuOpen(false);
-                  }}
-                  className={`p-3 rounded-xl text-left font-semibold transition-all ${
-                    activeScreen === 'settings' ? 'glass-pill text-white font-bold border-indigo-500/40 bg-indigo-500/20' : 'text-slate-400 hover:text-white'
-                  }`}
-                >
-                  Settings
-                </button>
+                ))}
                 <div className="pt-4 mt-auto">
                   <button
                     onClick={() => {
                       setIsUpgradeOpen(true);
                       setMobileMenuOpen(false);
                     }}
-                    className="w-full py-3 glass-btn-primary font-bold rounded-xl"
+                    className="w-full py-3 glass-btn-secondary font-medium rounded-lg"
                   >
                     Upgrade to Premium
                   </button>
@@ -724,34 +633,26 @@ function StudentApp() {
             )}
 
             {/* Right Container: Global In-App Header + Main Content View */}
-            <div className="flex-1 flex flex-col h-full ml-0 md:ml-56 overflow-hidden relative">
+            <div className="flex-1 flex flex-col h-full ml-0 md:ml-60 overflow-hidden relative">
               {/* Global In-App Header Bar */}
-              <header className="h-14 shrink-0 bg-[#0a0a0f]/80 backdrop-blur-xl border-b border-white/10 flex items-center justify-between px-4 md:px-7 z-30 shadow-[0_2px_12px_rgba(0,0,0,0.2)]">
+              <header className="h-14 shrink-0 bg-[var(--c-bg)] border-b border-[var(--c-line)] flex items-center justify-between px-4 md:px-8 z-30">
                 {/* Left: Mobile Brand / Desktop Breadcrumb Path */}
                 <div className="flex items-center gap-3">
                   <div
                     className="md:hidden flex items-center gap-2 cursor-pointer"
                     onClick={() => handleNavigate('landing')}
                   >
-                    <span className="text-[19px] font-extrabold bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
-                      Caliber
-                    </span>
+                    <span className="wordmark text-[13px]">Caliber</span>
                   </div>
 
-                  <div className="hidden md:flex items-center gap-2 text-[13px] select-none">
-                    <span className="material-symbols-outlined text-[17px] text-indigo-400">
-                      {getScreenIcon(activeScreen)}
-                    </span>
-                    <span className="text-slate-500 font-medium">Caliber</span>
-                    <span className="text-slate-600 font-semibold">/</span>
-                    <span className="text-white font-semibold">
-                      {getScreenTitle(activeScreen)}
-                    </span>
-                  </div>
+                  <h1 className="hidden md:block font-display text-[16px] font-semibold text-white">
+                    {getScreenTitle(activeScreen)}
+                  </h1>
                 </div>
 
                 {/* Right: Real-Time Changes Saved / Saving Indicator & Mobile Menu Toggle */}
-                <div className="flex items-center gap-3">
+                <div className="flex items-center gap-2 md:gap-3">
+                  <ThemeToggle />
                   <SaveStatusIndicator
                     saveStatus={saveStatus}
                     hasUnsavedChanges={hasUnsavedChanges}

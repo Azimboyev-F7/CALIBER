@@ -44,7 +44,7 @@ export const AddActivityModal: React.FC<AddActivityModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-[#020617]/80 backdrop-blur-md flex items-center justify-center p-4">
+    <div className="fixed inset-0 z-50 bg-[var(--c-bg)]/80 backdrop-blur-md flex items-center justify-center p-4">
       <div className="glass-modal max-w-md w-full p-5 md:p-6 space-y-4 shadow-2xl animate-fade-up">
         <div className="flex items-center justify-between border-b border-white/10 pb-3">
           <div className="flex items-center gap-2">
@@ -58,7 +58,7 @@ export const AddActivityModal: React.FC<AddActivityModalProps> = ({
 
         <form onSubmit={handleSubmit} className="space-y-3 text-left">
           <div>
-            <label className="block text-[12px] text-slate-300 font-medium mb-1">
+            <label className="block text-[13px] text-slate-300 font-medium mb-1">
               Activity Name / Organization
             </label>
             <input
@@ -73,7 +73,7 @@ export const AddActivityModal: React.FC<AddActivityModalProps> = ({
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block text-[12px] text-slate-300 font-medium mb-1">
+              <label className="block text-[13px] text-slate-300 font-medium mb-1">
                 Your Position / Role
               </label>
               <input
@@ -86,13 +86,13 @@ export const AddActivityModal: React.FC<AddActivityModalProps> = ({
             </div>
 
             <div>
-              <label className="block text-[12px] text-slate-300 font-medium mb-1">
+              <label className="block text-[13px] text-slate-300 font-medium mb-1">
                 Category
               </label>
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value as ActivityCategory)}
-                className="input-minimal w-full px-3 py-2 text-[13px] bg-[#0a0a0f] text-white cursor-pointer"
+                className="input-minimal w-full px-3 py-2 text-[13px] bg-[var(--c-bg)] text-white cursor-pointer"
               >
                 <option value="Speech & Debate">Speech & Debate</option>
                 <option value="STEM">STEM</option>
@@ -109,7 +109,7 @@ export const AddActivityModal: React.FC<AddActivityModalProps> = ({
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block text-[12px] text-slate-300 font-medium mb-1">
+              <label className="block text-[13px] text-slate-300 font-medium mb-1">
                 Hours per Week
               </label>
               <input
@@ -123,13 +123,13 @@ export const AddActivityModal: React.FC<AddActivityModalProps> = ({
             </div>
 
             <div>
-              <label className="block text-[12px] text-slate-300 font-medium mb-1">
+              <label className="block text-[13px] text-slate-300 font-medium mb-1">
                 Accent Highlight Color
               </label>
               <select
                 value={accentColor}
                 onChange={(e) => setAccentColor(e.target.value as any)}
-                className="input-minimal w-full px-3 py-2 text-[13px] bg-[#0a0a0f] text-white cursor-pointer"
+                className="input-minimal w-full px-3 py-2 text-[13px] bg-[var(--c-bg)] text-white cursor-pointer"
               >
                 <option value="tertiary">Amber / Gold</option>
                 <option value="secondary">Slate / Silver</option>
@@ -146,13 +146,13 @@ export const AddActivityModal: React.FC<AddActivityModalProps> = ({
               onChange={(e) => setIsLeadership(e.target.checked)}
               className="rounded text-indigo-400 focus:ring-indigo-400 w-3.5 h-3.5 bg-white/10"
             />
-            <label htmlFor="leadershipCheck" className="text-[12px] text-slate-200 font-medium cursor-pointer">
+            <label htmlFor="leadershipCheck" className="text-[13px] text-slate-200 font-medium cursor-pointer">
               Mark as Leadership / Officer Position
             </label>
           </div>
 
           <div>
-            <label className="block text-[12px] text-slate-300 font-medium mb-1">
+            <label className="block text-[13px] text-slate-300 font-medium mb-1">
               Short Description / Key Accomplishments (Optional)
             </label>
             <textarea
@@ -160,7 +160,7 @@ export const AddActivityModal: React.FC<AddActivityModalProps> = ({
               placeholder="e.g. Led team of 15; organized annual conference with 200+ attendees."
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              className="input-minimal w-full p-2.5 text-[12px]"
+              className="input-minimal w-full p-2.5 text-[13px]"
             />
           </div>
 
@@ -168,13 +168,13 @@ export const AddActivityModal: React.FC<AddActivityModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="px-3.5 py-1.5 text-[12px] text-slate-300 hover:text-white cursor-pointer"
+              className="px-3.5 py-1.5 text-[13px] text-slate-300 hover:text-white cursor-pointer"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="px-4 py-2 glass-btn-primary font-bold rounded-xl text-[12px] cursor-pointer"
+              className="px-4 py-2 glass-btn-primary font-bold rounded-xl text-[13px] cursor-pointer"
             >
               Add Activity
             </button>
