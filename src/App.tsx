@@ -31,6 +31,7 @@ import { ClaimView } from './components/ClaimView';
 import { ProClaimBanner } from './components/ProClaimBanner';
 import { getPendingClaimCode } from './utils/proClaim';
 import { needsTermsAcceptance } from './lib/terms';
+import { takeOAuthReturn } from './lib/googleAuth';
 
 const PROFILE_STORAGE_KEY = 'caliber_user_profile';
 
@@ -112,9 +113,12 @@ function StudentApp() {
   // Restore session on page reload — load the user's own saved profile
   useEffect(() => {
     syncSessionFromSupabase().then(async (user) => {
+      // Back from Google: open where the student was heading, or sign-in if they cancelled.
+      const oauthReturn = takeOAuthReturn();
       if (user) {
         currentUserRef.current = user;
         setCurrentUser(user);
+        if (oauthReturn) handleNavigate(oauthReturn);
 
         const userProfileKey = `${PROFILE_STORAGE_KEY}_${user.id}`;
         let savedProfile: UserProfile | null = null;
@@ -157,6 +161,8 @@ function StudentApp() {
             setUserProfile(profileFromAuthUser(user));
           }
         }
+      } else if (oauthReturn) {
+        handleNavigate('auth');
       }
     });
   }, []);

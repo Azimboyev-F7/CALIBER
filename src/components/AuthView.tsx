@@ -8,6 +8,10 @@ import {
   DEMO_USER
 } from '../lib/supabaseClient';
 import { TERMS_VERSION } from './TermsView';
+import { nameFromEmail } from '../utils/nameFromEmail';
+import { AuthField } from './ui/AuthField';
+import { GoogleButton } from './ui/GoogleButton';
+import letterImg from '../assets/scenes/letter.jpg';
 
 interface AuthViewProps {
   onNavigate: (screen: ActiveScreen) => void;
@@ -31,15 +35,11 @@ export const AuthView: React.FC<AuthViewProps> = ({
   onUserChange,
   pendingScreen
 }) => {
-  const [authMode, setAuthMode] = useState<'signin' | 'signup' | 'forgot'>('signin');
-  const [identifier, setIdentifier] = useState('');
+  // Someone heading to the profile builder is almost certainly new.
+  const [authMode, setAuthMode] = useState<'signin' | 'signup' | 'forgot'>(pendingScreen === 'builder' ? 'signup' : 'signin');
+  // One value for both forms, so nothing typed is lost when switching.
   const [email, setEmail] = useState('');
-  const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
-  const [confirmPassword, setConfirmPassword] = useState('');
-  const [fullName, setFullName] = useState('');
-  const [intendedMajor, setIntendedMajor] = useState('Computer Science');
-  const [highSchool, setHighSchool] = useState('');
   const [acceptedTerms, setAcceptedTerms] = useState(false);
 
   const [isLoading, setIsLoading] = useState(false);
@@ -50,15 +50,7 @@ export const AuthView: React.FC<AuthViewProps> = ({
     setAuthMode(mode);
     setErrorMsg(null);
     setSuccessMsg(null);
-    setIdentifier('');
-    setEmail('');
     setPassword('');
-    setConfirmPassword('');
-    setFullName('');
-    setUsername('');
-    setHighSchool('');
-    setAcceptedTerms(false);
-    setIntendedMajor('Computer Science');
   };
 
   const handleSignIn = async (e: React.FormEvent) => {
@@ -66,7 +58,7 @@ export const AuthView: React.FC<AuthViewProps> = ({
     setErrorMsg(null);
     setSuccessMsg(null);
 
-    const loginInput = identifier.trim();
+    const loginInput = email.trim();
 
     if (!loginInput || !password) {
       setErrorMsg('Please enter your username or email and password.');
@@ -109,16 +101,6 @@ export const AuthView: React.FC<AuthViewProps> = ({
       return;
     }
 
-    if (password !== confirmPassword) {
-      setErrorMsg('Passwords do not match.');
-      return;
-    }
-
-    if (!fullName.trim()) {
-      setErrorMsg('Please enter your full name.');
-      return;
-    }
-
     if (!acceptedTerms) {
       setErrorMsg('You must accept the Terms of Service to create an account.');
       return;
@@ -127,10 +109,7 @@ export const AuthView: React.FC<AuthViewProps> = ({
     setIsLoading(true);
     try {
       const { user, error } = await signUpWithEmail(email, password, {
-        name: fullName,
-        username,
-        intendedMajor,
-        highSchool,
+        name: nameFromEmail(email),
         termsVersion: TERMS_VERSION
       });
 
@@ -184,293 +163,78 @@ export const AuthView: React.FC<AuthViewProps> = ({
     onNavigate(targetScreen);
   };
 
+  const submitClass = 'w-full glass-btn-primary py-3.5 font-semibold text-[16px] flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50';
+  const linkClass = 'text-[14px] text-slate-300 hover:text-white underline underline-offset-4 cursor-pointer';
+
   return (
-    <div className="min-h-[85vh] flex flex-col items-center justify-center px-4 py-8 relative">
-      {/* Background Accent */}
-
-      <div className="w-full max-w-md space-y-5 relative z-10">
-        {/* Brand Header */}
-        <div className="text-center space-y-2 relative">
-          <button
-            onClick={() => onNavigate('landing')}
-            className="absolute top-0 right-0 p-1.5 text-slate-400 hover:text-white hover:bg-white/5 rounded-lg transition-all cursor-pointer flex items-center gap-1 text-[13px]"
-            title="Return to Home"
-          >
-            <span className="material-symbols-outlined text-[18px]">close</span>
-          </button>
-
-          <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-indigo-600/20 border border-indigo-500/30 text-indigo-400 mb-1">
-            <span className="material-symbols-outlined text-[24px]">school</span>
-          </div>
-          <h2 className="title-card text-[28px] md:text-[34px] text-white">
-            {authMode === 'signin' && 'Welcome to Caliber'}
-            {authMode === 'signup' && 'Create Applicant Profile'}
-            {authMode === 'forgot' && 'Reset Access Password'}
-          </h2>
-          <p className="text-[13px] md:text-[14px] text-slate-300">
-            {authMode === 'signin' && 'Sign in to access your admissions audit, spike engine, and AI advisor.'}
-            {authMode === 'signup' && 'Start diagnosing your Ivy & T20 admissions standing today.'}
-            {authMode === 'forgot' && 'Enter your email to receive recovery instructions.'}
-          </p>
+    <div className="min-h-[85vh] flex items-center justify-center px-4 py-4">
+      <div className="w-full max-w-[1040px] grid lg:grid-cols-[1.05fr_1fr] overflow-hidden rounded-[1.75rem] border border-[var(--c-line)] bg-[var(--c-surface)]">
+        <div className="relative h-40 lg:h-auto lg:min-h-[640px]">
+          <img src={letterImg} alt="" className="absolute inset-0 w-full h-full object-cover" style={{ objectPosition: '45% 30%' }} />
         </div>
 
-        {/* Main Card */}
-        <div className="glass-card rounded-xl p-6 sm:p-8 space-y-5">
-          {/* Pending Target Banner */}
-          {pendingScreen && pendingScreen !== 'landing' && pendingScreen !== 'auth' && (
-            <div className="p-3 rounded-xl bg-indigo-500/15 border border-indigo-500/30 text-indigo-300 text-[13px] flex items-center gap-2 animate-fade-in">
-              <span className="material-symbols-outlined text-[18px] text-indigo-400 shrink-0">lock</span>
-              <span>
-                Please log in or create an account to access <strong>{SCREEN_TITLES[pendingScreen] || pendingScreen}</strong>.
-              </span>
-            </div>
+        <div className="relative p-6 sm:p-10 lg:p-12 flex flex-col justify-center gap-6">
+          <button
+            type="button"
+            onClick={() => onNavigate('landing')}
+            aria-label="Return to home"
+            className="absolute top-4 right-4 p-2 rounded-full text-slate-400 hover:text-white hover:bg-[var(--c-surface-2)] cursor-pointer flex"
+          >
+            <span className="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+
+          <div>
+            <h2 className="title-card text-[34px] md:text-[44px] text-white pr-8">
+              {authMode === 'signin' && 'Welcome back'}
+              {authMode === 'signup' && 'Get started'}
+              {authMode === 'forgot' && 'Reset password'}
+            </h2>
+            <p className="mt-3 text-[15px] text-slate-300">
+              {authMode === 'signin' && 'Sign in to see your admissions read.'}
+              {authMode === 'signup' && 'Just an email and a password. The rest can wait.'}
+              {authMode === 'forgot' && 'We will email you a link to set a new one.'}
+            </p>
+          </div>
+
+          {pendingScreen && !['landing', 'auth', 'dashboard'].includes(pendingScreen) && (
+            <p className="text-[14px] text-slate-300 flex items-center gap-2">
+              <span className="material-symbols-outlined text-[18px]" aria-hidden="true">lock</span>
+              <span>Needed to open <strong className="text-white">{SCREEN_TITLES[pendingScreen] || pendingScreen}</strong>.</span>
+            </p>
           )}
 
-          {/* Mode Switcher Tabs */}
-          {authMode !== 'forgot' && (
-            <div className="flex p-1 rounded-xl bg-white/[0.04] border border-white/10">
-              <button
-                type="button"
-                onClick={() => switchMode('signin')}
-                className={`flex-1 py-2 text-[13px] font-bold rounded-lg transition-all cursor-pointer ${
-                  authMode === 'signin'
-                    ? 'bg-indigo-600 text-white shadow-md'
-                    : 'text-slate-400 hover:text-white'
-                }`}
-              >
-                Sign In
-              </button>
-              <button
-                type="button"
-                onClick={() => switchMode('signup')}
-                className={`flex-1 py-2 text-[13px] font-bold rounded-lg transition-all cursor-pointer ${
-                  authMode === 'signup'
-                    ? 'bg-indigo-600 text-white shadow-md'
-                    : 'text-slate-400 hover:text-white'
-                }`}
-              >
-                Create Account
-              </button>
-            </div>
-          )}
-
-          {/* Feedback alerts */}
           {errorMsg && (
-            <div className="p-3.5 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-300 text-[13px] flex items-start gap-2 animate-fade-in">
-              <span className="material-symbols-outlined text-[17px] shrink-0 mt-0.5">error</span>
-              <span>{errorMsg}</span>
-            </div>
+            <p role="alert" className="p-3.5 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-300 text-[14px]">{errorMsg}</p>
           )}
-
           {successMsg && (
-            <div className="p-3.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-[13px] flex items-start gap-2 animate-fade-in">
-              <span className="material-symbols-outlined text-[17px] shrink-0 mt-0.5">check_circle</span>
-              <span>{successMsg}</span>
-            </div>
+            <p role="status" className="p-3.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-[14px]">{successMsg}</p>
           )}
 
-          {/* SIGN IN FORM */}
+          {authMode !== 'forgot' && (
+            <GoogleButton
+              returnTo={pendingScreen && pendingScreen !== 'landing' && pendingScreen !== 'auth' ? pendingScreen : 'dashboard'}
+              onError={setErrorMsg}
+            />
+          )}
+
           {authMode === 'signin' && (
             <form onSubmit={handleSignIn} className="space-y-4">
-              <div>
-                <label className="block text-[13px] font-semibold text-slate-300 mb-1.5">
-                  Username or Email Address
-                </label>
-                <div className="relative">
-                  <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-[18px]">
-                    account_circle
-                  </span>
-                  <input
-                    id="signin-identifier-input"
-                    type="text"
-                    required
-                    placeholder="alexchen or student@example.edu"
-                    value={identifier}
-                    onChange={(e) => setIdentifier(e.target.value)}
-                    className="input-minimal w-full pl-9 pr-3 py-2.5 text-[13px] rounded-xl"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <div className="flex items-center justify-between mb-1.5">
-                  <label className="block text-[13px] font-semibold text-slate-300">
-                    Password
-                  </label>
-                  <button
-                    type="button"
-                    onClick={() => switchMode('forgot')}
-                    className="text-[12.5px] text-indigo-400 hover:text-indigo-300 font-semibold cursor-pointer"
-                  >
-                    Forgot password?
-                  </button>
-                </div>
-                <div className="relative">
-                  <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-[18px]">
-                    lock
-                  </span>
-                  <input
-                    id="signin-password-input"
-                    type="password"
-                    required
-                    placeholder="••••••••"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    className="input-minimal w-full pl-9 pr-3 py-2.5 text-[13px] rounded-xl"
-                  />
-                </div>
-              </div>
-
-              <button
-                id="submit-signin-btn"
-                type="submit"
-                disabled={isLoading}
-                className="w-full glass-btn-primary py-2.5 rounded-xl font-bold text-[13.5px] flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 mt-2"
-              >
-                {isLoading ? (
-                  <>
-                    <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></span>
-                    <span>Signing in...</span>
-                  </>
-                ) : (
-                  <>
-                    <span>Sign In to Account</span>
-                    <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
-                  </>
-                )}
+              <AuthField id="signin-identifier-input" label="Email or username" type="text" autoComplete="username" autoFocus value={email} onChange={setEmail} />
+              <AuthField id="signin-password-input" label="Password" type="password" autoComplete="current-password" value={password} onChange={setPassword} />
+              <button id="submit-signin-btn" type="submit" disabled={isLoading} className={submitClass}>
+                {isLoading ? 'Signing in...' : 'Sign In'}
               </button>
+              <div className="flex flex-wrap justify-between gap-3">
+                <button type="button" onClick={() => switchMode('signup')} className={linkClass}>New here? Create an account</button>
+                <button type="button" onClick={() => switchMode('forgot')} className={linkClass}>Forgot password?</button>
+              </div>
             </form>
           )}
 
-          {/* SIGN UP FORM */}
           {authMode === 'signup' && (
-            <form onSubmit={handleSignUp} className="space-y-3.5">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                  <label className="block text-[13px] font-semibold text-slate-300 mb-1.5">
-                    Full Name
-                  </label>
-                  <div className="relative">
-                    <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-[18px]">
-                      person
-                    </span>
-                    <input
-                      id="signup-name-input"
-                      type="text"
-                      required
-                      placeholder="Alex Chen"
-                      value={fullName}
-                      onChange={(e) => setFullName(e.target.value)}
-                      className="input-minimal w-full pl-9 pr-3 py-2.5 text-[13px] rounded-xl"
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <label className="block text-[13px] font-semibold text-slate-300 mb-1.5">
-                    Username
-                  </label>
-                  <div className="relative">
-                    <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-[18px]">
-                      alternate_email
-                    </span>
-                    <input
-                      id="signup-username-input"
-                      type="text"
-                      placeholder="alexchen"
-                      value={username}
-                      onChange={(e) => setUsername(e.target.value)}
-                      className="input-minimal w-full pl-9 pr-3 py-2.5 text-[13px] rounded-xl"
-                    />
-                  </div>
-                </div>
-              </div>
-
-              <div>
-                <label className="block text-[13px] font-semibold text-slate-300 mb-1.5">
-                  Email Address
-                </label>
-                <div className="relative">
-                  <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-[18px]">
-                    mail
-                  </span>
-                  <input
-                    id="signup-email-input"
-                    type="email"
-                    required
-                    placeholder="alex@stanford.edu"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    className="input-minimal w-full pl-9 pr-3 py-2.5 text-[13px] rounded-xl"
-                  />
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                  <label className="block text-[13px] font-semibold text-slate-300 mb-1.5">
-                    Target Major
-                  </label>
-                  <select
-                    value={intendedMajor}
-                    onChange={(e) => setIntendedMajor(e.target.value)}
-                    className="input-minimal w-full px-3 py-2.5 text-[13px] rounded-xl bg-[var(--c-bg)] text-white"
-                  >
-                    <option value="Computer Science">Computer Science</option>
-                    <option value="Biomedical Engineering">Biomedical Engineering</option>
-                    <option value="Economics & Finance">Economics & Finance</option>
-                    <option value="Pre-Med / Biology">Pre-Med / Biology</option>
-                    <option value="Political Science">Political Science</option>
-                    <option value="Mathematics">Mathematics</option>
-                  </select>
-                </div>
-                <div>
-                  <label className="block text-[13px] font-semibold text-slate-300 mb-1.5">
-                    High School (Optional)
-                  </label>
-                  <input
-                    type="text"
-                    placeholder="e.g. Cupertino High"
-                    value={highSchool}
-                    onChange={(e) => setHighSchool(e.target.value)}
-                    className="input-minimal w-full px-3 py-2.5 text-[13px] rounded-xl"
-                  />
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                  <label className="block text-[13px] font-semibold text-slate-300 mb-1.5">
-                    Password (min 6)
-                  </label>
-                  <input
-                    id="signup-password-input"
-                    type="password"
-                    required
-                    autoComplete="new-password"
-                    placeholder="••••••••"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    className="input-minimal w-full px-3 py-2.5 text-[13px] rounded-xl"
-                  />
-                </div>
-                <div>
-                  <label className="block text-[13px] font-semibold text-slate-300 mb-1.5">
-                    Confirm Password
-                  </label>
-                  <input
-                    id="signup-confirm-password-input"
-                    type="password"
-                    required
-                    autoComplete="new-password"
-                    placeholder="••••••••"
-                    value={confirmPassword}
-                    onChange={(e) => setConfirmPassword(e.target.value)}
-                    className="input-minimal w-full px-3 py-2.5 text-[13px] rounded-xl"
-                  />
-                </div>
-              </div>
-
+            <form onSubmit={handleSignUp} className="space-y-4">
+              <AuthField id="signup-email-input" label="Email" type="email" autoComplete="email" autoFocus value={email} onChange={setEmail} />
+              <AuthField id="signup-password-input" label="Password" type="password" autoComplete="new-password" hint="At least 6 characters." value={password} onChange={setPassword} />
               <label className="flex items-start gap-2.5 text-[13px] text-slate-300 cursor-pointer">
                 <input
                   id="signup-terms-checkbox"
@@ -482,100 +246,36 @@ export const AuthView: React.FC<AuthViewProps> = ({
                 />
                 <span>
                   I agree to the{' '}
-                  <a href="/terms" target="_blank" rel="noopener noreferrer" className="text-indigo-400 hover:text-indigo-300 font-semibold underline">
+                  <a href="/terms" target="_blank" rel="noopener noreferrer" className="underline font-semibold text-white">
                     Terms of Service
                   </a>
                   , including the anonymous use of my profile data for research.
                 </span>
               </label>
-
-              <button
-                id="submit-signup-btn"
-                type="submit"
-                disabled={isLoading}
-                className="w-full glass-btn-primary py-2.5 rounded-xl font-bold text-[13.5px] flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 mt-3"
-              >
-                {isLoading ? (
-                  <>
-                    <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></span>
-                    <span>Creating Profile...</span>
-                  </>
-                ) : (
-                  <>
-                    <span>Create Free Account</span>
-                    <span className="material-symbols-outlined text-[16px]">check</span>
-                  </>
-                )}
+              <button id="submit-signup-btn" type="submit" disabled={isLoading} className={submitClass}>
+                {isLoading ? 'Creating account...' : 'Create Free Account'}
               </button>
+              <button type="button" onClick={() => switchMode('signin')} className={linkClass}>Already have an account? Sign in</button>
             </form>
           )}
 
-          {/* FORGOT PASSWORD FORM */}
           {authMode === 'forgot' && (
             <form onSubmit={handleForgotPassword} className="space-y-4">
-              <div>
-                <label className="block text-[13px] font-semibold text-slate-300 mb-1.5">
-                  Your Account Email
-                </label>
-                <div className="relative">
-                  <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-[18px]">
-                    mail
-                  </span>
-                  <input
-                    type="email"
-                    required
-                    placeholder="student@example.edu"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    className="input-minimal w-full pl-9 pr-3 py-2.5 text-[13px] rounded-xl"
-                  />
-                </div>
-              </div>
-
-              <div className="flex items-center gap-2">
-                <button
-                  type="submit"
-                  disabled={isLoading}
-                  className="flex-1 glass-btn-primary py-2.5 rounded-xl font-bold text-[13px] flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
-                >
-                  {isLoading ? 'Sending...' : 'Send Reset Link'}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => switchMode('signin')}
-                  className="glass-btn-secondary px-4 py-2.5 rounded-xl font-semibold text-[13px] cursor-pointer"
-                >
-                  Cancel
-                </button>
-              </div>
+              <AuthField id="forgot-email-input" label="Email" type="email" autoComplete="email" autoFocus value={email} onChange={setEmail} />
+              <button type="submit" disabled={isLoading} className={submitClass}>
+                {isLoading ? 'Sending...' : 'Send Reset Link'}
+              </button>
+              <button type="button" onClick={() => switchMode('signin')} className={linkClass}>Back to sign in</button>
             </form>
           )}
 
-          {/* Divider */}
-          <div className="relative my-4 text-center">
-            <div className="absolute inset-0 flex items-center">
-              <div className="w-full border-t border-white/10"></div>
-            </div>
-            <span className="relative bg-[var(--c-bg)] px-3 text-[12.5px] font-semibold text-slate-400">
-              Or Fast Track
-            </span>
-          </div>
-
-          {/* Demo 1-Click Login Button */}
-          <button
-            id="demo-login-btn"
-            type="button"
-            onClick={handleQuickDemoLogin}
-            className="w-full py-2.5 px-4 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 hover:border-white/20 text-slate-200 hover:text-white text-[13px] font-semibold flex items-center justify-center gap-2 transition-all cursor-pointer"
-          >
-            <span className="material-symbols-outlined text-[17px] text-emerald-400">bolt</span>
-            <span>Continue with Demo Student Profile</span>
-          </button>
-
-          {/* Supabase connection status */}
-          <div className={`flex items-center justify-center gap-1.5 pt-1 text-[12.5px] font-medium ${isSupabaseConfigured() ? 'text-emerald-400/70' : 'text-amber-400/70'}`}>
-            <span className={`w-1.5 h-1.5 rounded-full ${isSupabaseConfigured() ? 'bg-emerald-400' : 'bg-amber-400'}`}></span>
-            {isSupabaseConfigured() ? 'Connected to Supabase' : 'Offline mode — accounts saved locally'}
+          <div className="border-t border-[var(--c-line)] pt-4">
+            <button id="demo-login-btn" type="button" onClick={handleQuickDemoLogin} className="w-full glass-btn-secondary py-3 font-medium text-[15px] cursor-pointer">
+              Continue with Demo Student Profile
+            </button>
+            {!isSupabaseConfigured() && (
+              <p className="mt-3 text-center text-[13px] text-amber-300">Offline mode: accounts are saved on this device only.</p>
+            )}
           </div>
         </div>
       </div>
