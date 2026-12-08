@@ -25,6 +25,14 @@ const ArrowIcon = () => (
   </span>
 );
 
+const PRIVACY_SUMMARY = [
+  'How Caliber handles your data',
+  'Your profile is saved in this browser. When you sign in, your activities and honors are synced to your account.',
+  'AI features send your profile details and messages to our server and to Google Gemini.',
+  'We record app usage with an ID for this browser. If you have an account, your profile inputs and results may be used in anonymized form for research.',
+  'See the Terms of Service for details.',
+].join('\n\n');
+
 export const LandingView: React.FC<LandingViewProps> = ({
   onNavigate,
   onOpenUpgrade,
@@ -165,7 +173,7 @@ export const LandingView: React.FC<LandingViewProps> = ({
 
           <div className="flex flex-wrap gap-6">
             <button
-              onClick={() => alert('Caliber respects student privacy. All inputs are stored locally in session or encrypted.')}
+              onClick={() => alert(PRIVACY_SUMMARY)}
               className="text-[13px] text-slate-400 hover:text-white transition-colors cursor-pointer"
             >
               Privacy Policy
