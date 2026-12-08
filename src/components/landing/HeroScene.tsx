@@ -84,7 +84,7 @@ export const HeroScene: React.FC<{ onNavigate: (screen: ActiveScreen) => void }>
         <ul className="mt-8 flex flex-wrap gap-x-8 gap-y-2 text-[13px] text-[#c0c4e0]">
           <li>Instant 10-Second Audit</li>
           <li>Ivy &amp; Top-30 Calibration</li>
-          <li>100% Private &amp; Client-Side</li>
+          <li>Free to Start</li>
         </ul>
       </motion.div>
     </section>
