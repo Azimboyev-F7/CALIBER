@@ -100,7 +100,7 @@ export const CoachMessageRenderer: React.FC<CoachMessageRendererProps> = ({
               [&_li]:my-0.5
               [&_strong]:text-white [&_strong]:font-semibold
               [&_em]:text-slate-300 [&_em]:italic
-              [&_blockquote]:border-l-2 [&_blockquote]:border-indigo-400 [&_blockquote]:bg-indigo-950/20 [&_blockquote]:p-2.5 [&_blockquote]:rounded-r-lg [&_blockquote]:my-2 [&_blockquote]:text-[13.5px] [&_blockquote]:text-indigo-200
+              [&_blockquote]:bg-[var(--c-surface-2)] [&_blockquote]:p-3 [&_blockquote]:rounded-lg [&_blockquote]:my-2 [&_blockquote]:text-[13.5px] [&_blockquote]:text-indigo-200
               [&_table]:w-full [&_table]:my-2 [&_table]:text-[13px] [&_table]:border-collapse
               [&_th]:bg-white/10 [&_th]:p-2 [&_th]:text-left [&_th]:font-bold [&_th]:text-white [&_th]:border [&_th]:border-white/15
               [&_td]:p-2 [&_td]:border [&_td]:border-white/10 [&_td]:bg-white/[0.02]

@@ -12,6 +12,8 @@ interface SettingsViewProps {
   onNavigate: (screen: ActiveScreen) => void;
 }
 
+import { PageHeader } from './ui/PageHeader';
+
 export const SettingsView: React.FC<SettingsViewProps> = ({
   userProfile,
   currentUser,
@@ -132,7 +134,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
   };
 
   return (
-    <div className="max-w-[1140px] mx-auto px-4 md:px-8 py-6 md:py-8 space-y-6 text-[var(--c-ink)]">
+    <div className="max-w-[1320px] mx-auto px-4 md:px-8 py-8 md:py-14 space-y-6 text-[var(--c-ink)]">
       {/* Toast Notification */}
       {toastMessage && (
         <div className="fixed bottom-5 right-5 z-50 glass-modal text-white font-semibold px-4 py-2.5 rounded-xl shadow-2xl flex items-center gap-2 border border-white/20 animate-fade-up text-[13px]">
@@ -141,41 +143,28 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
         </div>
       )}
 
-      {/* Header */}
-      <div>
-        <h2 className="text-[24px] md:text-[28px] font-extrabold text-white tracking-tight mb-1.5">
-          Admissions Strategy &amp; Settings
-        </h2>
-        <p className="text-[13.5px] md:text-[14.5px] text-slate-300">
-          Configure your target college list, admissions cycle dates, and profile preferences.
-        </p>
-      </div>
+      <PageHeader
+        title="Settings"
+        description="Configure your target college list, admissions cycle dates, and profile preferences."
+      />
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        {/* Profile Settings */}
-        <div className="lg:col-span-5 space-y-5">
-          <div className="glass-card rounded-xl p-5 md:p-6 space-y-4">
-            <div>
-              <h3 className="text-[16px] font-bold text-white flex items-center gap-2">
-                <span className="material-symbols-outlined text-indigo-400 text-[18px]">contrast</span>
-                Appearance
-              </h3>
-              <p className="text-[12.5px] text-slate-400 mt-1">
-                Choose light or dark, or follow your device setting. Saved on this device.
-              </p>
-            </div>
+      <div>
+        <section className="grid gap-5 lg:grid-cols-[320px_minmax(0,1fr)] lg:gap-12 border-t border-[var(--c-line)] py-10">
+          <div>
+            <h2 className="title-card text-[24px] text-white">Appearance</h2>
+            <p className="text-[14px] text-slate-400 mt-2">Choose light or dark, or follow your device setting. Saved on this device.</p>
+          </div>
+          <div className="max-w-[640px]">
             <ThemeSelector />
           </div>
+        </section>
 
-          <form onSubmit={handleSaveAccount} className="glass-card rounded-xl p-5 md:p-6 space-y-4">
-            <div>
-              <h3 className="text-[16px] font-bold text-white flex items-center gap-2">
-                <span className="material-symbols-outlined text-indigo-400 text-[18px]">manage_accounts</span>
-                Account Settings
-              </h3>
-              <p className="text-[12.5px] text-slate-400 mt-1">Update the account details connected to Supabase.</p>
-            </div>
-
+        <section className="grid gap-5 lg:grid-cols-[320px_minmax(0,1fr)] lg:gap-12 border-t border-[var(--c-line)] py-10">
+          <div>
+            <h2 className="title-card text-[24px] text-white">Account</h2>
+            <p className="text-[14px] text-slate-400 mt-2">Update the account details connected to Supabase.</p>
+          </div>
+          <form onSubmit={handleSaveAccount} className="max-w-[640px] space-y-4">
             <div className="space-y-3.5">
               <div>
                 <label className="block text-[13px] text-slate-300 font-medium mb-1">Name</label>
@@ -207,12 +196,14 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
             </div>
           </form>
 
-          <div className="glass-card rounded-xl p-5 md:p-6 space-y-4">
-            <h3 className="text-[16px] font-bold text-white flex items-center gap-2">
-              <span className="material-symbols-outlined text-indigo-400 text-[18px]">person</span>
-              Student Information
-            </h3>
+        </section>
 
+        <section className="grid gap-5 lg:grid-cols-[320px_minmax(0,1fr)] lg:gap-12 border-t border-[var(--c-line)] py-10">
+          <div>
+            <h2 className="title-card text-[24px] text-white">Student information</h2>
+            <p className="text-[14px] text-slate-400 mt-2">Your name, graduation year and the notes the coach reads.</p>
+          </div>
+          <div className="max-w-[640px] space-y-4">
             <div className="space-y-3.5">
               <div>
                 <label className="block text-[13px] text-slate-300 font-medium mb-1">
@@ -284,21 +275,15 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
               </button>
             </div>
           </div>
-        </div>
 
-        {/* Target College List */}
-        <div className="lg:col-span-7 space-y-5">
-          <div className="glass-card rounded-xl p-5 md:p-6 space-y-4">
-            <div className="flex items-center justify-between">
-              <h3 className="text-[16px] font-bold text-white flex items-center gap-2">
-                <span className="material-symbols-outlined text-indigo-400 text-[18px]">account_balance</span>
-                Target Colleges List
-              </h3>
-              <span className="text-[12.5px] font-medium text-slate-400">
-                {userProfile.targetColleges.length} Institutions Tracked
-              </span>
-            </div>
+        </section>
 
+        <section className="grid gap-5 lg:grid-cols-[320px_minmax(0,1fr)] lg:gap-12 border-t border-[var(--c-line)] py-10">
+          <div>
+            <h2 className="title-card text-[24px] text-white">Target colleges</h2>
+            <p className="text-[14px] text-slate-400 mt-2">{userProfile.targetColleges.length} institutions tracked.</p>
+          </div>
+          <div className="space-y-4 min-w-0">
             {/* Add College Form */}
             <form onSubmit={handleAddCollege} className="grid grid-cols-1 sm:grid-cols-12 gap-2.5 bg-white/[0.04] p-3.5 rounded-xl border border-white/10 backdrop-blur-md">
               <div className="sm:col-span-6">
@@ -387,7 +372,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
               })}
             </div>
           </div>
-        </div>
+        </section>
       </div>
     </div>
   );

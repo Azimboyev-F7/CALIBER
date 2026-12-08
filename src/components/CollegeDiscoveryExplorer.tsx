@@ -36,11 +36,11 @@ export const CollegeDiscoveryExplorer: React.FC<CollegeDiscoveryExplorerProps> =
     'input-minimal w-full px-3 py-2.5 text-[14px] cursor-pointer';
 
   return (
-    <section className="py-16 md:py-24">
-      <div className="max-w-[1160px] mx-auto px-5 md:px-8">
-        <div className="grid gap-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-14">
+    <section className="py-24 md:py-36 scroll-mt-16">
+      <div className="max-w-[1320px] mx-auto px-5 md:px-10">
+        <div className="grid gap-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-20">
           <div>
-            <h2 className="font-display text-[30px] md:text-[40px] leading-[1.1] font-semibold text-white">
+            <h2 className="title-card text-[clamp(2.25rem,4.6vw,4rem)] text-white">
               Discover your college universe
             </h2>
             <p className="mt-4 text-[16px] text-slate-300 leading-relaxed max-w-[46ch]">
@@ -92,10 +92,10 @@ export const CollegeDiscoveryExplorer: React.FC<CollegeDiscoveryExplorerProps> =
                 <li key={university.id} className="border-b border-[var(--c-line)]">
                   <button
                     onClick={() => onNavigate('colleges')}
-                    className="group w-full text-left py-4 grid grid-cols-[minmax(0,1fr)_auto] gap-4 items-start cursor-pointer"
+                    className="group w-full text-left py-6 grid grid-cols-[minmax(0,1fr)_auto] gap-4 items-center cursor-pointer"
                   >
                     <span>
-                      <span className="block font-display text-[17px] font-semibold text-white group-hover:underline underline-offset-4 decoration-[var(--c-line-strong)]">
+                      <span className="block title-card text-[clamp(1.5rem,3vw,2.5rem)] text-white group-hover:underline underline-offset-4 decoration-[var(--c-line-strong)]">
                         {university.shortName}
                       </span>
                       <span className="block text-[13px] text-slate-400 mt-0.5">
@@ -105,7 +105,7 @@ export const CollegeDiscoveryExplorer: React.FC<CollegeDiscoveryExplorerProps> =
                         {university.popularMajors.slice(0, 2).join(' · ')}
                       </span>
                     </span>
-                    <span className="font-display text-[17px] font-semibold text-white tabular-nums">
+                    <span className="title-card text-[clamp(1.5rem,3vw,2.5rem)] text-[var(--c-accent)] tabular-nums">
                       {university.acceptanceRate}
                     </span>
                   </button>

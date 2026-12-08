@@ -1,7 +1,8 @@
+import { MotionConfig, motion } from 'motion/react';
 import React, { useState, useEffect, useRef } from 'react';
 import { ActiveScreen, ActivityItem, AwardItem, UserProfile, AnalysisResult, AuthUser } from './types';
 import { INITIAL_USER_PROFILE, INITIAL_ANALYSIS_RESULT, EMPTY_USER_PROFILE, computeLocalAnalysis } from './data/initialData';
-import { Sidebar } from './components/Sidebar';
+import { AppNav } from './components/AppNav';
 import { LandingView } from './components/LandingView';
 import { DashboardView } from './components/DashboardView';
 import { ProfileBuilderView } from './components/ProfileBuilderView';
@@ -18,7 +19,6 @@ import { ContextNotesModal } from './components/ContextNotesModal';
 import { ReviewDraftsModal } from './components/ReviewDraftsModal';
 import { UpgradeModal } from './components/UpgradeModal';
 import { SaveStatusIndicator } from './components/SaveStatusIndicator';
-import { ThemeToggle } from './components/ThemeToggle';
 import { ProfileGateOverlay } from './components/ProfileGateOverlay';
 import { CoachChatProvider } from './context/CoachChatContext';
 import { getStoredAuthUser, signOutUser, syncSessionFromSupabase, getSessionToken } from './lib/supabaseClient';
@@ -39,27 +39,6 @@ const profileFromAuthUser = (user: AuthUser): UserProfile => ({
   name: user.name || '',
   intendedMajor: user.intendedMajor || '',
 });
-
-const getScreenTitle = (screen: ActiveScreen) => {
-  switch (screen) {
-    case 'dashboard':
-      return 'Dashboard';
-    case 'coach':
-      return 'AI Admissions Coach';
-    case 'colleges':
-      return 'Target Universities';
-    case 'builder':
-      return 'Profile Builder';
-    case 'activities':
-      return 'My Activities';
-    case 'results':
-      return 'Results & Spike';
-    case 'settings':
-      return 'Settings';
-    default:
-      return 'Dashboard';
-  }
-};
 
 function StudentApp() {
   const [activeScreen, setActiveScreen] = useState<ActiveScreen>('landing');
@@ -93,7 +72,6 @@ function StudentApp() {
   const [hasUnsavedChanges, setHasUnsavedChanges] = useState(false);
   const [saveStatus, setSaveStatus] = useState<'saved' | 'saving'>('saved');
   const saveTimeoutRef = useRef<NodeJS.Timeout | null>(null);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [syncError, setSyncError] = useState<string | null>(null);
 
 
@@ -113,7 +91,6 @@ function StudentApp() {
       }
       setActiveScreen(targetScreen);
     }
-    setMobileMenuOpen(false);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -573,108 +550,34 @@ function StudentApp() {
             </div>
           </div>
         ) : (
-          /* App View with Side Navigation */
-          <div className="flex h-screen overflow-hidden bg-[var(--c-bg)] relative">
-            {/* Desktop Left Sidebar */}
-            <Sidebar
+          /* App view with top navigation */
+          <div className="flex flex-col h-screen overflow-hidden bg-[var(--c-bg)] relative">
+            <AppNav
               currentScreen={activeScreen}
               onNavigate={handleNavigate}
               userProfile={userProfile}
               onOpenUpgrade={() => setIsUpgradeOpen(true)}
               currentUser={currentUser}
               onSignOut={handleSignOut}
+              status={
+                <SaveStatusIndicator
+                  saveStatus={saveStatus}
+                  hasUnsavedChanges={hasUnsavedChanges}
+                  onReanalyze={handleRunAnalysis}
+                  isAnalyzing={isAnalyzing}
+                />
+              }
             />
 
-            {/* Mobile Drawer */}
-            {mobileMenuOpen && (
-              <div className="md:hidden fixed inset-0 top-14 z-50 bg-[var(--c-bg)] border-t border-[var(--c-line)] px-4 py-4 flex flex-col gap-0.5 overflow-y-auto">
-                {([
-                  ['dashboard', 'Dashboard', 'dashboard'],
-                  ['coach', 'AI Admissions Coach', 'psychology'],
-                  ['colleges', 'Target Universities', 'school'],
-                  ['builder', 'Profile Builder', 'edit_note'],
-                  ['activities', 'My Activities', 'history_edu'],
-                  ['results', 'Results & Spike', 'insights'],
-                  ...(!currentUser ? [['auth', 'Sign In / Register', 'login']] : []),
-                  ['settings', 'Settings', 'settings'],
-                ] as Array<[ActiveScreen, string, string]>).map(([screen, label, icon]) => (
-                  <button
-                    key={screen}
-                    onClick={() => {
-                      setActiveScreen(screen);
-                      setMobileMenuOpen(false);
-                    }}
-                    aria-current={activeScreen === screen ? 'page' : undefined}
-                    className={`px-3 py-3 rounded-lg text-left text-[16px] flex items-center gap-3 transition-colors ${
-                      activeScreen === screen ? 'bg-[var(--c-surface-2)] text-white font-medium' : 'text-slate-300 hover:text-white'
-                    }`}
-                  >
-                    <span
-                      className={`material-symbols-outlined text-[20px] ${activeScreen === screen ? 'text-[var(--c-accent)]' : 'text-slate-400'}`}
-                      aria-hidden="true"
-                    >
-                      {icon}
-                    </span>
-                    {label}
-                  </button>
-                ))}
-                <div className="pt-4 mt-auto">
-                  <button
-                    onClick={() => {
-                      setIsUpgradeOpen(true);
-                      setMobileMenuOpen(false);
-                    }}
-                    className="w-full py-3 glass-btn-secondary font-medium rounded-lg"
-                  >
-                    Upgrade to Premium
-                  </button>
-                </div>
-              </div>
-            )}
-
-            {/* Right Container: Global In-App Header + Main Content View */}
-            <div className="flex-1 flex flex-col h-full ml-0 md:ml-60 overflow-hidden relative">
-              {/* Global In-App Header Bar */}
-              <header className="h-14 shrink-0 bg-[var(--c-bg)] border-b border-[var(--c-line)] flex items-center justify-between px-4 md:px-8 z-30">
-                {/* Left: Mobile Brand / Desktop Breadcrumb Path */}
-                <div className="flex items-center gap-3">
-                  <div
-                    className="md:hidden flex items-center gap-2 cursor-pointer"
-                    onClick={() => handleNavigate('landing')}
-                  >
-                    <span className="wordmark text-[13px]">Caliber</span>
-                  </div>
-
-                  <h1 className="hidden md:block font-display text-[16px] font-semibold text-white">
-                    {getScreenTitle(activeScreen)}
-                  </h1>
-                </div>
-
-                {/* Right: Real-Time Changes Saved / Saving Indicator & Mobile Menu Toggle */}
-                <div className="flex items-center gap-2 md:gap-3">
-                  <ThemeToggle />
-                  <SaveStatusIndicator
-                    saveStatus={saveStatus}
-                    hasUnsavedChanges={hasUnsavedChanges}
-                    onReanalyze={handleRunAnalysis}
-                    isAnalyzing={isAnalyzing}
-                  />
-
-                  {/* Mobile Menu Button */}
-                  <button
-                    onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                    className="md:hidden p-1.5 text-slate-400 hover:text-white rounded-lg hover:bg-white/5 transition-all cursor-pointer"
-                    aria-label="Toggle Navigation Menu"
-                  >
-                    <span className="material-symbols-outlined text-[24px]">
-                      {mobileMenuOpen ? 'close' : 'menu'}
-                    </span>
-                  </button>
-                </div>
-              </header>
-
+            <div className="flex-1 min-h-0 flex flex-col relative">
               {/* Main Content Area */}
-              <main className="flex-1 h-full overflow-y-auto bg-transparent">
+              <main key={activeScreen} className="flex-1 min-h-0 overflow-y-auto bg-transparent">
+                <motion.div
+                  className="h-full"
+                  initial={{ opacity: 0, y: 14 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                >
                 {activeScreen === 'dashboard' && (
                   <DashboardView
                     userProfile={userProfile}
@@ -749,7 +652,7 @@ function StudentApp() {
                     onNavigate={handleNavigate}
                   />
                 )}
-
+                </motion.div>
               </main>
 
             {/* Profile completion gate — shown on all screens except builder */}
@@ -814,5 +717,9 @@ export default function App() {
   if (window.location.pathname === '/rais' || window.location.pathname.startsWith('/rais/')) {
     return <AdminApp />;
   }
-  return <StudentApp />;
+  return (
+    <MotionConfig reducedMotion="user">
+      <StudentApp />
+    </MotionConfig>
+  );
 }

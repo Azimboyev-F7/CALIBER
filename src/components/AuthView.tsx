@@ -202,7 +202,7 @@ export const AuthView: React.FC<AuthViewProps> = ({
           <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-indigo-600/20 border border-indigo-500/30 text-indigo-400 mb-1">
             <span className="material-symbols-outlined text-[24px]">school</span>
           </div>
-          <h2 className="text-[24px] md:text-[28px] font-extrabold text-white tracking-tight">
+          <h2 className="title-card text-[28px] md:text-[34px] text-white">
             {authMode === 'signin' && 'Welcome to Caliber'}
             {authMode === 'signup' && 'Create Applicant Profile'}
             {authMode === 'forgot' && 'Reset Access Password'}

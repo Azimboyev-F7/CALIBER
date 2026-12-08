@@ -13,6 +13,10 @@ interface UniversitiesViewProps {
   onShowToast?: (msg: string) => void;
 }
 
+import cambridgeImg from '../assets/universities/cambridge.jpg';
+import { PageHeader } from './ui/PageHeader';
+import { Tabs } from './ui/Tabs';
+
 export const UniversitiesView: React.FC<UniversitiesViewProps> = ({
   userProfile,
   onUpdateProfile,
@@ -147,240 +151,92 @@ export const UniversitiesView: React.FC<UniversitiesViewProps> = ({
   const safetyPct = Math.round((safeties.length / totalCollegesCount) * 100);
 
   return (
-    <div className="max-w-[1240px] mx-auto px-4 md:px-8 py-6 md:py-8 space-y-6 text-[var(--c-ink)]">
-      {/* Page Title & Global Actions */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-white/5">
-        <div>
-          <div className="flex items-center gap-2 mb-1">
-            <span className="px-2.5 py-0.5 rounded text-[12.5px] font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30r">
-              Strategic Admissions Hub
-            </span>
-            <span className="text-[13px] text-slate-400">
-              Class of '{userProfile.graduationYear.slice(-2)} Portfolio Tracker
-            </span>
-          </div>
-          <h1 className="text-[24px] md:text-[28px] font-extrabold text-white tracking-tight flex items-center gap-2.5">
-            <span className="material-symbols-outlined text-indigo-400 text-[32px]">
-              school
-            </span>
-            Target Universities &amp; Application Manager
-          </h1>
-          <p className="text-[13.5px] text-slate-300">
-            Organize your college list by admissions tiers, track application milestones, and explore university requirements.
-          </p>
-        </div>
-
-        {/* Top Actions */}
-        <div className="flex items-center gap-2.5 shrink-0">
-          <button
-            onClick={() => handleOpenAddModal()}
-            className="glass-btn-primary px-4 py-2.5 rounded-xl text-[13px] font-bold flex items-center gap-2 cursor-pointer transition-transform"
-          >
-            <span className="material-symbols-outlined text-[18px]">add_circle</span>
-            <span>Add University</span>
+    <div className="max-w-[1320px] mx-auto px-4 md:px-8 py-8 md:py-14 space-y-8 text-[var(--c-ink)]">
+      <PageHeader
+        image={cambridgeImg}
+        imagePosition="50% 60%"
+        title="Universities"
+        description="Organize your college list by admissions tiers, track application milestones, and explore university requirements."
+        actions={
+          <button onClick={() => handleOpenAddModal()} className="glass-btn-primary px-5 py-3 font-semibold text-[15px] flex items-center gap-2 cursor-pointer">
+            <span className="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            Add University
           </button>
-        </div>
-      </div>
+        }
+      />
 
-      {/* Main Tab Navigation */}
-      <div className="flex items-center border-b border-white/10 space-x-2">
-        <button
-          onClick={() => setActiveMainTab('portfolio')}
-          className={`px-4 py-3 rounded-t-xl font-bold text-[13.5px] transition-all cursor-pointer flex items-center gap-2 ${
-            activeMainTab === 'portfolio'
-              ? 'bg-indigo-500/20 text-white border-b-2 border-indigo-400'
-              : 'text-slate-400 hover:text-white hover:bg-white/5'
-          }`}
-        >
-          <span className="material-symbols-outlined text-[18px]">grid_view</span>
-          <span>My College Portfolio ({colleges.length})</span>
-        </button>
-
-        <button
-          onClick={() => setActiveMainTab('ai_recommender')}
-          className={`px-4 py-3 rounded-t-xl font-bold text-[13.5px] transition-all cursor-pointer flex items-center gap-2 ${
-            activeMainTab === 'ai_recommender'
-              ? 'bg-indigo-500/20 text-white border-b-2 border-indigo-400'
-              : 'text-amber-300 hover:text-white hover:bg-white/5'
-          }`}
-        >
-          <span className="material-symbols-outlined text-[18px] text-amber-400">straighten</span>
-          <span>AI College Match Finder</span>
-          <span className="px-1.5 py-0.5 text-[12px] font-semibold bg-amber-500/15 text-amber-300 rounded">
-            AI
-          </span>
-        </button>
-      </div>
+      <Tabs<typeof activeMainTab>
+        label="Universities section"
+        value={activeMainTab}
+        onChange={setActiveMainTab}
+        items={[
+          { id: 'portfolio', label: `My list (${colleges.length})` },
+          { id: 'ai_recommender', label: 'AI match finder' },
+        ]}
+      />
 
       {/* TAB 1: Main Portfolio View */}
       {activeMainTab === 'portfolio' && (
         <div className="space-y-6 animate-fade-in">
-          {/* Portfolio Health & Distribution Overview Banner */}
-          <div className="glass-card rounded-xl p-5 md:p-6 border border-white/15 bg-[var(--c-surface)] space-y-4">
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-              {/* 3 Category Count Pills */}
-              <div className="grid grid-cols-3 gap-3 flex-1">
-                {/* Reaches */}
-                <div
-                  onClick={() => setTierFilter(tierFilter === 'reach' ? 'all' : 'reach')}
-                  className={`p-3.5 rounded-xl border transition-all cursor-pointer text-center ${
-                    tierFilter === 'reach'
-                      ? 'bg-rose-500/25 border-rose-500/50 shadow-md'
-                      : 'bg-rose-500/10 border-rose-500/20 hover:bg-rose-500/15'
+          {/* Reach, target and safety at a glance; each figure filters the list */}
+          <section className="border-b border-[var(--c-line)] pb-8">
+            <div className="grid grid-cols-3 gap-px bg-[var(--c-line)]">
+              {([
+                ['reach', 'Reach', reaches.length, 'Under 15% admit rate', 'bg-rose-500'],
+                ['target', 'Target', targets.length, '15% to 40% match', 'bg-slate-300'],
+                ['safety', 'Safety', safeties.length, 'Over 40% likely', 'bg-emerald-500'],
+              ] as const).map(([tier, label, count, note, dot]) => (
+                <button
+                  key={tier}
+                  type="button"
+                  aria-pressed={tierFilter === tier}
+                  onClick={() => setTierFilter(tierFilter === tier ? 'all' : tier)}
+                  className={`text-left py-5 px-3 md:px-6 cursor-pointer transition-colors ${
+                    tierFilter === tier ? 'bg-[var(--c-surface-2)]' : 'bg-[var(--c-bg)] hover:bg-[var(--c-surface)]'
                   }`}
                 >
-                  <div className="text-[12px] font-semibold text-rose-300 flex items-center justify-center gap-1">
-                    <span className="w-2 h-2 rounded-full bg-rose-400"></span>
-                    <span>Reach</span>
-                  </div>
-                  <div className="text-[22px] font-black text-white mt-0.5">{reaches.length}</div>
-                  <div className="text-[12px] text-slate-400">&lt; 15% Admit Rate</div>
-                </div>
-
-                {/* Targets */}
-                <div
-                  onClick={() => setTierFilter(tierFilter === 'target' ? 'all' : 'target')}
-                  className={`p-3.5 rounded-xl border transition-all cursor-pointer text-center ${
-                    tierFilter === 'target'
-                      ? 'bg-indigo-500/25 border-indigo-500/50 shadow-md'
-                      : 'bg-indigo-500/10 border-indigo-500/20 hover:bg-indigo-500/15'
-                  }`}
-                >
-                  <div className="text-[12px] font-semibold text-indigo-300 flex items-center justify-center gap-1">
-                    <span className="w-2 h-2 rounded-full bg-indigo-400"></span>
-                    <span>Target</span>
-                  </div>
-                  <div className="text-[22px] font-black text-white mt-0.5">{targets.length}</div>
-                  <div className="text-[12px] text-slate-400">15% - 40% Match</div>
-                </div>
-
-                {/* Safeties */}
-                <div
-                  onClick={() => setTierFilter(tierFilter === 'safety' ? 'all' : 'safety')}
-                  className={`p-3.5 rounded-xl border transition-all cursor-pointer text-center ${
-                    tierFilter === 'safety'
-                      ? 'bg-emerald-500/25 border-emerald-500/50 shadow-md'
-                      : 'bg-emerald-500/10 border-emerald-500/20 hover:bg-emerald-500/15'
-                  }`}
-                >
-                  <div className="text-[12px] font-semibold text-emerald-300 flex items-center justify-center gap-1">
-                    <span className="w-2 h-2 rounded-full bg-emerald-400"></span>
-                    <span>Safety</span>
-                  </div>
-                  <div className="text-[22px] font-black text-white mt-0.5">{safeties.length}</div>
-                  <div className="text-[12px] text-slate-400">&gt; 40% Likely</div>
-                </div>
-              </div>
-
-              {/* Status Summary & Advice */}
-              <div className="md:w-80 bg-white/[0.03] p-3.5 rounded-xl border border-white/10 space-y-2 flex flex-col justify-between">
-                <div className="flex items-center justify-between">
-                  <span className="text-[12.5px] font-bold text-slate-400">
-                    Portfolio Strategy
+                  <span className="flex items-center gap-2 text-[14px] text-slate-300">
+                    <span className={`w-2.5 h-2.5 rounded-full ${dot}`} aria-hidden="true" />
+                    {label}
                   </span>
-                  <span className={`text-[12px] font-bold px-2 py-0.5 rounded border ${portfolioAdvice.badgeColor}`}>
-                    {portfolioAdvice.status}
-                  </span>
-                </div>
-
-                <div className="flex items-center justify-between text-[12.5px] text-slate-300">
-                  <span>Submitted / Admitted: <strong className="text-white">{submittedCount}</strong></span>
-                  <span>In Progress: <strong className="text-amber-300">{inProgressCount}</strong></span>
-                  <span>Draft: <strong className="text-slate-400">{notStartedCount}</strong></span>
-                </div>
-
-                <p className="text-[12.5px] text-slate-400 leading-snug">
-                  {portfolioAdvice.message}
-                </p>
-              </div>
+                  <span className="block title-card tabular-nums text-white text-[clamp(3rem,8vw,6rem)] mt-2">{count}</span>
+                  <span className="block text-[13px] text-slate-400">{note}</span>
+                </button>
+              ))}
             </div>
 
-            {/* Visual Portfolio Balance Meter */}
             {colleges.length > 0 && (
-              <div className="pt-3 border-t border-white/10 space-y-2">
-                <div className="flex items-center justify-between text-[12.5px] font-mono text-slate-400">
-                  <span className="flex items-center gap-1.5 font-sans font-bold text-slate-300">
-                    <span className="material-symbols-outlined text-indigo-400 text-[14px]">tune</span>
-                    List Distribution Balance:
-                  </span>
-                  <div className="flex items-center gap-3">
-                    <span className="text-rose-400">Reach: {reachPct}%</span>
-                    <span className="text-indigo-400">Target: {targetPct}%</span>
-                    <span className="text-emerald-400">Safety: {safetyPct}%</span>
-                  </div>
-                </div>
-                <div className="h-2 w-full bg-[var(--c-surface-2)] rounded-full overflow-hidden flex border border-white/10 p-[1px]">
-                  <div
-                    style={{ width: `${reachPct}%` }}
-                    className="h-full bg-rose-500 rounded-l-full transition-all duration-500"
-                    title={`Reach: ${reaches.length}`}
-                  />
-                  <div
-                    style={{ width: `${targetPct}%` }}
-                    className="h-full bg-slate-300 transition-all duration-500"
-                    title={`Target: ${targets.length}`}
-                  />
-                  <div
-                    style={{ width: `${safetyPct}%` }}
-                    className="h-full bg-emerald-500 rounded-r-full transition-all duration-500"
-                    title={`Safety: ${safeties.length}`}
-                  />
-                </div>
+              <div className="h-1.5 w-full rounded-full overflow-hidden flex bg-[var(--c-surface-2)]" role="img" aria-label={`Reach ${reachPct}%, target ${targetPct}%, safety ${safetyPct}%`}>
+                <div style={{ width: `${reachPct}%` }} className="bg-rose-500 transition-all duration-500" />
+                <div style={{ width: `${targetPct}%` }} className="bg-slate-300 transition-all duration-500" />
+                <div style={{ width: `${safetyPct}%` }} className="bg-emerald-500 transition-all duration-500" />
               </div>
             )}
-          </div>
+
+            <div className="mt-6 flex flex-col md:flex-row md:items-baseline justify-between gap-3">
+              <p className="text-[16px] text-slate-200 max-w-[70ch]">
+                <strong className="text-white">{portfolioAdvice.status}.</strong> {portfolioAdvice.message}
+              </p>
+              <p className="text-[14px] text-slate-400 whitespace-nowrap">
+                {submittedCount} submitted · {inProgressCount} in progress · {notStartedCount} draft
+              </p>
+            </div>
+          </section>
 
           {/* Control Bar: View Switcher (Tiers, Scatter Matrix, Stages, Timeline) */}
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 bg-white/[0.02] p-3 rounded-xl border border-white/10">
-            {/* View Mode Buttons */}
-            <div className="flex flex-wrap items-center bg-white/[0.04] p-1 rounded-xl border border-white/10 gap-1">
-              <button
-                onClick={() => setViewMode('tiers')}
-                className={`px-3 py-1.5 rounded-lg text-[13px] font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
-                  viewMode === 'tiers'
-                    ? 'bg-indigo-600 text-white shadow-md'
-                    : 'text-slate-400 hover:text-white'
-                }`}
-              >
-                <span className="material-symbols-outlined text-[16px]">folder_special</span>
-                <span>By Category Tier</span>
-              </button>
-
-              <button
-                onClick={() => setViewMode('scatter')}
-                className={`px-3 py-1.5 rounded-lg text-[13px] font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
-                  viewMode === 'scatter'
-                    ? 'bg-indigo-600 text-white shadow-md'
-                    : 'text-slate-400 hover:text-white'
-                }`}
-              >
-                <span className="material-symbols-outlined text-[16px]">bubble_chart</span>
-                <span>Selectivity vs Match Matrix</span>
-              </button>
-
-              <button
-                onClick={() => setViewMode('stages')}
-                className={`px-3 py-1.5 rounded-lg text-[13px] font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
-                  viewMode === 'stages'
-                    ? 'bg-indigo-600 text-white shadow-md'
-                    : 'text-slate-400 hover:text-white'
-                }`}
-              >
-                <span className="material-symbols-outlined text-[16px]">view_kanban</span>
-                <span>Pipeline Kanban</span>
-              </button>
-
-              <button
-                onClick={() => setViewMode('timeline')}
-                className={`px-3 py-1.5 rounded-lg text-[13px] font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
-                  viewMode === 'timeline'
-                    ? 'bg-indigo-600 text-white shadow-md'
-                    : 'text-slate-400 hover:text-white'
-                }`}
-              >
-                <span className="material-symbols-outlined text-[16px]">calendar_month</span>
-                <span>Deadlines Timeline</span>
-              </button>
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+            <div className="min-w-0 flex-1">
+              <Tabs<typeof viewMode>
+                label="List view"
+                value={viewMode}
+                onChange={setViewMode}
+                items={[
+                  { id: 'tiers', label: 'By tier' },
+                  { id: 'scatter', label: 'Match matrix' },
+                  { id: 'stages', label: 'Pipeline' },
+                  { id: 'timeline', label: 'Deadlines' },
+                ]}
+              />
             </div>
 
             {/* Search and Tier Filter */}

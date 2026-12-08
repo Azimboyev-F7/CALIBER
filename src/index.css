@@ -6,7 +6,7 @@
 }
 
 /*
- * Caliber student theme ("Light paper").
+ * Caliber student theme ("Blue hour").
  * Scoped to html.caliber so the admin console at /rais keeps its own look.
  * Tailwind v4 utilities read var(--color-*). The components were written for a
  * dark UI (text-white, slate-300 body text, slate-900 panels), so the white,
@@ -30,26 +30,26 @@
 }
 
 html.caliber {
-  --c-bg: #f6f5f1;
-  --c-surface: #fcfbf8;
-  --c-surface-2: #efede7;
-  --c-line: #e2dfd6;
-  --c-line-strong: #c9c5ba;
-  --c-ink: #16181d;
-  --c-ink-2: #44474f;
-  --c-ink-3: #686b73;
-  --c-accent: #1f6b4f;
-  --c-accent-hover: #185a42;
+  --c-bg: #f4f5fb;
+  --c-surface: #ffffff;
+  --c-surface-2: #e9ebf6;
+  --c-line: #dcdfee;
+  --c-line-strong: #bcc1db;
+  --c-ink: #0a0f2e;
+  --c-ink-2: #373d63;
+  --c-ink-3: #575d83;
+  --c-accent: #2f3fd0;
+  --c-accent-hover: #2331ad;
   --c-accent-ink: #ffffff;
   --c-scrim: rgba(22, 24, 29, 0.35);
 
   /* Chart colours (SVG attributes read these too) */
-  --ch-ink: #16181d;
-  --ch-ink-rgb: 22 24 29;
-  --ch-ink-2: #3e424a;
-  --ch-muted: #72757d;
-  --ch-label: #686b73;
-  --ch-label-strong: #565a63;
+  --ch-ink: #0a0f2e;
+  --ch-ink-rgb: 10 15 46;
+  --ch-ink-2: #373d63;
+  --ch-muted: #6a7095;
+  --ch-label: #575d83;
+  --ch-label-strong: #474d73;
   --ch-steel: #3e5f7d;
   --ch-steel-rgb: 62 95 125;
   --ch-steel-deep: #2f4a68;
@@ -59,19 +59,19 @@ html.caliber {
   --ch-sky: #276686;
   --ch-plum: #7a4a6b;
 
-  --color-white: #16181d;
+  --color-white: #0a0f2e;
 
-  --color-slate-50: #111317;
-  --color-slate-100: #1c1f25;
-  --color-slate-200: #2b2e35;
-  --color-slate-300: #3e424a;
-  --color-slate-400: #565a63;
-  --color-slate-500: #6b6e76;
-  --color-slate-600: #93959c;
-  --color-slate-700: #c9c5ba;
-  --color-slate-800: #e2dfd6;
-  --color-slate-900: #efede7;
-  --color-slate-950: #f3f2ed;
+  --color-slate-50: #080c24;
+  --color-slate-100: #121840;
+  --color-slate-200: #232a52;
+  --color-slate-300: #373d63;
+  --color-slate-400: #4b5177;
+  --color-slate-500: #62688d;
+  --color-slate-600: #8d92b1;
+  --color-slate-700: #bcc1db;
+  --color-slate-800: #dcdfee;
+  --color-slate-900: #e9ebf6;
+  --color-slate-950: #eff0f9;
 
   --color-indigo-50: #142233;
   --color-indigo-100: #1b2d42;
@@ -141,27 +141,27 @@ html.caliber {
   color-scheme: light;
 }
 
-/* Dark variant: graphite with the same green accent, lifted for contrast. */
+/* Dark variant: blue-hour navy with a lit-window amber. */
 html.caliber.theme-dark {
-  --c-bg: #121316;
-  --c-surface: #191b1f;
-  --c-surface-2: #212429;
-  --c-line: #2a2d33;
-  --c-line-strong: #3b3f47;
-  --c-ink: #ecebe6;
-  --c-ink-2: #b6b8be;
-  --c-ink-3: #8d9098;
-  --c-accent: #4fae86;
-  --c-accent-hover: #63bf97;
-  --c-accent-ink: #0b1a13;
+  --c-bg: #070b1f;
+  --c-surface: #0e1433;
+  --c-surface-2: #171e45;
+  --c-line: #222a56;
+  --c-line-strong: #3a4479;
+  --c-ink: #f5f3ee;
+  --c-ink-2: #c0c4e0;
+  --c-ink-3: #9298bf;
+  --c-accent: #ffb548;
+  --c-accent-hover: #ffc873;
+  --c-accent-ink: #1c1100;
   --c-scrim: rgba(0, 0, 0, 0.6);
 
-  --ch-ink: #ecebe6;
-  --ch-ink-rgb: 236 235 230;
-  --ch-ink-2: #c9cacd;
-  --ch-muted: #9a9ca3;
-  --ch-label: #9a9ca3;
-  --ch-label-strong: #b6b8be;
+  --ch-ink: #f5f3ee;
+  --ch-ink-rgb: 245 243 238;
+  --ch-ink-2: #cfd2e8;
+  --ch-muted: #9aa0c4;
+  --ch-label: #9aa0c4;
+  --ch-label-strong: #c0c4e0;
   --ch-steel: #8fabc6;
   --ch-steel-rgb: 143 171 198;
   --ch-steel-deep: #a9bfd4;
@@ -171,19 +171,19 @@ html.caliber.theme-dark {
   --ch-sky: #6fb2d8;
   --ch-plum: #c79ab8;
 
-  --color-white: #ecebe6;
+  --color-white: #f5f3ee;
 
-  --color-slate-50: #f4f3ef;
-  --color-slate-100: #e6e5e0;
-  --color-slate-200: #d2d2cf;
-  --color-slate-300: #b8b9bd;
-  --color-slate-400: #9a9ca3;
-  --color-slate-500: #80838b;
-  --color-slate-600: #5d6068;
-  --color-slate-700: #3b3f47;
-  --color-slate-800: #2a2d33;
-  --color-slate-900: #1e2024;
-  --color-slate-950: #16171a;
+  --color-slate-50: #f8f7f3;
+  --color-slate-100: #eae9ee;
+  --color-slate-200: #d6d8ea;
+  --color-slate-300: #c0c4e0;
+  --color-slate-400: #a0a6c9;
+  --color-slate-500: #848ab0;
+  --color-slate-600: #5d648f;
+  --color-slate-700: #3a4479;
+  --color-slate-800: #222a56;
+  --color-slate-900: #121938;
+  --color-slate-950: #0b1029;
 
   --color-indigo-50: #eef2f6;
   --color-indigo-100: #dfe7ef;
@@ -234,7 +234,7 @@ html.caliber.theme-dark select option {
 }
 
 html.caliber.theme-dark ::selection {
-  background: rgba(79, 174, 134, 0.3);
+  background: rgba(255, 181, 72, 0.32);
 }
 
 @layer base {
@@ -257,12 +257,17 @@ html.caliber.theme-dark ::selection {
   html.caliber h2,
   html.caliber h3 {
     font-family: var(--font-display);
-    letter-spacing: -0.01em;
+    letter-spacing: -0.015em;
     text-wrap: balance;
   }
 
+  html.caliber h1,
+  html.caliber h2 {
+    font-stretch: 118%;
+  }
+
   html.caliber ::selection {
-    background: rgba(31, 107, 79, 0.18);
+    background: rgba(47, 63, 208, 0.18);
     color: var(--c-ink);
   }
 
@@ -461,7 +466,7 @@ html.caliber .input-minimal::placeholder {
 html.caliber .input-minimal:focus {
   background-color: var(--c-bg) !important;
   border-color: var(--c-accent);
-  box-shadow: 0 0 0 3px rgba(31, 107, 79, 0.16);
+  box-shadow: 0 0 0 3px rgba(47, 63, 208, 0.18);
 }
 
 html.caliber .input-minimal:-webkit-autofill,
@@ -471,7 +476,7 @@ html.caliber .input-minimal:-webkit-autofill:focus {
   -webkit-text-fill-color: var(--c-ink) !important;
 }
 
-/* The one accent: solid green, white text. Used for the primary action only. */
+/* The one accent, solid. Used for the primary action only. */
 html.caliber .glass-btn-primary,
 .btn-accent {
   background: var(--c-accent);
@@ -713,4 +718,68 @@ html.caliber select option:hover {
 @keyframes fadeUp {
   from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: none; }
+}
+
+/* Cinematic system */
+.title-card {
+  font-family: var(--font-display);
+  font-stretch: 122%;
+  font-weight: 750;
+  letter-spacing: -0.035em;
+  line-height: 0.98;
+  text-wrap: balance;
+}
+
+/* Rounder, deeper surfaces and pill actions */
+html.caliber .glass-panel,
+html.caliber .glass-card,
+html.caliber .card-surface {
+  border-radius: 1.25rem;
+  box-shadow: 0 24px 48px -32px rgb(3 6 24 / 0.45);
+}
+
+html.caliber .glass-btn-primary,
+html.caliber .glass-btn-secondary {
+  border-radius: 9999px;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html.caliber .glass-btn-primary:active,
+html.caliber .glass-btn-secondary:active {
+  transform: scale(0.97);
+}
+
+html.caliber .input-minimal {
+  border-radius: 0.75rem;
+}
+
+/* Large ruler used by the landing "reading" scene */
+.ruler {
+  background-image:
+    linear-gradient(to right, var(--c-ink-3) 2px, transparent 2px),
+    linear-gradient(to right, var(--c-line-strong) 1px, transparent 1px);
+  background-size: 10% 100%, 2% 45%;
+  background-repeat: repeat-x;
+  background-position: 0 100%, 0 100%;
+}
+
+/* The landing nav sits on the night photograph, so it uses the night tokens there */
+html.caliber .on-hero {
+  --c-line-strong: rgb(255 255 255 / 0.3);
+  --c-accent: #ffb548;
+  --c-accent-hover: #ffc873;
+  --c-accent-ink: #1c1100;
+  --c-ink: #f5f3ee;
+  --color-white: #f5f3ee;
+  --color-slate-200: #e6e7f2;
+  --color-slate-300: #d6d8ea;
+  --color-slate-400: #c0c4e0;
+}
+
+/* Profile form: larger, easier fields */
+html.caliber .profile-fields input,
+html.caliber .profile-fields select:not([aria-label="GPA scale"]) {
+  padding: 0.75rem 1rem;
+  font-size: 16px;
+  border-color: var(--c-line-strong);
 }

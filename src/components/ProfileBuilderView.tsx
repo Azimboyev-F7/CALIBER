@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { ActiveScreen, UserProfile } from '../types';
 import { AICollegeRecommendationsCard } from './AICollegeRecommendationsCard';
+import studyingImg from '../assets/scenes/studying.jpg';
+import { PageHeader } from './ui/PageHeader';
 
 interface ProfileBuilderViewProps {
   userProfile: UserProfile;
@@ -37,8 +39,17 @@ export const ProfileBuilderView: React.FC<ProfileBuilderViewProps> = ({
     onUpdateProfile({ [field]: value });
   };
 
+  const readiness = [
+    { label: 'GPA', done: Boolean(userProfile.unweightedGpa), required: true },
+    { label: 'Intended major', done: Boolean(userProfile.intendedMajor), required: true },
+    { label: 'Graduation year', done: Boolean(userProfile.graduationYear), required: true },
+    { label: 'Test score', done: Boolean(userProfile.satScore || userProfile.ieltsScore), required: false },
+    { label: `Activities (${userProfile.activities.length})`, done: userProfile.activities.length > 0, required: false },
+    { label: `Honors (${userProfile.awards.length})`, done: userProfile.awards.length > 0, required: false },
+  ];
+
   return (
-    <div className="max-w-[1240px] mx-auto px-4 md:px-8 py-6 md:py-8 space-y-8 text-[var(--c-ink)]">
+    <div className="max-w-[1320px] mx-auto px-4 md:px-8 py-8 md:py-14 space-y-8 text-[var(--c-ink)]">
       {/* Toast Notification */}
       {toastMessage && (
         <div className="fixed bottom-5 right-5 z-50 glass-modal text-white font-semibold px-4 py-2.5 rounded-xl shadow-2xl flex items-center gap-2 border border-white/20 animate-fade-up text-[13px]">
@@ -47,57 +58,20 @@ export const ProfileBuilderView: React.FC<ProfileBuilderViewProps> = ({
         </div>
       )}
 
-      {/* Page Title & Subtitle + Action Button */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-1 border-b border-white/5">
-        <div className="space-y-1">
-          <div className="flex items-center gap-3">
-            <h1 className="text-[26px] md:text-[30px] font-black text-white tracking-tight">
-              Build Your Profile
-            </h1>
-            {hasUnsavedChanges && (
-              <span className="px-2.5 py-0.5 rounded text-[12.5px] font-bold bg-white/[0.03] text-amber-300 border border-[var(--c-line-strong)] animate-pulse">
-                Unsaved changes
-              </span>
-            )}
-          </div>
-          <p className="text-[13.5px] md:text-[14px] text-slate-400">
-            Detail your academic journey and extracurricular impact to generate tailored admissions insights and university admission rates.
-          </p>
-        </div>
+      <PageHeader
+        image={studyingImg}
+        imagePosition="50% 25%"
+        title="Build Your Profile"
+        description="Detail your academic journey and extracurricular impact to generate tailored admissions insights and university admission rates."
+      />
 
-        {onRunAnalysis && (
-          <button
-            id="btn-analyze-full-profile"
-            onClick={onRunAnalysis}
-            disabled={isAnalyzing}
-            className="self-start sm:self-auto shrink-0 px-5 py-3 rounded-xl btn-accent text-white font-bold text-[13.5px] flex items-center gap-2.5 transition-all duration-200 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed border border-white/20 active:scale-[0.98]"
-          >
-            {isAnalyzing ? (
-              <>
-                <span className="material-symbols-outlined text-[18px] animate-spin">progress_activity</span>
-                <span>Evaluating Profile...</span>
-              </>
-            ) : (
-              <>
-                <span className="material-symbols-outlined text-[19px] text-indigo-200">straighten</span>
-                <span>Analyze Full Profile</span>
-                <span className="material-symbols-outlined text-[18px] text-white/70">arrow_forward</span>
-              </>
-            )}
-          </button>
-        )}
-      </div>
-
-      {/* Main Top 2-Column Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        {/* Left Column: Academic Snapshot (Span 5) */}
-        <div className="lg:col-span-5 rounded-xl bg-[var(--c-bg)] border border-white/10 p-5 md:p-6 space-y-4">
-          <div className="flex items-center gap-2 text-white font-bold text-[16px] pb-1">
-            <span>Academic Snapshot</span>
-          </div>
+      <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_300px] gap-10 lg:gap-14 items-start">
+        <div className="min-w-0">
+          <section className="profile-fields border-t border-[var(--c-line-strong)] py-8 space-y-5">
+            <h2 className="title-card text-[26px] text-white">Academic Snapshot</h2>
 
           {/* Row 1: GPA (Unweighted) & IELTS Score */}
-          <div className="grid grid-cols-2 gap-3.5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <div>
               <label className="flex items-center justify-between text-[12.5px] font-semibold text-slate-300 mb-1.5">
                 <span>GPA (Unweighted)</span>
@@ -138,7 +112,7 @@ export const ProfileBuilderView: React.FC<ProfileBuilderViewProps> = ({
           </div>
 
           {/* Row 2: SAT Score & AP/IB/Honors Classes */}
-          <div className="grid grid-cols-2 gap-3.5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <div>
               <label className="block text-[12.5px] font-semibold text-slate-300 mb-1.5">
                 SAT Score
@@ -212,7 +186,7 @@ export const ProfileBuilderView: React.FC<ProfileBuilderViewProps> = ({
           </div>
 
           {/* Row 5: Intended Major & Graduation Year */}
-          <div className="grid grid-cols-2 gap-3.5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <div>
               <label className="block text-[12.5px] font-semibold text-slate-300 mb-1.5">
                 Intended Major
@@ -222,6 +196,7 @@ export const ProfileBuilderView: React.FC<ProfileBuilderViewProps> = ({
                 onChange={(e) => handleFieldChange('intendedMajor', e.target.value)}
                 className="w-full bg-[var(--c-surface)] border border-white/10 rounded-xl px-3 py-2 text-[13px] text-white focus:outline-none focus:border-indigo-500 transition-colors cursor-pointer"
               >
+                <option value="" disabled>Select your major</option>
                 <option value="Computer Science">Computer Science</option>
                 <option value="Robotics & AI Engineering">Robotics &amp; AI Engineering</option>
                 <option value="Electrical Engineering">Electrical Engineering</option>
@@ -246,22 +221,14 @@ export const ProfileBuilderView: React.FC<ProfileBuilderViewProps> = ({
               />
             </div>
           </div>
-        </div>
+          </section>
 
-        {/* Right Column: Activities (Top) + Awards (Bottom) (Span 7) */}
-        <div className="lg:col-span-7 space-y-6">
-          {/* Activities Container */}
-          <div className="rounded-xl bg-[var(--c-bg)] border border-white/10 p-5 md:p-6 space-y-4">
-            <div className="flex items-center justify-between pb-1">
-              <div className="flex items-center gap-2 text-white font-bold text-[16px]">
-                <span>Activities</span>
-              </div>
-              <button
-                onClick={onOpenAddActivity}
-                className="px-3.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-white font-semibold text-[13px] flex items-center gap-1 cursor-pointer transition-all border border-white/10"
-              >
-                <span className="material-symbols-outlined text-[14px]">add</span>
-                <span>Add Activity</span>
+          <section className="border-t border-[var(--c-line-strong)] py-8 space-y-5">
+            <div className="flex items-center justify-between gap-3">
+              <h2 className="title-card text-[26px] text-white">Activities</h2>
+              <button onClick={onOpenAddActivity} className="glass-btn-secondary px-4 py-2 text-[14px] font-semibold flex items-center gap-1.5 cursor-pointer">
+                <span className="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+                Add Activity
               </button>
             </div>
 
@@ -272,21 +239,11 @@ export const ProfileBuilderView: React.FC<ProfileBuilderViewProps> = ({
                   No activities added yet. Click &quot;+ Add Activity&quot; to build your portfolio.
                 </p>
               ) : (
-                userProfile.activities.map((act, idx) => {
-                  // Border color accents matching user's original design
-                  const borderAccent =
-                    idx === 0
-                      ? 'border-l-[4px] border-l-amber-500'
-                      : idx === 1
-                      ? 'border-l-[4px] border-l-cyan-500'
-                      : idx === 2
-                      ? 'border-l-[4px] border-l-indigo-500'
-                      : 'border-l-[4px] border-l-slate-600';
-
+                userProfile.activities.map((act) => {
                   return (
                     <div
                       key={act.id}
-                      className={`p-3.5 rounded-xl bg-[var(--c-surface)] border border-white/10 hover:border-white/20 transition-all ${borderAccent}`}
+                      className="py-4 border-b border-[var(--c-line)]"
                     >
                       <div className="flex items-start justify-between gap-2">
                         <div>
@@ -333,20 +290,14 @@ export const ProfileBuilderView: React.FC<ProfileBuilderViewProps> = ({
                 })
               )}
             </div>
-          </div>
+          </section>
 
-          {/* Awards & Honors Container */}
-          <div className="rounded-xl bg-[var(--c-bg)] border border-white/10 p-5 md:p-6 space-y-4">
-            <div className="flex items-center justify-between pb-1">
-              <div className="flex items-center gap-2 text-white font-bold text-[16px]">
-                <span>Awards &amp; Honors</span>
-              </div>
-              <button
-                onClick={onOpenAddAward}
-                className="px-3.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-white font-semibold text-[13px] flex items-center gap-1 cursor-pointer transition-all border border-white/10"
-              >
-                <span className="material-symbols-outlined text-[14px]">add</span>
-                <span>Add Award</span>
+          <section className="border-t border-[var(--c-line-strong)] py-8 space-y-5">
+            <div className="flex items-center justify-between gap-3">
+              <h2 className="title-card text-[26px] text-white">Awards &amp; Honors</h2>
+              <button onClick={onOpenAddAward} className="glass-btn-secondary px-4 py-2 text-[14px] font-semibold flex items-center gap-1.5 cursor-pointer">
+                <span className="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+                Add Award
               </button>
             </div>
 
@@ -395,8 +346,39 @@ export const ProfileBuilderView: React.FC<ProfileBuilderViewProps> = ({
                 })
               )}
             </div>
-          </div>
+          </section>
         </div>
+
+        <aside className="lg:sticky lg:top-6 rounded-[1.5rem] bg-[var(--c-surface)] border border-[var(--c-line)] p-6 flex flex-col gap-5">
+          <h2 className="title-card text-[22px] text-white">Ready to analyze?</h2>
+          <ul className="flex flex-col gap-3">
+            {readiness.map((item) => (
+              <li key={item.label} className="flex items-center gap-3 text-[14px]">
+                <span
+                  className={`material-symbols-outlined text-[20px] ${item.done ? 'text-[var(--c-accent)]' : 'text-slate-600'}`}
+                  aria-hidden="true"
+                >
+                  {item.done ? 'check_circle' : 'radio_button_unchecked'}
+                </span>
+                <span className={item.done ? 'text-white' : 'text-slate-400'}>{item.label}</span>
+                <span className="sr-only">{item.done ? 'added' : 'missing'}</span>
+                {item.required && !item.done && <span className="ml-auto text-[12px] text-slate-400">Required</span>}
+              </li>
+            ))}
+          </ul>
+          {hasUnsavedChanges && <p className="text-[13px] text-slate-300">You have changes that are not analyzed yet.</p>}
+          {onRunAnalysis && (
+            <button
+              id="btn-analyze-full-profile"
+              onClick={onRunAnalysis}
+              disabled={isAnalyzing}
+              className="glass-btn-primary font-semibold text-[15px] py-3.5 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              {isAnalyzing && <span className="material-symbols-outlined text-[18px] animate-spin" aria-hidden="true">progress_activity</span>}
+              {isAnalyzing ? 'Evaluating Profile...' : 'Analyze Full Profile'}
+            </button>
+          )}
+        </aside>
       </div>
 
       {/* Full Width AI University Recommendations & Estimated Admission Rates */}
@@ -405,43 +387,6 @@ export const ProfileBuilderView: React.FC<ProfileBuilderViewProps> = ({
         onUpdateProfile={onUpdateProfile}
         onShowToast={showToast}
       />
-
-      {/* Bottom Full Evaluation Bar */}
-      {onRunAnalysis && (
-        <div className="rounded-xl p-6 bg-[var(--c-surface)] border border-indigo-500/30 flex flex-col md:flex-row items-center justify-between gap-5">
-          <div className="space-y-1 text-center md:text-left">
-            <div className="flex items-center justify-center md:justify-start gap-2">
-              <span className="material-symbols-outlined text-indigo-400 text-[22px]">rocket_launch</span>
-              <h3 className="text-[17px] font-bold text-white">
-                Ready for Full Holistic Evaluation?
-              </h3>
-            </div>
-            <p className="text-[13px] text-slate-300 max-w-xl">
-              Calculate your overall Admissions Tier, Narrative &amp; Spike Rating, tailored SWOT breakdown, and 6-month actionable roadmap.
-            </p>
-          </div>
-
-          <button
-            id="btn-analyze-full-profile-bottom"
-            onClick={onRunAnalysis}
-            disabled={isAnalyzing}
-            className="w-full md:w-auto px-6 py-3.5 rounded-xl btn-accent text-white font-bold text-[14px] flex items-center justify-center gap-2.5 transition-all duration-200 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed border border-white/20 active:scale-[0.98] shrink-0"
-          >
-            {isAnalyzing ? (
-              <>
-                <span className="material-symbols-outlined text-[19px] animate-spin">progress_activity</span>
-                <span>Evaluating Profile...</span>
-              </>
-            ) : (
-              <>
-                <span className="material-symbols-outlined text-[20px] text-indigo-200">straighten</span>
-                <span>Analyze Full Profile &amp; Generate Roadmap</span>
-                <span className="material-symbols-outlined text-[19px] text-white/70">arrow_forward</span>
-              </>
-            )}
-          </button>
-        </div>
-      )}
     </div>
   );
 };

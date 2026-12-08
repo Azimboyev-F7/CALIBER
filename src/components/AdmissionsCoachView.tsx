@@ -70,6 +70,9 @@ function getEcLiftRecommendation(act: any): string {
   return 'Take on an officer role, produce a measurable external outcome (publication, competition placement, funds raised), and document it.';
 }
 
+import debateImg from '../assets/scenes/debate.jpg';
+import { PageHeader } from './ui/PageHeader';
+
 export const AdmissionsCoachView: React.FC<AdmissionsCoachViewProps> = ({
   userProfile,
   analysis,
@@ -84,142 +87,96 @@ export const AdmissionsCoachView: React.FC<AdmissionsCoachViewProps> = ({
       id: 'chat' as CoachMode,
       title: 'Admission coach',
       desc: 'Ask custom questions to an AI model trained on top-tier admissions rubric',
-      icon: 'psychology',
-      badge: 'Live Gemini'
+      icon: 'psychology'
     },
     {
       id: 'weaknesses' as CoachMode,
       title: 'Weakness & Red Flags Clinic',
       desc: 'Proactively identify and neutralize application vulnerabilities before submitting',
-      icon: 'gpp_maybe',
-      badge: 'Critical'
+      icon: 'gpp_maybe'
     },
     {
       id: 'spike' as CoachMode,
       title: 'Spike & Narrative Architect',
       desc: 'Synthesize your activities into a memorable, distinctive admissions hook',
-      icon: 'flare',
-      badge: 'High Impact'
+      icon: 'flare'
     },
     {
       id: 'essay' as CoachMode,
       title: 'Common App Essay Ideator',
       desc: 'Generate unique, non-cliché personal statement angles from your background',
-      icon: 'auto_stories',
-      badge: 'Essential'
+      icon: 'auto_stories'
     },
     {
       id: 'eclift' as CoachMode,
       title: 'EC Tier Accelerator',
       desc: 'Step-by-step roadmap to upgrade Tier 2 & 3 pursuits into Tier 1 distinction',
-      icon: 'trending_up',
-      badge: 'Actionable'
+      icon: 'trending_up'
     }
   ];
 
   return (
-    <div className="p-4 md:p-6 max-w-6xl mx-auto space-y-5 animate-fade-up text-left">
-      {/* Essential Tool Banner / Hero */}
-      <div className="relative overflow-hidden rounded-xl border border-indigo-500/30 bg-[var(--c-surface)] p-5 md:p-6 backdrop-blur-xl">
+    <div className="max-w-[1320px] mx-auto px-4 md:px-8 py-8 md:py-14 space-y-8 text-left text-[var(--c-ink)]">
+      <PageHeader
+        image={debateImg}
+        imagePosition="50% 20%"
+        title="Coach"
+        description="Your personalized college strategist. Stress-test your profile against the criteria selective admissions committees use."
+        actions={
+          <button onClick={onOpenContextNotes} className="glass-btn-secondary px-5 py-3 font-semibold text-[15px] flex items-center gap-2 cursor-pointer">
+            <span className="material-symbols-outlined text-[18px]" aria-hidden="true">note_alt</span>
+            Edit context notes
+          </button>
+        }
+      />
 
-        <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div className="space-y-2 max-w-2xl">
-            <div className="flex items-center gap-2 flex-wrap">
-              <span className="border border-[var(--c-line-strong)] bg-[var(--c-surface)] text-slate-200 font-semibold text-[12px] px-2.5 py-0.5 rounded shadow-md flex items-center gap-1">
-                <span className="material-symbols-outlined text-[13px]">verified</span>
-                Essential Strategy Engine
-              </span>
-              <span className="text-[12.5px] text-emerald-300 font-semibold bg-emerald-500/15 border border-emerald-500/30 px-2 py-0.5 rounded flex items-center gap-1">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                Gemini 3.7 Flash Online
-              </span>
-            </div>
+      <div className="grid gap-8 lg:grid-cols-[280px_minmax(0,1fr)] lg:items-start">
+        <div className="min-w-0 lg:sticky lg:top-6">
+          <nav aria-label="Coach tools" className="flex lg:flex-col gap-1 overflow-x-auto">
+            {strategyTools.map((tool) => {
+              const isSelected = activeMode === tool.id;
+              return (
+                <button
+                  key={tool.id}
+                  type="button"
+                  aria-pressed={isSelected}
+                  onClick={() => setActiveMode(tool.id)}
+                  className={`shrink-0 text-left rounded-2xl px-4 py-3 cursor-pointer transition-colors ${
+                    isSelected ? 'bg-[var(--c-surface-2)] text-white' : 'text-slate-300 hover:bg-[var(--c-surface)] hover:text-white'
+                  }`}
+                >
+                  <span className="flex items-center gap-3">
+                    <span className="material-symbols-outlined text-[20px]" aria-hidden="true">{tool.icon}</span>
+                    <span className="text-[15px] font-semibold whitespace-nowrap lg:whitespace-normal">{tool.title}</span>
+                  </span>
+                  {isSelected && <span className="hidden lg:block text-[13px] text-slate-400 mt-2">{tool.desc}</span>}
+                </button>
+              );
+            })}
+          </nav>
 
-            <h1 className="text-[22px] md:text-[26px] font-extrabold text-white tracking-tight">
-              AI Admissions Coach &amp; Strategy Suite
-            </h1>
-
-            <p className="text-[13px] text-slate-300 leading-relaxed">
-              Your personalized college strategist. Trained to stress-test your profile against criteria used by Ivy League, Stanford, and top-20 admissions committees.
-            </p>
-          </div>
-
-          {/* Quick Profile Snapshot Badge */}
-          <div className="flex flex-col gap-2 p-3 bg-white/[0.04] border border-white/10 rounded-xl backdrop-blur-md md:min-w-[240px]">
-            <div className="flex items-center justify-between text-[12.5px] text-slate-400">
-              <span>Target Profile:</span>
-              <span className="font-bold text-indigo-300">{userProfile.intendedMajor}</span>
-            </div>
-            <div className="flex items-center justify-between text-[12.5px] text-slate-400">
-              <span>Spike Archetype:</span>
-              <span className="font-bold text-amber-300">{analysis.spikeCategory}</span>
-            </div>
-            <div className="flex items-center justify-between text-[12.5px] text-slate-400">
-              <span>Narrative Cohesion:</span>
-              <span className="font-bold text-emerald-400">{analysis.narrativeCohesionScore}%</span>
-            </div>
-            <button
-              onClick={onOpenContextNotes}
-              className="mt-1 text-[12.5px] text-indigo-300 hover:text-white font-semibold flex items-center justify-center gap-1 py-1 rounded bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-500/30 transition-all cursor-pointer"
-            >
-              <span className="material-symbols-outlined text-[13px]">note_alt</span>
-              Edit Admissions Context Notes
-            </button>
-          </div>
+          <dl className="hidden lg:flex flex-col gap-3 mt-8 pt-6 border-t border-[var(--c-line)] text-[14px]">
+            {[
+              ['Intended major', userProfile.intendedMajor],
+              ['Spike', analysis.spikeCategory],
+              ['Narrative cohesion', `${analysis.narrativeCohesionScore}%`],
+            ].map(([term, value]) => (
+              <div key={term}>
+                <dt className="text-[13px] text-slate-400">{term}</dt>
+                <dd className="text-white font-medium">{value}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
 
-        {/* Feature Mode Selector Pills */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 mt-5 pt-4 border-t border-white/10">
-          {strategyTools.map((tool) => {
-            const isSelected = activeMode === tool.id;
-            return (
-              <button
-                key={tool.id}
-                onClick={() => setActiveMode(tool.id)}
-                className={`p-3 rounded-xl text-left transition-all cursor-pointer relative ${
-                  isSelected
-                    ? tool.id === 'weaknesses'
-                      ? 'bg-rose-600/30 border border-rose-400/60 text-white'
-                      : 'bg-indigo-600/30 border border-indigo-400/60 text-white'
-                    : 'bg-white/[0.03] border border-white/10 hover:bg-white/[0.07] text-slate-300'
-                }`}
-              >
-                <div className="flex items-center justify-between mb-1">
-                  <span
-                    className={`material-symbols-outlined text-[18px] ${
-                      isSelected
-                        ? tool.id === 'weaknesses' ? 'text-rose-300' : 'text-indigo-300'
-                        : 'text-slate-400'
-                    }`}
-                  >
-                    {tool.icon}
-                  </span>
-                  <span
-                    className={`text-[12px] font-bold px-1.5 py-0.5 rounded ${
-                      isSelected
-                        ? tool.id === 'weaknesses' ? 'bg-rose-500 text-white' : 'bg-indigo-400 text-[var(--c-bg)]'
-                        : 'bg-white/10 text-slate-300'
-                    }`}
-                  >
-                    {tool.badge}
-                  </span>
-                </div>
-                <div className="text-[13px] font-bold truncate">{tool.title}</div>
-                <div className="text-[12px] text-slate-400 line-clamp-1 mt-0.5">
-                  {tool.desc}
-                </div>
-              </button>
-            );
-          })}
-        </div>
-      </div>
-
+        <div className="min-w-0">
       {/* Main Interactive Work Area based on Selected Mode */}
       {activeMode === 'chat' && (
         <div className="space-y-4">
           <AdmissionsCoachChat
             userProfile={userProfile}
             analysis={analysis}
+            tall
           />
         </div>
       )}
@@ -332,8 +289,8 @@ export const AdmissionsCoachView: React.FC<AdmissionsCoachViewProps> = ({
       )}
 
       {activeMode === 'spike' && (
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div className="md:col-span-2 glass-panel p-5 rounded-xl border border-white/10 space-y-4">
+        <div className="grid grid-cols-1 xl:grid-cols-3 gap-4">
+          <div className="xl:col-span-2 glass-panel p-5 rounded-xl border border-white/10 space-y-4">
             <div className="flex items-center justify-between border-b border-white/10 pb-3">
               <div className="flex items-center gap-2 flex-wrap">
                 <span className="material-symbols-outlined text-amber-400 text-[20px]">flare</span>
@@ -466,7 +423,7 @@ export const AdmissionsCoachView: React.FC<AdmissionsCoachViewProps> = ({
             </span>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             {userProfile.activities.map((act) => (
               <div key={act.id} className="p-3.5 rounded-xl bg-white/[0.03] border border-white/10 space-y-2">
                 <div className="flex items-center justify-between">
@@ -488,6 +445,8 @@ export const AdmissionsCoachView: React.FC<AdmissionsCoachViewProps> = ({
           </div>
         </div>
       )}
+        </div>
+      </div>
     </div>
   );
 };

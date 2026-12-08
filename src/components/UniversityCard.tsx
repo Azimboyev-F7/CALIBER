@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { CollegeTarget, CollegeCategory, CollegeApplicationStatus } from '../types';
+import { campusPhotoFor } from '../data/campusPhotos';
 import { getUniversityInfoByName } from '../data/universitiesDatabase';
 
 interface UniversityCardProps {
@@ -96,11 +97,23 @@ export const UniversityCard: React.FC<UniversityCardProps> = ({
     : 'hover:border-emerald-500/40';
 
   const dbInfo = getUniversityInfoByName(college.name);
+  const photo = campusPhotoFor(college.name);
 
   return (
     <div
       className={`glass-card rounded-xl p-4 md:p-5 border border-white/10 ${borderGlow} transition-all duration-300 flex flex-col justify-between space-y-4 group relative`}
     >
+      {photo && (
+        <button
+          type="button"
+          onClick={() => onOpenDetails(college)}
+          aria-label={`Open ${college.name}`}
+          className="-mx-4 -mt-4 md:-mx-5 md:-mt-5 block h-40 overflow-hidden rounded-t-xl cursor-pointer"
+        >
+          <img src={photo.src} alt="" loading="lazy" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+        </button>
+      )}
+
       {/* Top Row: Name, Location, and Tier Badge */}
       <div>
         <div className="flex items-start justify-between gap-3">

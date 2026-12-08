@@ -5,7 +5,11 @@ import { TargetCollegesSummaryWidget } from './TargetCollegesSummaryWidget';
 import { CollegeApplicationTimeline } from './CollegeApplicationTimeline';
 import { ExportPDFModal } from './ExportPDFModal';
 import { PDFPreviewModal } from './PDFPreviewModal';
+import { PhotoBanner } from './ui/PhotoBanner';
+import { campusPhotoFor } from '../data/campusPhotos';
+import studyingImg from '../assets/scenes/studying.jpg';
 import { CaliperScale } from './CaliperScale';
+import { ScoreStage } from './dashboard/ScoreStage';
 import { ScoreEvaluationBadge } from './ScoreEvaluationBadge';
 import { exportProfileToPDF } from '../utils/exportProfilePDF';
 
@@ -185,85 +189,59 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
     if (totalColleges > 0 && safeties.length === 0 && reaches.length >= 2) {
       return {
         title: 'De-Risk Portfolio: Add 2 Safety Anchors',
-        tag: 'Portfolio Health Risk',
-        tagColor: 'text-rose-300 bg-rose-500/15 border-rose-500/30',
-        icon: 'shield_with_heart',
-        iconColor: 'text-rose-400',
-        impactScore: 'High Strategic ROI',
         impactBadge: '+25% Safety Margin',
         description: `You currently have ${reaches.length} Reach institutions but zero Safety colleges. Admissions advisors strongly advise keeping at least 2 target or safety anchors with >50% admit rates to prevent an admissions blank.`,
         actionLabel: 'Add Safety Schools',
         actionTarget: () => onNavigate('colleges'),
-        iconBg: 'bg-rose-500/10 border-rose-500/25',
       };
     }
 
     if (userProfile.activities.length < 5) {
       return {
         title: 'Expand Common App Activities (5+ Slots)',
-        tag: 'Extracurricular Depth',
-        tagColor: 'text-indigo-300 bg-indigo-500/15 border-indigo-500/30',
-        icon: 'format_list_bulleted_add',
-        iconColor: 'text-indigo-400',
-        impactScore: 'Primary Admissions Factor',
         impactBadge: '+15-20% Ivy/T20 Lift',
         description: `The Common App provides 10 slots for activities. With only ${userProfile.activities.length} recorded, admissions committees lack full visibility into your sustained commitments and leadership.`,
         actionLabel: 'Log Extracurriculars',
         actionTarget: () => onNavigate('activities'),
-        iconBg: 'bg-indigo-500/10 border-indigo-500/25',
       };
     }
 
     if (tier1or2Activities.length === 0 && userProfile.activities.length >= 1) {
       return {
         title: 'Elevate an Activity to Tier 1 or Tier 2 Impact',
-        tag: 'Narrative Spike Deepening',
-        tagColor: 'text-purple-300 bg-purple-500/15 border-purple-500/30',
-        icon: 'upgrade',
-        iconColor: 'text-purple-400',
-        impactScore: 'Distinctiveness Multiplier',
         impactBadge: 'Top 5% Differentiator',
         description: 'Your logged activities currently sit at Tier 3/4 (school/local participation). Escalate your strongest commitment to state/national recognition, independent publication, or regional founding.',
         actionLabel: 'Refine & Escalate',
         actionTarget: () => onNavigate('activities'),
-        iconBg: 'bg-purple-500/10 border-purple-500/25',
       };
     }
 
     if (totalColleges === 0) {
       return {
         title: 'Build Initial 3-Tier University Target List',
-        tag: 'Admissions Calibration',
-        tagColor: 'text-emerald-300 bg-emerald-500/15 border-emerald-500/30',
-        icon: 'account_balance',
-        iconColor: 'text-emerald-400',
-        impactScore: 'Essential Baseline',
         impactBadge: 'Calibrate Admissions Odds',
         description: 'Add your aspirational and target universities across Reach, Target, and Safety tiers so Caliber can benchmark your academic & EC profile against real admissions cohorts.',
         actionLabel: 'Explore Universities',
         actionTarget: () => onNavigate('colleges'),
-        iconBg: 'bg-emerald-500/10 border-emerald-500/25',
       };
     }
 
     // Default to AI priority recommendation
     return {
       title: analysis.priorityRecommendation?.title || 'Prioritize Strategic Profile Polish',
-      tag: 'Strategic Admissions Move',
-      tagColor: 'text-amber-300 bg-white/[0.03] border-[var(--c-line-strong)]',
-      icon: 'straighten',
-      iconColor: 'text-amber-400',
-      impactScore: 'AI Coach Recommendation',
       impactBadge: 'Highest Leverage ROI',
       description: analysis.priorityRecommendation?.description || 'Focus on closing gaps identified in your comprehensive profile analysis.',
       actionLabel: 'Review Strategy Roadmap',
       actionTarget: () => onNavigate('results'),
-      iconBg: 'bg-white/[0.03] border-[var(--c-line-strong)]',
     };
   }, [userProfile, analysis, onNavigate]);
 
+  // Lead with a campus the student is actually aiming at.
+  const heroCollege = userProfile.targetColleges?.find((college) => campusPhotoFor(college.name));
+  const heroPhoto = heroCollege && campusPhotoFor(heroCollege.name);
+
   return (
-    <div className="max-w-[1140px] mx-auto px-4 md:px-8 py-6 md:py-8 flex flex-col gap-6 text-[var(--c-ink)]">
+    <div className="max-w-[1320px] mx-auto px-4 md:px-8 py-8 md:py-14 flex flex-col gap-10 text-[var(--c-ink)]">
       {/* Toast Notification */}
       {toastMessage && (
         <div className="fixed bottom-5 right-5 z-50 glass-modal text-white font-semibold px-4 py-2.5 rounded-xl shadow-2xl flex items-center gap-2 border border-white/20 animate-fade-up text-[13px]">
@@ -273,192 +251,165 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
       )}
 
       {/* Main Welcome & Header Section */}
-      <section className="flex flex-col gap-3">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div>
-            <h1 className="text-[22px] md:text-[26px] font-bold text-white tracking-tight">
-              Welcome back, {userProfile.name.split(' ')[0]}.
-            </h1>
-            <p className="text-[13px] text-slate-400">
-              High School Class of '{userProfile.graduationYear.slice(-2)} • Target Major: <span className="text-indigo-300 font-semibold">{userProfile.intendedMajor}</span>
-            </p>
-          </div>
-
-          <div className="flex items-center gap-2.5 flex-wrap sm:flex-nowrap">
-            <button
-              onClick={onReanalyze}
-              disabled={isAnalyzing}
-              title={hasUnsavedChanges ? "You have unsaved profile changes! Click to re-analyze with AI." : "Run AI Analysis"}
-              className={`px-4 py-2.5 rounded-xl text-[13px] font-bold flex items-center gap-2 cursor-pointer transition-all ${
-                hasUnsavedChanges
-                  ? 'glass-btn-primary'
-                  : 'glass-btn-primary'
-              } disabled:opacity-50`}
-            >
-              <span
-                className={`material-symbols-outlined text-[16px] ${
-                  isAnalyzing ? 'animate-spin' : ''
-                }`}
-                style={{ fontVariationSettings: "'FILL' 1" }}
-              >
-                {isAnalyzing ? 'sync' : 'straighten'}
-              </span>
-              <span>{isAnalyzing ? 'Analyzing Profile...' : 'Run AI Analysis'}</span>
-              {hasUnsavedChanges && !isAnalyzing && (
-                <span className="flex h-2 w-2 relative ml-0.5">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-300 opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-amber-400"></span>
-                </span>
-              )}
-            </button>
-
-            {/* Consolidated Export Dossier Dropdown */}
-            <div className="relative" ref={dossierDropdownRef}>
-              <button
-                onClick={() => setIsDossierDropdownOpen((prev) => !prev)}
-                className={`glass-btn-secondary px-3.5 py-2.5 rounded-xl text-[13px] font-semibold flex items-center gap-2 cursor-pointer transition-all ${
-                  isDossierDropdownOpen ? 'border-indigo-400/60 text-white bg-white/10' : 'hover:border-indigo-400/40 text-slate-200 hover:text-white'
-                }`}
-                title="Export or preview candidate admissions dossier"
-                aria-expanded={isDossierDropdownOpen}
-                aria-haspopup="true"
-              >
-                <span className={`material-symbols-outlined text-[16px] text-rose-400 ${isExportingDirectly ? 'animate-spin' : ''}`}>
-                  {isExportingDirectly ? 'progress_activity' : 'picture_as_pdf'}
-                </span>
-                <span>Export Dossier</span>
-                <span className={`material-symbols-outlined text-[16px] text-slate-400 transition-transform duration-200 ${isDossierDropdownOpen ? 'rotate-180 text-white' : ''}`}>
-                  expand_more
-                </span>
-              </button>
-
-              {/* Dropdown Menu */}
-              {isDossierDropdownOpen && (
-                <div className="absolute right-0 top-full mt-2 w-72 rounded-xl bg-[var(--c-surface)]/95 backdrop-blur-2xl border border-white/15 shadow-[0_20px_40px_rgba(22,24,29,0.12)] p-2 z-50 flex flex-col gap-1 animate-in fade-in zoom-in-95 duration-150">
-                  <div className="px-3 py-1.5 text-[12.5px] font-bold text-slate-400 flex items-center justify-between border-b border-white/10 pb-1.5 mb-0.5">
-                    <span>Admissions Dossier</span>
-                    <span className="text-[12px] text-indigo-300 font-semibold px-1.5 py-0.5 rounded bg-indigo-500/20 border border-indigo-500/30">PDF</span>
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setIsDossierDropdownOpen(false);
-                      setIsPreviewModalOpen(true);
-                    }}
-                    className="w-full flex items-start gap-3 p-2 rounded-xl hover:bg-white/[0.08] text-left transition-colors cursor-pointer group"
-                  >
-                    <div className="w-8 h-8 rounded-lg bg-indigo-500/15 border border-indigo-500/30 flex items-center justify-center shrink-0 mt-0.5 text-indigo-400 group-hover:bg-indigo-500/25 transition-colors">
-                      <span className="material-symbols-outlined text-[17px]">preview</span>
-                    </div>
-                    <div>
-                      <div className="text-[13px] font-semibold text-white group-hover:text-indigo-300 transition-colors">
-                        Preview PDF Dossier
-                      </div>
-                      <div className="text-[12.5px] text-slate-400 leading-snug">
-                        Review candidate dossier in-app before saving
-                      </div>
-                    </div>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setIsDossierDropdownOpen(false);
-                      handleExportPDF();
-                    }}
-                    disabled={isExportingDirectly}
-                    className="w-full flex items-start gap-3 p-2 rounded-xl hover:bg-white/[0.08] text-left transition-colors cursor-pointer group disabled:opacity-50"
-                  >
-                    <div className="w-8 h-8 rounded-lg bg-rose-500/15 border border-rose-500/30 flex items-center justify-center shrink-0 mt-0.5 text-rose-400 group-hover:bg-rose-500/25 transition-colors">
-                      <span className={`material-symbols-outlined text-[17px] ${isExportingDirectly ? 'animate-spin' : ''}`}>
-                        {isExportingDirectly ? 'progress_activity' : 'download'}
-                      </span>
-                    </div>
-                    <div>
-                      <div className="text-[13px] font-semibold text-white group-hover:text-rose-300 transition-colors">
-                        {isExportingDirectly ? 'Generating PDF...' : 'Download PDF Dossier'}
-                      </div>
-                      <div className="text-[12.5px] text-slate-400 leading-snug">
-                        Instant complete candidate portfolio (.pdf)
-                      </div>
-                    </div>
-                  </button>
-
-                  <div className="h-[1px] bg-white/10 my-1 mx-1" />
-
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setIsDossierDropdownOpen(false);
-                      setIsExportModalOpen(true);
-                    }}
-                    className="w-full flex items-start gap-3 p-2 rounded-xl hover:bg-white/[0.08] text-left transition-colors cursor-pointer group"
-                  >
-                    <div className="w-8 h-8 rounded-lg bg-white/[0.03] border border-[var(--c-line-strong)] flex items-center justify-center shrink-0 mt-0.5 text-amber-400 group-hover:bg-white/[0.03] transition-colors">
-                      <span className="material-symbols-outlined text-[17px]">tune</span>
-                    </div>
-                    <div>
-                      <div className="text-[13px] font-semibold text-white group-hover:text-amber-300 transition-colors">
-                        Customize Dossier...
-                      </div>
-                      <div className="text-[12.5px] text-slate-400 leading-snug">
-                        Configure included sections, schools & options
-                      </div>
-                    </div>
-                  </button>
-                </div>
-              )}
-            </div>
-          </div>
-        </div>
-
-        {/* Profile Health & Completeness Banner */}
-        <div className="glass-panel p-5 md:p-6 rounded-xl relative overflow-hidden flex flex-col gap-5 border border-white/15">
-          <div className="absolute -right-10 -top-10 w-48 h-48 hidden rounded-full blur-2xl pointer-events-none"></div>
-
-          <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 relative z-10">
-            <div className="flex-1">
-              <div className="flex items-center gap-2 mb-1.5 flex-wrap">
-                <span className="text-[13px] font-medium text-slate-300">Profile Readiness</span>
-                <span className="text-[13px] text-slate-400">Updated from your latest academic &amp; EC data</span>
-              </div>
-              <h2 className="text-[18px] md:text-[20px] font-semibold text-white mb-1">
-                Admissions Standing:{' '}
-                <span className="font-bold text-white ">
-                  {analysis.overallRating}
-                </span>
-              </h2>
-              <p className="text-[13px] md:text-[14px] text-slate-300 max-w-xl leading-relaxed flex items-center gap-1.5 flex-wrap">
-                <span>Your narrative spike in <strong className="text-white">{analysis.spikeCategory}</strong></span>
+      <section className="flex flex-col gap-8">
+        <PhotoBanner
+          src={heroPhoto?.src ?? studyingImg}
+          position="50% 40%"
+          caption={heroPhoto && `${heroPhoto.label}, on your list`}
+        >
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+            <div>
+              <p className="text-[16px] text-slate-300">
+                {[
+                  `Welcome back${userProfile.name ? `, ${userProfile.name.split(' ')[0]}` : ''}.`,
+                  userProfile.graduationYear && `Class of '${userProfile.graduationYear.slice(-2)}.`,
+                  userProfile.intendedMajor && `Aiming for ${userProfile.intendedMajor}.`,
+                ].filter(Boolean).join(' ')}
+              </p>
+              <h1 className="title-card mt-3 text-[clamp(2.5rem,6vw,5.25rem)] text-white">{analysis.overallRating}</h1>
+              <p className="mt-4 text-[17px] text-slate-300 flex items-center gap-2 flex-wrap">
+                <span>Your narrative spike is <strong className="text-white">{analysis.spikeCategory}</strong>.</span>
                 <ScoreEvaluationBadge type="ai-evaluated" />
-                <span>provides a distinctive competitive angle for top institutions.</span>
               </p>
             </div>
 
-            <div className="flex items-center gap-2.5 shrink-0 flex-wrap">
+            <div className="flex items-center gap-2.5 flex-wrap sm:flex-nowrap">
               <button
-                onClick={() => onNavigate('results')}
-                className="glass-btn-secondary px-3.5 py-2 rounded-xl text-[13px] font-bold flex items-center gap-1.5 whitespace-nowrap cursor-pointer hover:border-indigo-400/40 transition-colors"
+                onClick={onReanalyze}
+                disabled={isAnalyzing}
+                title={hasUnsavedChanges ? "You have unsaved profile changes! Click to re-analyze with AI." : "Run AI Analysis"}
+                className={`px-4 py-2.5 rounded-xl text-[13px] font-bold flex items-center gap-2 cursor-pointer transition-all ${
+                  hasUnsavedChanges
+                    ? 'glass-btn-primary'
+                    : 'glass-btn-primary'
+                } disabled:opacity-50`}
               >
-                <span>View Results &amp; Spike</span>
-                <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
+                <span
+                  className={`material-symbols-outlined text-[16px] ${
+                    isAnalyzing ? 'animate-spin' : ''
+                  }`}
+                  style={{ fontVariationSettings: "'FILL' 1" }}
+                >
+                  {isAnalyzing ? 'sync' : 'straighten'}
+                </span>
+                <span>{isAnalyzing ? 'Analyzing Profile...' : 'Run AI Analysis'}</span>
+                {hasUnsavedChanges && !isAnalyzing && (
+                  <span className="flex h-2 w-2 relative ml-0.5">
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-300 opacity-75"></span>
+                    <span className="relative inline-flex rounded-full h-2 w-2 bg-amber-400"></span>
+                  </span>
+                )}
               </button>
 
-              <button
-                onClick={() => onNavigate('activities')}
-                className="glass-btn-secondary px-3.5 py-2 rounded-xl text-[13px] font-bold flex items-center gap-1.5 whitespace-nowrap cursor-pointer hover:border-indigo-400/40 transition-colors"
-              >
-                <span className="material-symbols-outlined text-[16px]">history_edu</span>
-                Manage Activities ({totalPursuits})
-              </button>
+              {/* Consolidated Export Dossier Dropdown */}
+              <div className="relative" ref={dossierDropdownRef}>
+                <button
+                  onClick={() => setIsDossierDropdownOpen((prev) => !prev)}
+                  className={`glass-btn-secondary px-3.5 py-2.5 rounded-xl text-[13px] font-semibold flex items-center gap-2 cursor-pointer transition-all ${
+                    isDossierDropdownOpen ? 'border-indigo-400/60 text-white bg-white/10' : 'hover:border-indigo-400/40 text-slate-200 hover:text-white'
+                  }`}
+                  title="Export or preview candidate admissions dossier"
+                  aria-expanded={isDossierDropdownOpen}
+                  aria-haspopup="true"
+                >
+                  <span className={`material-symbols-outlined text-[16px] text-rose-400 ${isExportingDirectly ? 'animate-spin' : ''}`}>
+                    {isExportingDirectly ? 'progress_activity' : 'picture_as_pdf'}
+                  </span>
+                  <span>Export Dossier</span>
+                  <span className={`material-symbols-outlined text-[16px] text-slate-400 transition-transform duration-200 ${isDossierDropdownOpen ? 'rotate-180 text-white' : ''}`}>
+                    expand_more
+                  </span>
+                </button>
+
+                {/* Dropdown Menu */}
+                {isDossierDropdownOpen && (
+                  <div className="absolute right-0 top-full mt-2 w-72 rounded-xl bg-[var(--c-surface)]/95 backdrop-blur-2xl border border-white/15 shadow-[0_20px_40px_rgba(22,24,29,0.12)] p-2 z-50 flex flex-col gap-1 animate-in fade-in zoom-in-95 duration-150">
+                    <div className="px-3 py-1.5 text-[12.5px] font-bold text-slate-400 flex items-center justify-between border-b border-white/10 pb-1.5 mb-0.5">
+                      <span>Admissions Dossier</span>
+                      <span className="text-[12px] text-indigo-300 font-semibold px-1.5 py-0.5 rounded bg-indigo-500/20 border border-indigo-500/30">PDF</span>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setIsDossierDropdownOpen(false);
+                        setIsPreviewModalOpen(true);
+                      }}
+                      className="w-full flex items-start gap-3 p-2 rounded-xl hover:bg-white/[0.08] text-left transition-colors cursor-pointer group"
+                    >
+                      <div className="w-8 h-8 rounded-lg bg-indigo-500/15 border border-indigo-500/30 flex items-center justify-center shrink-0 mt-0.5 text-indigo-400 group-hover:bg-indigo-500/25 transition-colors">
+                        <span className="material-symbols-outlined text-[17px]">preview</span>
+                      </div>
+                      <div>
+                        <div className="text-[13px] font-semibold text-white group-hover:text-indigo-300 transition-colors">
+                          Preview PDF Dossier
+                        </div>
+                        <div className="text-[12.5px] text-slate-400 leading-snug">
+                          Review candidate dossier in-app before saving
+                        </div>
+                      </div>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setIsDossierDropdownOpen(false);
+                        handleExportPDF();
+                      }}
+                      disabled={isExportingDirectly}
+                      className="w-full flex items-start gap-3 p-2 rounded-xl hover:bg-white/[0.08] text-left transition-colors cursor-pointer group disabled:opacity-50"
+                    >
+                      <div className="w-8 h-8 rounded-lg bg-rose-500/15 border border-rose-500/30 flex items-center justify-center shrink-0 mt-0.5 text-rose-400 group-hover:bg-rose-500/25 transition-colors">
+                        <span className={`material-symbols-outlined text-[17px] ${isExportingDirectly ? 'animate-spin' : ''}`}>
+                          {isExportingDirectly ? 'progress_activity' : 'download'}
+                        </span>
+                      </div>
+                      <div>
+                        <div className="text-[13px] font-semibold text-white group-hover:text-rose-300 transition-colors">
+                          {isExportingDirectly ? 'Generating PDF...' : 'Download PDF Dossier'}
+                        </div>
+                        <div className="text-[12.5px] text-slate-400 leading-snug">
+                          Instant complete candidate portfolio (.pdf)
+                        </div>
+                      </div>
+                    </button>
+
+                    <div className="h-[1px] bg-white/10 my-1 mx-1" />
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setIsDossierDropdownOpen(false);
+                        setIsExportModalOpen(true);
+                      }}
+                      className="w-full flex items-start gap-3 p-2 rounded-xl hover:bg-white/[0.08] text-left transition-colors cursor-pointer group"
+                    >
+                      <div className="w-8 h-8 rounded-lg bg-white/[0.03] border border-[var(--c-line-strong)] flex items-center justify-center shrink-0 mt-0.5 text-amber-400 group-hover:bg-white/[0.03] transition-colors">
+                        <span className="material-symbols-outlined text-[17px]">tune</span>
+                      </div>
+                      <div>
+                        <div className="text-[13px] font-semibold text-white group-hover:text-amber-300 transition-colors">
+                          Customize Dossier...
+                        </div>
+                        <div className="text-[12.5px] text-slate-400 leading-snug">
+                          Configure included sections, schools & options
+                        </div>
+                      </div>
+                    </button>
+                  </div>
+                )}
+              </div>
             </div>
           </div>
+        </PhotoBanner>
 
+        <ScoreStage analysis={analysis} />
+
+        <div className="flex flex-col">
           {/* Profile Completeness Gauge Bar */}
           <div 
             id="profile-completeness-gauge"
-            className="pt-4 border-t border-white/10 relative z-10 flex flex-col gap-2.5"
+            className="flex flex-col gap-2.5"
           >
             <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-2">
@@ -554,204 +505,51 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
         </div>
       </section>
 
-      {/* Dashboard Metrics Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
-        {/* Current Standing & Progress Card */}
-        <div className="lg:col-span-1 glass-card rounded-xl p-5 flex flex-col justify-between h-full">
-          <div>
-            <div className="flex items-center justify-between mb-4">
-              <h3 className="font-display text-[16px] font-semibold text-white">
-                Portfolio Score Breakdown
-              </h3>
-              <span className="text-[13px] text-slate-400">{analysis.overallRating}</span>
-            </div>
+      {/* Highest-leverage move */}
+      <section className="rounded-[1.75rem] bg-[#2436b8] text-white p-6 md:p-12 grid gap-8 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:gap-16">
+        <div className="flex flex-col items-start gap-5">
+          <h2 className="title-card text-[clamp(1.75rem,3.6vw,3.25rem)]">{highestLeverageMove.title}</h2>
+          <p className="text-[16px] md:text-[17px] leading-relaxed text-white/85 max-w-[58ch]">
+            {highestLeverageMove.description}
+          </p>
+          <button
+            onClick={highestLeverageMove.actionTarget}
+            className="rounded-full bg-[#ffb548] hover:bg-[#ffc873] text-[#1c1100] font-semibold px-7 py-3 text-[15px] cursor-pointer transition-[background-color,transform] active:scale-[0.97]"
+          >
+            {highestLeverageMove.actionLabel}
+          </button>
+        </div>
 
-            <div className="flex flex-col gap-5 mb-5">
-              {[
-                { label: 'Academic Rigor', value: analysis.academicRigorScore, badge: 'calculated' as const },
-                { label: 'Extracurricular Depth', value: analysis.extracurricularDepthScore, badge: 'calculated' as const },
-                { label: 'Narrative Cohesion', value: analysis.narrativeCohesionScore, badge: 'ai-evaluated' as const },
-              ].map((row) => (
-                <div key={row.label}>
-                  <div className="flex justify-between items-baseline mb-1.5">
-                    <span className="flex items-center gap-1.5 text-[14px] text-slate-200">
-                      {row.label}
-                      <ScoreEvaluationBadge type={row.badge} />
+        <div className="flex flex-col justify-between gap-6">
+          {analysis.immediateNextSteps && analysis.immediateNextSteps.length > 0 && (
+            <ul className="border-t border-white/25">
+              {analysis.immediateNextSteps.slice(0, 3).map((step) => (
+                <li key={step.id} className="border-b border-white/25">
+                  <button onClick={() => onNavigate('results')} className="w-full py-4 flex items-start gap-3 text-left text-[15px] cursor-pointer hover:opacity-80">
+                    <span className="material-symbols-outlined text-[19px]" aria-hidden="true">
+                      {step.completed ? 'check_circle' : 'radio_button_unchecked'}
                     </span>
-                    <span className="font-display text-[16px] font-semibold text-white tabular-nums">{row.value}%</span>
-                  </div>
-                  <CaliperScale value={row.value} />
-                </div>
+                    <span>{step.text}</span>
+                  </button>
+                </li>
               ))}
-            </div>
-          </div>
-
-          <div className="pt-4 border-t border-white/10 flex items-center justify-between mt-auto">
-            <span className="text-[12.5px] text-slate-400">
-              Last evaluation: {userProfile.lastAnalyzedDate}
-            </span>
-            <button
-              onClick={onReanalyze}
-              disabled={isAnalyzing}
-              className={`text-[13px] font-semibold transition-colors flex items-center gap-1 cursor-pointer disabled:opacity-50 px-2.5 py-1 rounded-lg ${
-                hasUnsavedChanges
-                  ? 'text-[var(--c-accent)] border border-[var(--c-line-strong)] hover:bg-white/[0.04]'
-                  : 'text-slate-300 hover:text-white'
-              }`}
-            >
-              <span className={`material-symbols-outlined text-[15px] ${isAnalyzing ? 'animate-spin' : ''}`}>
-                {isAnalyzing ? 'sync' : 'straighten'}
-              </span>
-              {isAnalyzing ? 'Evaluating...' : hasUnsavedChanges ? 'Run AI Analysis' : 'Re-calculate'}
-            </button>
+            </ul>
+          )}
+          <div className="flex flex-wrap gap-x-6 gap-y-2 text-[14px] font-medium">
+            <button onClick={onOpenContextNotes} className="underline underline-offset-4 cursor-pointer">Context notes</button>
+            <button onClick={onOpenReviewDrafts} className="underline underline-offset-4 cursor-pointer">Review drafts</button>
+            <button onClick={() => onNavigate('results')} className="underline underline-offset-4 cursor-pointer">Detailed roadmap</button>
           </div>
         </div>
+      </section>
 
-        {/* Stats & Targets Column */}
-        <div className="lg:col-span-2 flex flex-col gap-5">
-          {/* Quick Stats Row */}
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-3.5">
-            <div 
-              onClick={() => onNavigate('builder')}
-              className="glass-card glass-card-hover rounded-xl p-4 flex flex-col items-center justify-center text-center gap-1 cursor-pointer transition-transform"
-            >
-              <span className="material-symbols-outlined text-indigo-400 text-[24px]">
-                school
-              </span>
-              <span className="text-[18px] font-bold text-white">
-                Class of '{userProfile.graduationYear.slice(-2)}
-              </span>
-              <span className="text-[12.5px] text-slate-400 font-medium">Graduation Cohort</span>
-            </div>
-
-            <div 
-              onClick={() => onNavigate('activities')}
-              className="glass-card glass-card-hover rounded-xl p-4 flex flex-col items-center justify-center text-center gap-1 cursor-pointer transition-transform"
-            >
-              <span className="material-symbols-outlined text-indigo-400 text-[24px]">
-                volunteer_activism
-              </span>
-              <span className="text-[18px] font-bold text-white">
-                {totalPursuits}
-              </span>
-              <span className="text-[12.5px] text-slate-400 font-medium">Logged Activities</span>
-            </div>
-
-            <div 
-              onClick={() => onNavigate('builder')}
-              className="glass-card glass-card-hover rounded-xl p-4 flex flex-col items-center justify-center text-center gap-1 col-span-2 md:col-span-1 cursor-pointer transition-transform"
-            >
-              <span className="material-symbols-outlined text-amber-400 text-[24px]">
-                emoji_events
-              </span>
-              <span className="text-[18px] font-bold text-white">
-                {totalAwards}
-              </span>
-              <span className="text-[12.5px] text-slate-400 font-medium">Honors &amp; Awards</span>
-            </div>
-          </div>
-
-          {/* Highest-Leverage Strategic Action Card */}
-          <div className="glass-card rounded-xl p-5 md:p-6 flex-1 flex flex-col justify-between relative overflow-hidden border border-white/15">
-            <div className="absolute -right-8 -top-8 w-36 h-36 hidden rounded-full blur-xl pointer-events-none" />
-
-            <div className="relative z-10">
-              <div className="flex items-center justify-between gap-2 mb-3 flex-wrap">
-                <div className="flex items-center gap-2">
-                  <span className={`material-symbols-outlined ${highestLeverageMove.iconColor} text-[18px]`}>
-                    bolt
-                  </span>
-                  <h3 className="text-[12.5px] font-bold text-slate-300">
-                    Highest-leverage move
-                  </h3>
-                  <span className={`px-2 py-0.5 rounded text-[12px] font-bold border ${highestLeverageMove.tagColor}`}>
-                    {highestLeverageMove.tag}
-                  </span>
-                </div>
-
-                <div className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-[12.5px] font-semibold">
-                  <span className="material-symbols-outlined text-[13px]">trending_up</span>
-                  <span>{highestLeverageMove.impactBadge}</span>
-                </div>
-              </div>
-
-              <div className="flex flex-col md:flex-row gap-4 items-start">
-                <div className={`w-11 h-11 rounded-xl ${highestLeverageMove.iconBg} border flex items-center justify-center shrink-0`}>
-                  <span className={`material-symbols-outlined ${highestLeverageMove.iconColor} text-[22px]`}>
-                    {highestLeverageMove.icon}
-                  </span>
-                </div>
-                <div className="flex-1 space-y-1.5">
-                  <h4 className="text-[16px] md:text-[17px] font-bold text-white tracking-tight">
-                    {highestLeverageMove.title}
-                  </h4>
-                  <p className="text-[13px] md:text-[14px] text-slate-300 leading-relaxed">
-                    {highestLeverageMove.description}
-                  </p>
-                </div>
-              </div>
-
-              {/* Pending Next Steps Checklist Preview */}
-              {analysis.immediateNextSteps && analysis.immediateNextSteps.length > 0 && (
-                <div className="mt-3.5 pt-3 border-t border-white/10 flex flex-col gap-1.5">
-                  <span className="text-[12px] font-bold text-slate-400">
-                    Next Tactical Steps:
-                  </span>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
-                    {analysis.immediateNextSteps.slice(0, 2).map((step) => (
-                      <div
-                        key={step.id}
-                        onClick={() => onNavigate('results')}
-                        className="flex items-center gap-2 p-2 rounded-lg bg-white/[0.03] hover:bg-white/[0.06] border border-white/5 hover:border-white/15 transition-all text-[13px] text-slate-300 cursor-pointer group"
-                      >
-                        <span className={`material-symbols-outlined text-[14px] ${step.completed ? 'text-emerald-400' : 'text-slate-500 group-hover:text-amber-400'}`}>
-                          {step.completed ? 'check_circle' : 'radio_button_unchecked'}
-                        </span>
-                        <span className="truncate group-hover:text-white transition-colors">
-                          {step.text}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </div>
-
-            <div className="pt-4 flex flex-wrap items-center gap-2.5 mt-3 border-t border-white/10 relative z-10">
-              <button
-                onClick={highestLeverageMove.actionTarget}
-                className="px-4 py-1.5 glass-btn-secondary rounded-lg text-[13px] font-medium flex items-center gap-1.5 cursor-pointer transition-colors"
-              >
-                <span className="material-symbols-outlined text-[15px]">play_arrow</span>
-                {highestLeverageMove.actionLabel}
-              </button>
-
-              <button
-                onClick={onOpenContextNotes}
-                className="px-3.5 py-1.5 glass-btn-secondary rounded-lg text-[13px] font-semibold flex items-center gap-1.5 cursor-pointer hover:border-indigo-400/40 transition-colors"
-              >
-                <span className="material-symbols-outlined text-[15px]">add</span>
-                Context Notes
-              </button>
-
-              <button
-                onClick={onOpenReviewDrafts}
-                className="px-3.5 py-1.5 glass-btn-secondary rounded-lg text-[13px] font-semibold flex items-center gap-1.5 cursor-pointer hover:border-indigo-400/40 transition-colors"
-              >
-                <span className="material-symbols-outlined text-[15px]">auto_stories</span>
-                Review Drafts
-              </button>
-
-              <button
-                onClick={() => onNavigate('results')}
-                className="px-3.5 py-1.5 text-indigo-300 hover:text-white text-[13px] font-semibold transition-colors ml-auto flex items-center gap-1 cursor-pointer"
-              >
-                Detailed Roadmap →
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
+      <p className="flex flex-wrap items-center gap-x-8 gap-y-2 text-[14px] text-slate-400">
+        <button onClick={() => onNavigate('activities')} className="hover:text-white cursor-pointer">{totalPursuits} activities logged</button>
+        <button onClick={() => onNavigate('builder')} className="hover:text-white cursor-pointer">{totalAwards} honors and awards</button>
+        {userProfile.lastAnalyzedDate && (
+          <button onClick={() => onNavigate('results')} className="hover:text-white cursor-pointer">Last evaluation: {userProfile.lastAnalyzedDate}</button>
+        )}
+      </p>
 
       {/* College Application Timeline Component */}
       <CollegeApplicationTimeline

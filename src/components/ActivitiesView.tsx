@@ -65,6 +65,10 @@ function evaluateActivityImpact(desc: string) {
     hasVerbs,
   };
 }
+import roboticsImg from '../assets/scenes/robotics.jpg';
+import { PageHeader } from './ui/PageHeader';
+import { StatRow } from './ui/StatRow';
+import { Tabs } from './ui/Tabs';
 
 export const ActivitiesView: React.FC<ActivitiesViewProps> = ({
   userProfile,
@@ -137,118 +141,49 @@ export const ActivitiesView: React.FC<ActivitiesViewProps> = ({
   };
 
   return (
-    <div className="max-w-[1240px] mx-auto px-4 md:px-8 py-6 md:py-8 space-y-6 text-[var(--c-ink)]">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-3 pb-2 border-b border-white/5">
-        <div>
-          <div className="flex items-center gap-2 mb-1">
-            <span className="px-2.5 py-0.5 rounded text-[12.5px] font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30r">
-              Common App Activity Section
-            </span>
-            <span className="text-[13px] text-slate-400">
-              10-Slot Portfolio &amp; Narrative Builder
-            </span>
-          </div>
-          <h2 className="text-[24px] md:text-[28px] font-extrabold text-white tracking-tight flex items-center gap-2.5">
-            <span className="material-symbols-outlined text-indigo-400 text-[32px]">history_edu</span>
-            My Activities &amp; Narrative Spike
-          </h2>
-          <p className="text-[13.5px] text-slate-300 max-w-xl leading-relaxed">
-            Manage your extracurricular portfolio, calculate weekly time commitments, and use AI to craft punchy, 150-character descriptions.
-          </p>
-        </div>
-
-        <div className="flex items-center gap-2.5 shrink-0">
-          <button
-            onClick={onOpenAddActivity}
-            className="px-4 py-2.5 glass-btn-primary font-bold rounded-xl text-[13px] flex items-center gap-1.5 cursor-pointer transition-transform"
-          >
-            <span className="material-symbols-outlined text-[17px]">add</span>
+    <div className="max-w-[1320px] mx-auto px-4 md:px-8 py-8 md:py-14 space-y-8 text-[var(--c-ink)]">
+      <PageHeader
+        image={roboticsImg}
+        imagePosition="50% 25%"
+        title="Activities"
+        description="Manage your extracurricular portfolio, calculate weekly time commitments, and use AI to craft punchy, 150-character descriptions."
+        actions={
+          <button onClick={onOpenAddActivity} className="glass-btn-primary px-5 py-3 font-semibold text-[15px] flex items-center gap-2 cursor-pointer">
+            <span className="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
             Add Activity
           </button>
-        </div>
-      </div>
+        }
+      />
 
-      {/* Summary Metrics Bar */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-3.5">
-        <div className="glass-card rounded-xl p-4 flex items-center gap-3.5">
-          <div className="w-10 h-10 rounded-xl bg-indigo-500/20 border border-indigo-500/40 flex items-center justify-center shrink-0">
-            <span className="material-symbols-outlined text-indigo-400 text-[20px]">timer</span>
-          </div>
-          <div>
-            <div className="text-[19px] font-bold text-white font-mono">{totalHours} hrs/wk</div>
-            <div className="text-[12.5px] text-slate-400">Weekly Extracurricular Load</div>
-          </div>
-        </div>
+      <StatRow
+        stats={[
+          { label: 'Common App slots', value: `${userProfile.activities.length}/10`, note: 'Officers read them in your order' },
+          { label: 'Hours per week', value: totalHours },
+          { label: 'Leadership roles', value: leadershipCount },
+          { label: 'Tier 1 and 2', value: tier1Or2Count },
+        ]}
+      />
 
-        <div className="glass-card rounded-xl p-4 flex items-center gap-3.5">
-          <div className="w-10 h-10 rounded-xl bg-purple-500/20 border border-purple-500/40 flex items-center justify-center shrink-0">
-            <span className="material-symbols-outlined text-purple-400 text-[20px]">military_tech</span>
-          </div>
-          <div>
-            <div className="text-[19px] font-bold text-white font-mono">{leadershipCount} Roles</div>
-            <div className="text-[12.5px] text-slate-400">Officer / Captain Positions</div>
-          </div>
-        </div>
-
-        <div className="glass-card rounded-xl p-4 flex items-center gap-3.5">
-          <div className="w-10 h-10 rounded-xl bg-rose-500/20 border border-rose-500/40 flex items-center justify-center shrink-0">
-            <span className="material-symbols-outlined text-rose-400 text-[20px]">flare</span>
-          </div>
-          <div>
-            <div className="text-[19px] font-bold text-white font-mono">{tier1Or2Count} Top-Tier</div>
-            <div className="text-[12.5px] text-slate-400">Tier 1 &amp; Tier 2 Distinction</div>
-          </div>
-        </div>
-
-        <div className="glass-card rounded-xl p-4 flex items-center gap-3.5">
-          <div className="w-10 h-10 rounded-xl bg-sky-500/20 border border-sky-500/40 flex items-center justify-center shrink-0">
-            <span className="material-symbols-outlined text-sky-400 text-[20px]">view_list</span>
-          </div>
-          <div>
-            <div className="text-[19px] font-bold text-white font-mono">{userProfile.activities.length} / 10</div>
-            <div className="text-[12.5px] text-slate-400">Common App Slots Populated</div>
-          </div>
-        </div>
-      </div>
-
-      {/* Toolbar: View Switcher (Cards vs Common App Official Preview) */}
-      <div className="flex items-center justify-between gap-3 bg-white/[0.02] p-2.5 rounded-xl border border-white/10 flex-wrap">
-        <div className="flex items-center bg-white/[0.04] p-1 rounded-xl border border-white/10 gap-1">
-          <button
-            onClick={() => setViewMode('cards')}
-            className={`px-3 py-1.5 rounded-lg text-[13px] font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
-              viewMode === 'cards'
-                ? 'bg-indigo-600 text-white shadow-md'
-                : 'text-slate-400 hover:text-white'
-            }`}
-          >
-            <span className="material-symbols-outlined text-[16px]">grid_view</span>
-            <span>Interactive Cards</span>
-          </button>
-
-          <button
-            onClick={() => setViewMode('common_app_preview')}
-            className={`px-3 py-1.5 rounded-lg text-[13px] font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
-              viewMode === 'common_app_preview'
-                ? 'bg-indigo-600 text-white shadow-md'
-                : 'text-slate-400 hover:text-white'
-            }`}
-          >
-            <span className="material-symbols-outlined text-[16px]">description</span>
-            <span>Common App 10-Slot Preview</span>
-          </button>
-        </div>
-
-        <div className="text-[13px] text-slate-400 flex items-center gap-2">
-          <span className="material-symbols-outlined text-indigo-400 text-[16px]">info</span>
-          <span>Admissions officers evaluate your top 10 activities in order of importance.</span>
-        </div>
-      </div>
+      <Tabs<typeof viewMode>
+        label="Activity view"
+        value={viewMode}
+        onChange={setViewMode}
+        items={[
+          { id: 'cards', label: 'Your activities' },
+          { id: 'common_app_preview', label: 'Common App preview' },
+        ]}
+      />
 
       {/* VIEW 1: Standard Interactive Cards */}
       {viewMode === 'cards' && (
-        <div className="space-y-3.5 animate-fade-in">
+        <ol>
+          {userProfile.activities.length === 0 && (
+            <li className="py-14 flex flex-col items-start gap-4">
+              <p className="title-card text-[28px] text-white">No activities yet</p>
+              <p className="text-[15px] text-slate-300 max-w-[48ch]">Add the one you spend the most time on first. You can reorder them later.</p>
+              <button onClick={onOpenAddActivity} className="glass-btn-secondary px-5 py-2.5 text-[14px] font-semibold cursor-pointer">Add your first activity</button>
+            </li>
+          )}
           {userProfile.activities.map((act, index) => {
             const tierColors: Record<number, { label: string; style: string }> = {
               1: { label: 'Tier 1 (National/Top)', style: 'bg-rose-500/20 text-rose-300 border-rose-500/30' },
@@ -260,11 +195,11 @@ export const ActivitiesView: React.FC<ActivitiesViewProps> = ({
             const impactCritique = evaluateActivityImpact(act.description || '');
 
             return (
-              <div
+              <li
                 key={act.id}
-                className="glass-card glass-card-hover rounded-xl p-4 md:p-5 transition-all flex flex-col md:flex-row justify-between items-start md:items-center gap-4 group relative"
+                className="py-7 border-b border-[var(--c-line)] flex flex-col md:flex-row justify-between items-start gap-5"
               >
-                <div className="flex items-start gap-3.5 flex-1 min-w-0">
+                <div className="flex items-start gap-5 flex-1 min-w-0">
                   {/* Order Rank and Up/Down Movers */}
                   <div className="flex flex-col items-center justify-center pt-0.5 shrink-0 text-slate-500">
                     <button
@@ -275,8 +210,8 @@ export const ActivitiesView: React.FC<ActivitiesViewProps> = ({
                     >
                       <span className="material-symbols-outlined text-[16px]">arrow_drop_up</span>
                     </button>
-                    <span className="text-[13px] font-mono font-bold text-slate-400">
-                      #{index + 1}
+                    <span className="title-card tabular-nums text-[40px] w-14 text-center text-white">
+                      {index + 1}
                     </span>
                     <button
                       onClick={() => handleMoveOrder(index, 'down')}
@@ -290,8 +225,8 @@ export const ActivitiesView: React.FC<ActivitiesViewProps> = ({
 
                   <div className="space-y-2 flex-1 min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
-                      <h3 className="text-[16px] font-bold text-white truncate">{act.title}</h3>
-                      <span className="text-[13px] text-slate-300 font-medium">({act.role})</span>
+                      <h3 className="title-card text-[22px] text-white w-full">{act.title}</h3>
+                      <span className="text-[14px] text-slate-200 font-medium mr-1">{act.role}</span>
                       <span className="px-2 py-0.5 rounded text-[12px] font-medium glass-pill text-slate-200">
                         {act.category}
                       </span>
@@ -352,10 +287,10 @@ export const ActivitiesView: React.FC<ActivitiesViewProps> = ({
                     <span className="material-symbols-outlined text-[16px]">delete</span>
                   </button>
                 </div>
-              </div>
+              </li>
             );
           })}
-        </div>
+        </ol>
       )}
 
       {/* VIEW 2: Common App Official 10-Slot Visual Preview */}

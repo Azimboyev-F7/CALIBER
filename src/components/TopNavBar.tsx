@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useState } from 'react';
+import { useMotionValueEvent, useScroll } from 'motion/react';
 import { ActiveScreen, AuthUser } from '../types';
 import { ThemeToggle } from './ThemeToggle';
 
@@ -22,9 +23,17 @@ export const TopNavBar: React.FC<TopNavBarProps> = ({
   currentUser,
   onSignOut,
 }) => {
+  const { scrollY } = useScroll();
+  const [overHero, setOverHero] = useState(() => window.scrollY < 40);
+  useMotionValueEvent(scrollY, 'change', (y) => setOverHero(y < 40));
+
   return (
-    <nav className="sticky top-0 z-50 bg-[var(--c-bg)]/95 border-b border-[var(--c-line)]">
-      <div className="flex justify-between items-center w-full px-5 md:px-8 max-w-[1160px] mx-auto h-14">
+    <nav
+      className={`sticky top-0 z-50 border-b transition-colors duration-300 ${
+        overHero ? 'on-hero border-transparent bg-transparent' : 'bg-[var(--c-bg)]/90 backdrop-blur-xl border-[var(--c-line)]'
+      }`}
+    >
+      <div className="flex justify-between items-center w-full px-5 md:px-10 max-w-[1320px] mx-auto h-16">
         <button
           type="button"
           className="wordmark text-[14px] cursor-pointer hover:opacity-80 transition-opacity"

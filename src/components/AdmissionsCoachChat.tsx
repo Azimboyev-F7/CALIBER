@@ -4,6 +4,7 @@ import { CoachMessageRenderer } from './CoachMessageRenderer';
 import { useCoachChat } from '../context/CoachChatContext';
 
 interface AdmissionsCoachChatProps {
+  tall?: boolean;
   userProfile: UserProfile;
   analysis: AnalysisResult;
 }
@@ -17,7 +18,8 @@ const DEFAULT_PROMPTS = [
 
 export const AdmissionsCoachChat: React.FC<AdmissionsCoachChatProps> = ({
   userProfile,
-  analysis
+  analysis,
+  tall = false
 }) => {
   const {
     messages,
@@ -47,7 +49,9 @@ export const AdmissionsCoachChat: React.FC<AdmissionsCoachChatProps> = ({
   const messagesEndRef = useRef<HTMLDivElement | null>(null);
 
   const scrollToBottom = () => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    // Scroll the message list itself; scrollIntoView would also scroll the page and clip its header.
+    const list = messagesEndRef.current?.parentElement;
+    list?.scrollTo({ top: list.scrollHeight, behavior: 'smooth' });
   };
 
   useEffect(() => {
@@ -206,7 +210,7 @@ export const AdmissionsCoachChat: React.FC<AdmissionsCoachChatProps> = ({
       </div>
 
       {/* Message History */}
-      <div className="p-4 md:p-5 flex-1 min-h-[300px] max-h-[440px] overflow-y-auto space-y-3.5 bg-[var(--c-bg)]">
+      <div className={`p-4 md:p-5 flex-1 overflow-y-auto space-y-3.5 bg-[var(--c-bg)] ${tall ? 'min-h-[420px] max-h-[max(420px,62vh)]' : 'min-h-[300px] max-h-[440px]'}`}>
         {messages.map((msg) => {
           const isCoach = msg.sender === 'coach';
           return (
