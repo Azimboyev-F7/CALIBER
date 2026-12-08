@@ -24,7 +24,7 @@ export const ContextNotesModal: React.FC<ContextNotesModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-[#020617]/80 backdrop-blur-md flex items-center justify-center p-4">
+    <div className="fixed inset-0 z-50 bg-[var(--c-bg)]/80 backdrop-blur-md flex items-center justify-center p-4">
       <div className="glass-modal max-w-md w-full p-5 md:p-6 space-y-4 shadow-2xl animate-fade-up">
         <div className="flex items-center justify-between border-b border-white/10 pb-3">
           <div className="flex items-center gap-2">
@@ -37,7 +37,7 @@ export const ContextNotesModal: React.FC<ContextNotesModalProps> = ({
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-3 text-left">
-          <p className="text-[12.5px] text-slate-300">
+          <p className="text-[13px] text-slate-300">
             Provide context on family circumstances, unusual school constraints, or the core philosophical question driving your academic spike.
           </p>
 
@@ -55,13 +55,13 @@ export const ContextNotesModal: React.FC<ContextNotesModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="px-3.5 py-1.5 text-[12px] text-slate-300 hover:text-white cursor-pointer"
+              className="px-3.5 py-1.5 text-[13px] text-slate-300 hover:text-white cursor-pointer"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="px-4 py-2 glass-btn-primary font-bold rounded-xl text-[12px] cursor-pointer"
+              className="px-4 py-2 glass-btn-primary font-bold rounded-xl text-[13px] cursor-pointer"
             >
               Save Context Notes
             </button>

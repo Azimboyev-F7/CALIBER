@@ -6,6 +6,12 @@ interface UpgradeModalProps {
   onClose: () => void;
 }
 
+const Check = () => (
+  <span className="material-symbols-outlined text-[17px] text-slate-400 mt-px" aria-hidden="true">
+    check
+  </span>
+);
+
 export const UpgradeModal: React.FC<UpgradeModalProps> = ({ isOpen, onClose }) => {
   const [contactMessageVisible, setContactMessageVisible] = useState(false);
   const [proUntil, setProUntil] = useState<string | null>(null);
@@ -20,86 +26,92 @@ export const UpgradeModal: React.FC<UpgradeModalProps> = ({ isOpen, onClose }) =
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 bg-[#020617]/80 backdrop-blur-md flex items-center justify-center p-4">
-      <div className="glass-modal max-w-xl w-full p-5 md:p-6 space-y-4 shadow-2xl animate-fade-up">
-        <div className="flex items-center justify-between border-b border-white/10 pb-3">
-          <div className="flex items-center gap-2">
-            <span className="material-symbols-outlined text-indigo-400 text-[22px]">workspace_premium</span>
-            <h3 className="text-[18px] font-bold text-white">Caliber Premium</h3>
+    <div
+      className="fixed inset-0 z-50 bg-[var(--c-scrim)] flex items-center justify-center p-4"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="upgrade-title"
+    >
+      <div className="glass-modal rounded-xl max-w-2xl w-full max-h-[92vh] overflow-y-auto animate-fade-up">
+        <div className="flex items-start justify-between px-6 pt-6 md:px-8 md:pt-7">
+          <div>
+            <h3 id="upgrade-title" className="font-display text-[22px] font-semibold text-white">
+              Caliber Premium
+            </h3>
+            <p className="mt-2 text-[14px] text-slate-300 leading-relaxed max-w-[52ch]">
+              Unlock institutional-grade AI models trained on over 250,000 verified top-20 college admissions decisions.
+            </p>
           </div>
-          <button onClick={onClose} className="text-slate-400 hover:text-white p-1 cursor-pointer">
-            <span className="material-symbols-outlined text-[18px]">close</span>
+          <button
+            onClick={onClose}
+            aria-label="Close"
+            className="text-slate-400 hover:text-white p-1.5 -mr-1.5 rounded-md hover:bg-white/5 cursor-pointer"
+          >
+            <span className="material-symbols-outlined text-[20px]">close</span>
           </button>
         </div>
 
-        <p className="text-[13px] text-slate-300 leading-relaxed">
-          Unlock institutional-grade AI models trained on over 250,000 verified top-20 college admissions decisions.
-        </p>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-          {/* Free Tier */}
-          <div className="p-4 rounded-2xl border border-white/10 bg-white/[0.03] space-y-3 backdrop-blur-md">
-            <div>
-              <span className="text-[10.5px] font-bold uppercase text-slate-400 tracking-wider">Current Plan</span>
-              <h4 className="text-[16px] font-bold text-white mt-0.5">Free Tier</h4>
-              <div className="text-[22px] font-extrabold text-white mt-1">$0</div>
-            </div>
-            <ul className="space-y-2 text-[12px] text-slate-300">
-              <li className="flex items-center gap-1.5"><span className="text-indigo-400">✓</span> Basic Academic Rigor &amp; EC scoring</li>
-              <li className="flex items-center gap-1.5"><span className="text-indigo-400">✓</span> Up to 5 activity slots</li>
-              <li className="flex items-center gap-1.5"><span className="text-indigo-400">✓</span> Standard spike categorization</li>
+        <div className="grid grid-cols-1 md:grid-cols-2 mt-6 border-t border-[var(--c-line)]">
+          <div className="px-6 py-6 md:px-8 md:border-r border-[var(--c-line)]">
+            <p className="text-[13px] text-slate-400">Current Plan</p>
+            <h4 className="font-display text-[17px] font-semibold text-white mt-1">Free Tier</h4>
+            <p className="font-display text-[32px] font-semibold text-white mt-3 tabular-nums">$0</p>
+            <ul className="mt-5 space-y-2.5 text-[14px] text-slate-300">
+              <li className="flex gap-2"><Check /> Basic Academic Rigor &amp; EC scoring</li>
+              <li className="flex gap-2"><Check /> Up to 5 activity slots</li>
+              <li className="flex gap-2"><Check /> Standard spike categorization</li>
             </ul>
           </div>
 
-          {/* Pro Tier */}
-          <div className="p-4 rounded-2xl border-2 border-indigo-400/60 bg-gradient-to-b from-indigo-500/20 via-purple-500/10 to-transparent relative space-y-3 shadow-[0_0_30px_rgba(129,140,248,0.2)] backdrop-blur-xl">
-            <div className="absolute -top-2.5 right-3 bg-gradient-to-r from-indigo-500 to-purple-500 text-white font-bold text-[9.5px] tracking-wider uppercase px-2.5 py-0.5 rounded-full shadow-md">
-              Most Popular
-            </div>
-            <div>
-              <span className="text-[10.5px] font-bold uppercase text-indigo-300 tracking-wider">Admissions Pro</span>
-              <h4 className="text-[16px] font-bold text-white mt-0.5">Unlimited Pro</h4>
-              <div className="text-[22px] font-extrabold text-white mt-1">$19 <span className="text-[11.5px] font-normal text-slate-300">/ month</span></div>
-            </div>
-            <ul className="space-y-2 text-[12px] text-slate-200">
-              <li className="flex items-center gap-1.5"><span className="text-indigo-300">✓</span> Deep Gemini 2.5 Flash Reasoning</li>
-              <li className="flex items-center gap-1.5"><span className="text-indigo-300">✓</span> Full 10 Common App slots + AI Polisher</li>
-              <li className="flex items-center gap-1.5"><span className="text-indigo-300">✓</span> Ivy League &amp; T20 probability matrix</li>
-              <li className="flex items-center gap-1.5"><span className="text-indigo-300">✓</span> Rec Letters &amp; Spike Playbook</li>
+          <div className="px-6 py-6 md:px-8 border-t md:border-t-0 border-[var(--c-line)] bg-[var(--c-surface-2)]">
+            <p className="text-[13px] text-slate-400">Admissions Pro · Most Popular</p>
+            <h4 className="font-display text-[17px] font-semibold text-white mt-1">Unlimited Pro</h4>
+            <p className="font-display text-[32px] font-semibold text-white mt-3 tabular-nums">
+              $19 <span className="font-sans text-[14px] font-normal text-slate-300">/ month</span>
+            </p>
+            <ul className="mt-5 space-y-2.5 text-[14px] text-slate-200">
+              <li className="flex gap-2"><Check /> Deep Gemini 2.5 Flash Reasoning</li>
+              <li className="flex gap-2"><Check /> Full 10 Common App slots + AI Polisher</li>
+              <li className="flex gap-2"><Check /> Ivy League &amp; T20 probability matrix</li>
+              <li className="flex gap-2"><Check /> Rec Letters &amp; Spike Playbook</li>
             </ul>
-            {proUntil ? (
-              <div className="w-full py-2.5 text-center font-bold rounded-xl text-[12px] bg-emerald-500/20 border border-emerald-400/40 text-emerald-100">
-                Pro faol: {formatUzDate(proUntil)} gacha
-              </div>
-            ) : (
-              <button
-                onClick={() => {
-                  setContactMessageVisible(true);
-                }}
-                className="w-full py-2.5 glass-btn-primary font-bold rounded-xl text-[12px] cursor-pointer"
-              >
-                Start 7-Day Free Trial
-              </button>
-            )}
-            {!proUntil && contactMessageVisible && (
-              <div className="rounded-xl border border-indigo-400/30 bg-indigo-500/10 px-3 py-2.5 text-[12px] text-indigo-100 leading-relaxed">
-                To subscribe, contact our CEO on Telegram:{' '}
-                <a
-                  href="https://t.me/Azimboyev_F7"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="font-bold text-white underline underline-offset-2 hover:text-indigo-200"
+            <div className="mt-6">
+              {proUntil ? (
+                <p className="w-full py-2.5 text-center font-medium rounded-lg text-[14px] border border-[var(--c-line-strong)] text-white">
+                  Pro faol: {formatUzDate(proUntil)} gacha
+                </p>
+              ) : (
+                <button
+                  onClick={() => {
+                    setContactMessageVisible(true);
+                  }}
+                  className="w-full py-2.5 glass-btn-primary font-semibold rounded-lg text-[14px] cursor-pointer"
                 >
-                  @Azimboyev_F7
-                </a>
-              </div>
-            )}
+                  Start 7-Day Free Trial
+                </button>
+              )}
+              {!proUntil && contactMessageVisible && (
+                <p className="mt-3 text-[14px] text-slate-200 leading-relaxed">
+                  To subscribe, contact our CEO on Telegram:{' '}
+                  <a
+                    href="https://t.me/Azimboyev_F7"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="font-semibold text-white underline underline-offset-4 decoration-[var(--c-accent)]"
+                  >
+                    @Azimboyev_F7
+                  </a>
+                </p>
+              )}
+            </div>
           </div>
         </div>
 
-        <div className="flex justify-between items-center text-[11.5px] text-slate-400 pt-1.5 border-t border-white/10">
+        <div className="flex justify-between items-center text-[13px] text-slate-400 px-6 py-4 md:px-8 border-t border-[var(--c-line)]">
           <span>Cancel anytime. No lock-in contracts.</span>
-          <button onClick={onClose} className="hover:text-white cursor-pointer">Close</button>
+          <button onClick={onClose} className="hover:text-white cursor-pointer">
+            Close
+          </button>
         </div>
       </div>
     </div>

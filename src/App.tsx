@@ -1,7 +1,8 @@
+import { MotionConfig, motion } from 'motion/react';
 import React, { useState, useEffect, useRef } from 'react';
 import { ActiveScreen, ActivityItem, AwardItem, UserProfile, AnalysisResult, AuthUser } from './types';
 import { INITIAL_USER_PROFILE, INITIAL_ANALYSIS_RESULT, EMPTY_USER_PROFILE, computeLocalAnalysis } from './data/initialData';
-import { Sidebar } from './components/Sidebar';
+import { AppNav } from './components/AppNav';
 import { LandingView } from './components/LandingView';
 import { DashboardView } from './components/DashboardView';
 import { ProfileBuilderView } from './components/ProfileBuilderView';
@@ -39,48 +40,6 @@ const profileFromAuthUser = (user: AuthUser): UserProfile => ({
   intendedMajor: user.intendedMajor || '',
 });
 
-const getScreenTitle = (screen: ActiveScreen) => {
-  switch (screen) {
-    case 'dashboard':
-      return 'Dashboard';
-    case 'coach':
-      return 'AI Admissions Coach';
-    case 'colleges':
-      return 'Target Universities';
-    case 'builder':
-      return 'Profile Builder';
-    case 'activities':
-      return 'My Activities';
-    case 'results':
-      return 'Results & Spike';
-    case 'settings':
-      return 'Settings';
-    default:
-      return 'Dashboard';
-  }
-};
-
-const getScreenIcon = (screen: ActiveScreen) => {
-  switch (screen) {
-    case 'dashboard':
-      return 'dashboard';
-    case 'coach':
-      return 'psychology';
-    case 'colleges':
-      return 'school';
-    case 'builder':
-      return 'edit_note';
-    case 'activities':
-      return 'history_edu';
-    case 'results':
-      return 'insights';
-    case 'settings':
-      return 'settings';
-    default:
-      return 'dashboard';
-  }
-};
-
 function StudentApp() {
   const [activeScreen, setActiveScreen] = useState<ActiveScreen>('landing');
   const [pendingScreen, setPendingScreen] = useState<ActiveScreen | null>(null);
@@ -113,7 +72,6 @@ function StudentApp() {
   const [hasUnsavedChanges, setHasUnsavedChanges] = useState(false);
   const [saveStatus, setSaveStatus] = useState<'saved' | 'saving'>('saved');
   const saveTimeoutRef = useRef<NodeJS.Timeout | null>(null);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [syncError, setSyncError] = useState<string | null>(null);
 
 
@@ -133,7 +91,6 @@ function StudentApp() {
       }
       setActiveScreen(targetScreen);
     }
-    setMobileMenuOpen(false);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -549,7 +506,7 @@ function StudentApp() {
 
   return (
     <CoachChatProvider key={currentUser?.id || 'guest'} userProfile={userProfile} analysis={analysisResult} storageScope={currentUser?.id || 'guest'}>
-      <div className="min-h-screen bg-[#0a0a0f] text-[#f1f5f9] flex flex-col font-sans relative selection:bg-indigo-500/30 selection:text-white">
+      <div className="min-h-screen bg-[var(--c-bg)] text-[var(--c-ink)] flex flex-col font-sans relative selection:bg-indigo-500/30 selection:text-white">
         {needsTermsAcceptance(currentUser) && (
           <TermsAcceptanceModal onAccepted={handleAccountChange} onDecline={handleSignOut} />
         )}
@@ -558,9 +515,6 @@ function StudentApp() {
           {syncError}<button className="ml-4 underline" onClick={() => setSyncError(null)}>Dismiss</button>
         </div>}
         {/* Global Ambient Glow Orbs for Frosted Glass depth */}
-        <div className="fixed top-[-10%] left-[-5%] w-[600px] h-[600px] rounded-full bg-indigo-600/10 blur-[130px] pointer-events-none -z-10 animate-float"></div>
-        <div className="fixed bottom-[-10%] right-[-5%] w-[650px] h-[650px] rounded-full bg-purple-600/10 blur-[150px] pointer-events-none -z-10 animate-float" style={{ animationDelay: '3s' }}></div>
-        <div className="fixed top-[40%] right-[20%] w-[450px] h-[450px] rounded-full bg-blue-600/8 blur-[120px] pointer-events-none -z-10"></div>
 
         {/* If Landing view is selected, render full Landing page with top nav */}
         {activeScreen === 'landing' ? (
@@ -575,7 +529,7 @@ function StudentApp() {
             isAnalyzing={isAnalyzing}
           />
         ) : activeScreen === 'auth' ? (
-          <div className="min-h-screen bg-[#0a0a0f] flex flex-col">
+          <div className="min-h-screen bg-[var(--c-bg)] flex flex-col">
             <LandingView
               onNavigate={handleNavigate}
               onOpenUpgrade={() => setIsUpgradeOpen(true)}
@@ -586,7 +540,7 @@ function StudentApp() {
               onReanalyze={handleRunAnalysis}
               isAnalyzing={isAnalyzing}
             />
-            <div className="fixed inset-0 z-50 bg-[#0a0a0f]/95 backdrop-blur-2xl overflow-y-auto pt-10 pb-16">
+            <div className="fixed inset-0 z-50 bg-[var(--c-bg)]/95 backdrop-blur-2xl overflow-y-auto pt-10 pb-16">
               <AuthView
                 onNavigate={handleNavigate}
                 currentUser={currentUser}
@@ -596,184 +550,34 @@ function StudentApp() {
             </div>
           </div>
         ) : (
-          /* App View with Side Navigation */
-          <div className="flex h-screen overflow-hidden bg-[#0a0a0f]/90 relative">
-            {/* Desktop Left Sidebar */}
-            <Sidebar
+          /* App view with top navigation */
+          <div className="flex flex-col h-screen overflow-hidden bg-[var(--c-bg)] relative">
+            <AppNav
               currentScreen={activeScreen}
               onNavigate={handleNavigate}
               userProfile={userProfile}
               onOpenUpgrade={() => setIsUpgradeOpen(true)}
               currentUser={currentUser}
               onSignOut={handleSignOut}
+              status={
+                <SaveStatusIndicator
+                  saveStatus={saveStatus}
+                  hasUnsavedChanges={hasUnsavedChanges}
+                  onReanalyze={handleRunAnalysis}
+                  isAnalyzing={isAnalyzing}
+                />
+              }
             />
 
-            {/* Mobile Drawer */}
-            {mobileMenuOpen && (
-              <div className="md:hidden fixed inset-0 top-14 z-50 bg-[#0a0a0f]/95 backdrop-blur-2xl border-b border-white/10 p-6 space-y-3.5 flex flex-col overflow-y-auto">
-                <button
-                  onClick={() => {
-                    setActiveScreen('dashboard');
-                    setMobileMenuOpen(false);
-                  }}
-                  className={`p-3 rounded-xl text-left font-semibold transition-all ${
-                    activeScreen === 'dashboard' ? 'glass-pill text-white font-bold border-indigo-500/40 bg-indigo-500/20' : 'text-slate-400 hover:text-white'
-                  }`}
-                >
-                  Dashboard
-                </button>
-                <button
-                  onClick={() => {
-                    setActiveScreen('coach');
-                    setMobileMenuOpen(false);
-                  }}
-                  className={`p-3 rounded-xl text-left font-semibold transition-all flex items-center justify-between ${
-                    activeScreen === 'coach' ? 'glass-pill text-white font-bold border-indigo-500/40 bg-indigo-500/25 shadow-lg' : 'text-indigo-300 hover:text-white bg-indigo-500/10'
-                  }`}
-                >
-                  <div className="flex items-center gap-2">
-                    <span className="material-symbols-outlined text-[18px] text-indigo-400">psychology</span>
-                    <span>AI Admissions Coach</span>
-                  </div>
-                  <span className="text-[9px] bg-indigo-500 text-white font-extrabold uppercase px-1.5 py-0.5 rounded">
-                    AI LIVE
-                  </span>
-                </button>
-                <button
-                  onClick={() => {
-                    setActiveScreen('colleges');
-                    setMobileMenuOpen(false);
-                  }}
-                  className={`p-3 rounded-xl text-left font-semibold transition-all flex items-center gap-2 ${
-                    activeScreen === 'colleges' ? 'glass-pill text-white font-bold border-indigo-500/40 bg-indigo-500/20' : 'text-slate-400 hover:text-white'
-                  }`}
-                >
-                  <span className="material-symbols-outlined text-[18px] text-indigo-400">school</span>
-                  <span>Target Universities</span>
-                </button>
-                <button
-                  onClick={() => {
-                    setActiveScreen('builder');
-                    setMobileMenuOpen(false);
-                  }}
-                  className={`p-3 rounded-xl text-left font-semibold transition-all ${
-                    activeScreen === 'builder' ? 'glass-pill text-white font-bold border-indigo-500/40 bg-indigo-500/20' : 'text-slate-400 hover:text-white'
-                  }`}
-                >
-                  Profile Builder
-                </button>
-                <button
-                  onClick={() => {
-                    setActiveScreen('activities');
-                    setMobileMenuOpen(false);
-                  }}
-                  className={`p-3 rounded-xl text-left font-semibold transition-all ${
-                    activeScreen === 'activities' ? 'glass-pill text-white font-bold border-indigo-500/40 bg-indigo-500/20' : 'text-slate-400 hover:text-white'
-                  }`}
-                >
-                  My Activities
-                </button>
-                <button
-                  onClick={() => {
-                    setActiveScreen('results');
-                    setMobileMenuOpen(false);
-                  }}
-                  className={`p-3 rounded-xl text-left font-semibold transition-all ${
-                    activeScreen === 'results' ? 'glass-pill text-white font-bold border-indigo-500/40 bg-indigo-500/20' : 'text-slate-400 hover:text-white'
-                  }`}
-                >
-                  Results &amp; Spike
-                </button>
-                {!currentUser && (
-                  <button
-                    onClick={() => {
-                      setActiveScreen('auth');
-                      setMobileMenuOpen(false);
-                    }}
-                    className="p-3 rounded-xl text-left font-semibold transition-all flex items-center gap-2 text-slate-400 hover:text-white"
-                  >
-                    <span className="material-symbols-outlined text-[18px] text-indigo-400">
-                      login
-                    </span>
-                    <span>Sign In / Register</span>
-                  </button>
-                )}
-                <button
-                  onClick={() => {
-                    setActiveScreen('settings');
-                    setMobileMenuOpen(false);
-                  }}
-                  className={`p-3 rounded-xl text-left font-semibold transition-all ${
-                    activeScreen === 'settings' ? 'glass-pill text-white font-bold border-indigo-500/40 bg-indigo-500/20' : 'text-slate-400 hover:text-white'
-                  }`}
-                >
-                  Settings
-                </button>
-                <div className="pt-4 mt-auto">
-                  <button
-                    onClick={() => {
-                      setIsUpgradeOpen(true);
-                      setMobileMenuOpen(false);
-                    }}
-                    className="w-full py-3 glass-btn-primary font-bold rounded-xl"
-                  >
-                    Upgrade to Premium
-                  </button>
-                </div>
-              </div>
-            )}
-
-            {/* Right Container: Global In-App Header + Main Content View */}
-            <div className="flex-1 flex flex-col h-full ml-0 md:ml-56 overflow-hidden relative">
-              {/* Global In-App Header Bar */}
-              <header className="h-14 shrink-0 bg-[#0a0a0f]/80 backdrop-blur-xl border-b border-white/10 flex items-center justify-between px-4 md:px-7 z-30 shadow-[0_2px_12px_rgba(0,0,0,0.2)]">
-                {/* Left: Mobile Brand / Desktop Breadcrumb Path */}
-                <div className="flex items-center gap-3">
-                  <div
-                    className="md:hidden flex items-center gap-2 cursor-pointer"
-                    onClick={() => handleNavigate('landing')}
-                  >
-                    <span className="text-[19px] font-extrabold bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
-                      Caliber
-                    </span>
-                  </div>
-
-                  <div className="hidden md:flex items-center gap-2 text-[13px] select-none">
-                    <span className="material-symbols-outlined text-[17px] text-indigo-400">
-                      {getScreenIcon(activeScreen)}
-                    </span>
-                    <span className="text-slate-500 font-medium">Caliber</span>
-                    <span className="text-slate-600 font-semibold">/</span>
-                    <span className="text-white font-semibold">
-                      {getScreenTitle(activeScreen)}
-                    </span>
-                  </div>
-                </div>
-
-                {/* Right: Real-Time Changes Saved / Saving Indicator & Mobile Menu Toggle */}
-                <div className="flex items-center gap-3">
-                  <SaveStatusIndicator
-                    saveStatus={saveStatus}
-                    hasUnsavedChanges={hasUnsavedChanges}
-                    onReanalyze={handleRunAnalysis}
-                    isAnalyzing={isAnalyzing}
-                  />
-
-                  {/* Mobile Menu Button */}
-                  <button
-                    onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                    className="md:hidden p-1.5 text-slate-400 hover:text-white rounded-lg hover:bg-white/5 transition-all cursor-pointer"
-                    aria-label="Toggle Navigation Menu"
-                  >
-                    <span className="material-symbols-outlined text-[24px]">
-                      {mobileMenuOpen ? 'close' : 'menu'}
-                    </span>
-                  </button>
-                </div>
-              </header>
-
+            <div className="flex-1 min-h-0 flex flex-col relative">
               {/* Main Content Area */}
-              <main className="flex-1 h-full overflow-y-auto bg-transparent">
+              <main key={activeScreen} className="flex-1 min-h-0 overflow-y-auto bg-transparent">
+                <motion.div
+                  className="h-full"
+                  initial={{ opacity: 0, y: 14 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                >
                 {activeScreen === 'dashboard' && (
                   <DashboardView
                     userProfile={userProfile}
@@ -848,7 +652,7 @@ function StudentApp() {
                     onNavigate={handleNavigate}
                   />
                 )}
-
+                </motion.div>
               </main>
 
             {/* Profile completion gate — shown on all screens except builder */}
@@ -913,5 +717,9 @@ export default function App() {
   if (window.location.pathname === '/rais' || window.location.pathname.startsWith('/rais/')) {
     return <AdminApp />;
   }
-  return <StudentApp />;
+  return (
+    <MotionConfig reducedMotion="user">
+      <StudentApp />
+    </MotionConfig>
+  );
 }

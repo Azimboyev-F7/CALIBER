@@ -35,9 +35,9 @@ export const ProClaimBanner: React.FC<Props> = ({ userId }) => {
 
   if (!message) return null;
   return (
-    <div role="status" className={`fixed top-4 left-1/2 -translate-x-1/2 z-[100] max-w-md w-[calc(100%-2rem)] rounded-xl border px-4 py-3 text-[13px] shadow-2xl backdrop-blur-xl flex items-start gap-3 ${message.good ? 'bg-emerald-950/90 border-emerald-400/50 text-emerald-100' : 'bg-amber-950/90 border-amber-400/50 text-amber-100'}`}>
+    <div role="status" className={`fixed top-4 left-1/2 -translate-x-1/2 z-[100] max-w-md w-[calc(100%-2rem)] rounded-lg border px-4 py-3 text-[14px] shadow-[0_16px_32px_-12px_rgba(22,24,29,0.12)] bg-[var(--c-surface)] flex items-start gap-3 ${message.good ? 'border-emerald-400/50 text-white' : 'border-[var(--c-line-strong)] text-white'}`}>
       <span className="flex-1 leading-relaxed">{message.text}</span>
-      <button onClick={() => setMessage(null)} aria-label="Yopish" className="text-current opacity-70 hover:opacity-100 cursor-pointer">✕</button>
+      <button onClick={() => setMessage(null)} aria-label="Yopish" className="text-slate-400 hover:text-white cursor-pointer"><span className="material-symbols-outlined text-[18px]">close</span></button>
     </div>
   );
 };

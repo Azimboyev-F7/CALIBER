@@ -34,8 +34,8 @@ export function PasswordRecoveryView() {
       setMessage(error instanceof Error ? error.message : 'Could not update your password.');
     } finally { setBusy(false); }
   };
-  return <main className="min-h-screen flex items-center justify-center bg-[#0a0a0f] text-white p-6">
-    <form onSubmit={submit} className="glass-card rounded-2xl p-8 w-full max-w-sm space-y-4">
+  return <main className="min-h-screen flex items-center justify-center bg-[var(--c-bg)] text-white p-6">
+    <form onSubmit={submit} className="glass-card rounded-xl p-8 w-full max-w-sm space-y-4">
       <h1 className="text-xl font-bold">Reset your password</h1>
       {message && <p role="status">{message}</p>}
       {ready && !complete && <>

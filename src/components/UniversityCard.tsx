@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { CollegeTarget, CollegeCategory, CollegeApplicationStatus } from '../types';
+import { campusPhotoFor } from '../data/campusPhotos';
 import { getUniversityInfoByName } from '../data/universitiesDatabase';
 
 interface UniversityCardProps {
@@ -23,7 +24,7 @@ const STATUS_CONFIG: Record<
   in_progress: {
     label: 'Drafting Essays',
     icon: 'edit_note',
-    badgeClass: 'bg-amber-500/15 text-amber-300 border-amber-500/30',
+    badgeClass: 'bg-white/[0.03] text-amber-300 border-[var(--c-line-strong)]',
     dotColor: 'bg-amber-400'
   },
   ready: {
@@ -96,11 +97,23 @@ export const UniversityCard: React.FC<UniversityCardProps> = ({
     : 'hover:border-emerald-500/40';
 
   const dbInfo = getUniversityInfoByName(college.name);
+  const photo = campusPhotoFor(college.name);
 
   return (
     <div
-      className={`glass-card rounded-2xl p-4 md:p-5 border border-white/10 ${borderGlow} transition-all duration-300 flex flex-col justify-between space-y-4 bg-gradient-to-br from-white/[0.03] to-transparent shadow-lg group relative`}
+      className={`glass-card rounded-xl p-4 md:p-5 border border-white/10 ${borderGlow} transition-all duration-300 flex flex-col justify-between space-y-4 group relative`}
     >
+      {photo && (
+        <button
+          type="button"
+          onClick={() => onOpenDetails(college)}
+          aria-label={`Open ${college.name}`}
+          className="-mx-4 -mt-4 md:-mx-5 md:-mt-5 block h-40 overflow-hidden rounded-t-xl cursor-pointer"
+        >
+          <img src={photo.src} alt="" loading="lazy" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+        </button>
+      )}
+
       {/* Top Row: Name, Location, and Tier Badge */}
       <div>
         <div className="flex items-start justify-between gap-3">
@@ -118,14 +131,14 @@ export const UniversityCard: React.FC<UniversityCardProps> = ({
               >
                 {college.name}
               </h4>
-              <div className="text-[11.5px] text-slate-400 truncate mt-0.5">
+              <div className="text-[12.5px] text-slate-400 truncate mt-0.5">
                 {college.location}
               </div>
             </div>
           </div>
 
           <div className="flex items-center gap-1.5 shrink-0">
-            <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase border ${tierBadge}`}>
+            <span className={`px-2.5 py-0.5 rounded text-[12px] font-semibold border ${tierBadge}`}>
               {college.category}
             </span>
 
@@ -141,10 +154,10 @@ export const UniversityCard: React.FC<UniversityCardProps> = ({
 
               {showMenu && (
                 <div
-                  className="absolute right-0 top-full mt-1 w-44 bg-[#101018] border border-white/15 rounded-xl shadow-2xl p-1.5 z-40 animate-fade-in text-[12px]"
+                  className="absolute right-0 top-full mt-1 w-44 bg-[var(--c-surface)] border border-white/15 rounded-xl p-1.5 z-40 animate-fade-in text-[13px]"
                   onClick={(e) => e.stopPropagation()}
                 >
-                  <div className="px-2 py-1 text-[10px] font-bold text-slate-500 uppercase tracking-wider">
+                  <div className="px-2 py-1 text-[12px] font-bold text-slate-500">
                     Change Tier
                   </div>
                   <button
@@ -197,15 +210,15 @@ export const UniversityCard: React.FC<UniversityCardProps> = ({
         </div>
 
         {/* Middle Stats Grid */}
-        <div className="grid grid-cols-2 gap-2 mt-3.5 pt-3 border-t border-white/5 text-[11.5px]">
+        <div className="grid grid-cols-2 gap-2 mt-3.5 pt-3 border-t border-white/5 text-[12.5px]">
           <div className="p-2 rounded-lg bg-white/[0.02] border border-white/5">
-            <span className="text-slate-400 block text-[10px] font-bold uppercase">Admit Rate</span>
+            <span className="text-slate-400 block text-[12px] font-bold">Admit Rate</span>
             <span className="text-white font-extrabold text-[13px]">{college.acceptanceRate}</span>
           </div>
 
           <div className="p-2 rounded-lg bg-white/[0.02] border border-white/5">
             <div className="flex items-center justify-between">
-              <span className="text-slate-400 block text-[10px] font-bold uppercase">Deadline</span>
+              <span className="text-slate-400 block text-[12px] font-bold">Deadline</span>
               {(() => {
                 const parts = (college.deadline || '').trim().split(/[\s,]+/);
                 const months: Record<string, number> = {
@@ -221,7 +234,7 @@ export const UniversityCard: React.FC<UniversityCardProps> = ({
                     const diffDays = Math.ceil((new Date(targetYear, months[mStr], day).getTime() - today.getTime()) / (1000 * 60 * 60 * 24));
                     if (diffDays > 0) {
                       return (
-                        <span className={`text-[9.5px] font-mono font-bold px-1.5 py-0.2 rounded ${diffDays <= 30 ? 'bg-rose-500/20 text-rose-300' : 'bg-amber-500/15 text-amber-300'}`}>
+                        <span className={`text-[12px] font-mono font-bold px-1.5 py-0.2 rounded ${diffDays <= 30 ? 'bg-rose-500/20 text-rose-300' : 'bg-white/[0.03] text-amber-300'}`}>
                           ⏳ {diffDays}d
                         </span>
                       );
@@ -240,7 +253,7 @@ export const UniversityCard: React.FC<UniversityCardProps> = ({
         {/* Milestone Progress Bar */}
         {checklist.length > 0 && (
           <div className="mt-3 space-y-1.5">
-            <div className="flex items-center justify-between text-[11px]">
+            <div className="flex items-center justify-between text-[12.5px]">
               <span className="text-slate-400 flex items-center gap-1 font-medium">
                 <span className="material-symbols-outlined text-[13px] text-indigo-400">checklist</span>
                 Checklist: {completedTasks}/{checklist.length} done
@@ -249,7 +262,7 @@ export const UniversityCard: React.FC<UniversityCardProps> = ({
             </div>
             <div className="h-1.5 w-full bg-white/10 rounded-full overflow-hidden">
               <div
-                className="h-full bg-gradient-to-r from-indigo-500 to-emerald-400 transition-all duration-500"
+                className="h-full bg-slate-300 transition-all duration-500"
                 style={{ width: `${progressPercent}%` }}
               ></div>
             </div>
@@ -264,16 +277,16 @@ export const UniversityCard: React.FC<UniversityCardProps> = ({
           <select
             value={currentStatus}
             onChange={(e) => onStatusChange(college.id, e.target.value as CollegeApplicationStatus)}
-            className={`w-full px-2.5 py-1.5 rounded-xl text-[11px] font-bold border transition-all cursor-pointer appearance-none pr-6 ${statusInfo.badgeClass} bg-[#0b0b12]`}
+            className={`w-full px-2.5 py-1.5 rounded-xl text-[12.5px] font-bold border transition-all cursor-pointer appearance-none pr-6 ${statusInfo.badgeClass} bg-[var(--c-surface)]`}
           >
-            <option value="not_started">⚪ Not Started</option>
-            <option value="in_progress">🟡 Drafting Essays</option>
-            <option value="ready">🔵 Ready for Review</option>
-            <option value="submitted">🟢 Submitted 🎉</option>
-            <option value="accepted">🟣 Admitted 🎓</option>
-            <option value="deferred">🟠 Deferred</option>
+            <option value="not_started">Not Started</option>
+            <option value="in_progress">Drafting Essays</option>
+            <option value="ready">Ready for Review</option>
+            <option value="submitted">Submitted</option>
+            <option value="accepted">Admitted</option>
+            <option value="deferred">Deferred</option>
             <option value="waitlisted">⏸️ Waitlisted</option>
-            <option value="rejected">🔴 Denied</option>
+            <option value="rejected">Denied</option>
           </select>
           <span className="material-symbols-outlined text-[14px] absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none text-slate-400">
             arrow_drop_down
@@ -283,7 +296,7 @@ export const UniversityCard: React.FC<UniversityCardProps> = ({
         {/* View Info & Milestones Modal Button */}
         <button
           onClick={() => onOpenDetails(college)}
-          className="glass-btn-secondary px-3 py-1.5 rounded-xl text-[11.5px] font-bold flex items-center gap-1 cursor-pointer shrink-0 hover:border-indigo-400/50 hover:text-white"
+          className="glass-btn-secondary px-3 py-1.5 rounded-xl text-[12.5px] font-bold flex items-center gap-1 cursor-pointer shrink-0 hover:border-indigo-400/50 hover:text-white"
         >
           <span className="material-symbols-outlined text-[15px] text-indigo-400">visibility</span>
           <span>Details</span>

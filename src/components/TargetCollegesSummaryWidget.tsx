@@ -28,7 +28,7 @@ export const TargetCollegesSummaryWidget: React.FC<TargetCollegesSummaryWidgetPr
   );
 
   return (
-    <div className="glass-card rounded-2xl p-5 md:p-6 border border-white/15 bg-gradient-to-br from-indigo-950/30 via-[#101018] to-[#0a0a0f] shadow-xl space-y-4">
+    <div className="glass-card rounded-xl p-5 md:p-6 border border-white/15 bg-[var(--c-surface)] space-y-4">
       {/* Header with Title & CTA */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-4">
         <div className="flex items-center gap-3">
@@ -42,11 +42,11 @@ export const TargetCollegesSummaryWidget: React.FC<TargetCollegesSummaryWidgetPr
               <h3 className="text-[17px] md:text-[19px] font-bold text-white tracking-tight">
                 Target Universities List
               </h3>
-              <span className="px-2 py-0.5 rounded-full text-[10.5px] font-extrabold uppercase bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+              <span className="px-2 py-0.5 rounded text-[12px] font-semibold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
                 {colleges.length} Saved
               </span>
             </div>
-            <p className="text-[12.5px] text-slate-400">
+            <p className="text-[13px] text-slate-400">
               Your college application portfolio, deadlines, and milestone tracker.
             </p>
           </div>
@@ -55,14 +55,14 @@ export const TargetCollegesSummaryWidget: React.FC<TargetCollegesSummaryWidgetPr
         <div className="flex items-center gap-2 shrink-0 self-start sm:self-auto">
           <button
             onClick={() => onNavigate('colleges')}
-            className="glass-btn-primary px-3.5 py-2 rounded-xl text-[12.5px] font-bold flex items-center gap-1.5 cursor-pointer shadow-md shadow-indigo-500/20"
+            className="glass-btn-primary px-3.5 py-2 rounded-xl text-[13px] font-bold flex items-center gap-1.5 cursor-pointer"
           >
             <span className="material-symbols-outlined text-[16px]">add_circle</span>
             <span>Add University</span>
           </button>
           <button
             onClick={() => onNavigate('colleges')}
-            className="glass-btn-secondary px-3.5 py-2 rounded-xl text-[12.5px] font-bold flex items-center gap-1.5 cursor-pointer"
+            className="glass-btn-secondary px-3.5 py-2 rounded-xl text-[13px] font-bold flex items-center gap-1.5 cursor-pointer"
           >
             <span>Manage Hub</span>
             <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
@@ -74,50 +74,50 @@ export const TargetCollegesSummaryWidget: React.FC<TargetCollegesSummaryWidgetPr
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         <div className="bg-white/[0.03] p-3 rounded-xl border border-white/10 flex items-center justify-between">
           <div>
-            <div className="text-[10px] font-bold uppercase tracking-wider text-rose-300">
+            <div className="text-[12px] font-bold text-rose-300">
               Reach Schools
             </div>
             <div className="text-[18px] font-extrabold text-white mt-0.5">
               {reaches.length}
             </div>
           </div>
-          <span className="w-2.5 h-2.5 rounded-full bg-rose-400 shadow-[0_0_8px_rgba(251,113,133,0.6)]"></span>
+          <span className="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
         </div>
 
         <div className="bg-white/[0.03] p-3 rounded-xl border border-white/10 flex items-center justify-between">
           <div>
-            <div className="text-[10px] font-bold uppercase tracking-wider text-indigo-300">
+            <div className="text-[12px] font-bold text-indigo-300">
               Target Schools
             </div>
             <div className="text-[18px] font-extrabold text-white mt-0.5">
               {targets.length}
             </div>
           </div>
-          <span className="w-2.5 h-2.5 rounded-full bg-indigo-400 shadow-[0_0_8px_rgba(129,140,248,0.6)]"></span>
+          <span className="w-2.5 h-2.5 rounded-full bg-indigo-400"></span>
         </div>
 
         <div className="bg-white/[0.03] p-3 rounded-xl border border-white/10 flex items-center justify-between">
           <div>
-            <div className="text-[10px] font-bold uppercase tracking-wider text-emerald-300">
+            <div className="text-[12px] font-bold text-emerald-300">
               Safety Schools
             </div>
             <div className="text-[18px] font-extrabold text-white mt-0.5">
               {safeties.length}
             </div>
           </div>
-          <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.6)]"></span>
+          <span className="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
         </div>
 
         <div className="bg-white/[0.03] p-3 rounded-xl border border-white/10 flex items-center justify-between">
           <div>
-            <div className="text-[10px] font-bold uppercase tracking-wider text-amber-300">
+            <div className="text-[12px] font-bold text-amber-300">
               Submitted / Ready
             </div>
             <div className="text-[18px] font-extrabold text-white mt-0.5">
               {submittedOrAccepted.length + inProgress.length} / {colleges.length}
             </div>
           </div>
-          <span className="w-2.5 h-2.5 rounded-full bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.6)]"></span>
+          <span className="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
         </div>
       </div>
 
@@ -129,13 +129,13 @@ export const TargetCollegesSummaryWidget: React.FC<TargetCollegesSummaryWidgetPr
           </span>
           <div>
             <h4 className="text-[15px] font-bold text-white">No Target Universities Added Yet</h4>
-            <p className="text-[12.5px] text-slate-400 max-w-md mx-auto mt-0.5">
+            <p className="text-[13px] text-slate-400 max-w-md mx-auto mt-0.5">
               Build your college list with MIT, Harvard, Stanford, UC Berkeley, or search Top 50 universities.
             </p>
           </div>
           <button
             onClick={() => onNavigate('colleges')}
-            className="glass-btn-primary px-4 py-2 rounded-xl text-[12.5px] font-bold inline-flex items-center gap-1.5 cursor-pointer"
+            className="glass-btn-primary px-4 py-2 rounded-xl text-[13px] font-bold inline-flex items-center gap-1.5 cursor-pointer"
           >
             <span className="material-symbols-outlined text-[16px]">add_circle</span>
             Add Target Universities
@@ -143,7 +143,7 @@ export const TargetCollegesSummaryWidget: React.FC<TargetCollegesSummaryWidgetPr
         </div>
       ) : (
         <div className="space-y-2">
-          <div className="flex items-center justify-between text-[11.5px] font-bold uppercase tracking-wider text-slate-400 px-1">
+          <div className="flex items-center justify-between text-[12.5px] font-bold text-slate-400 px-1">
             <span>Saved Universities</span>
             <span>Category &amp; Deadline</span>
           </div>
@@ -161,7 +161,7 @@ export const TargetCollegesSummaryWidget: React.FC<TargetCollegesSummaryWidgetPr
                 college.status === 'submitted'
                   ? 'Submitted'
                   : college.status === 'accepted'
-                  ? 'Accepted 🎉'
+                  ? 'Accepted'
                   : college.status === 'in_progress'
                   ? 'In Progress'
                   : college.status === 'ready'
@@ -184,7 +184,7 @@ export const TargetCollegesSummaryWidget: React.FC<TargetCollegesSummaryWidgetPr
                       <div className="text-[13.5px] font-bold text-white truncate group-hover:text-indigo-300 transition-colors">
                         {college.name}
                       </div>
-                      <div className="text-[11px] text-slate-400 truncate">
+                      <div className="text-[12.5px] text-slate-400 truncate">
                         {college.location} • Admit Rate: <span className="text-slate-200 font-semibold">{college.acceptanceRate}</span>
                       </div>
                     </div>
@@ -192,11 +192,11 @@ export const TargetCollegesSummaryWidget: React.FC<TargetCollegesSummaryWidgetPr
 
                   <div className="flex flex-col items-end shrink-0 ml-2">
                     <div className="flex items-center gap-1.5">
-                      <span className={`text-[9.5px] font-extrabold uppercase px-1.5 py-0.5 rounded border ${categoryClasses}`}>
+                      <span className={`text-[12px] font-semibold px-1.5 py-0.5 rounded border ${categoryClasses}`}>
                         {college.category}
                       </span>
                     </div>
-                    <div className="text-[10.5px] text-slate-400 mt-1">
+                    <div className="text-[12px] text-slate-400 mt-1">
                       Due: <span className="text-white font-medium">{college.deadline}</span>
                     </div>
                   </div>
@@ -209,7 +209,7 @@ export const TargetCollegesSummaryWidget: React.FC<TargetCollegesSummaryWidgetPr
             <div className="text-center pt-1">
               <button
                 onClick={() => onNavigate('colleges')}
-                className="text-[12px] text-indigo-400 hover:text-indigo-300 font-semibold cursor-pointer"
+                className="text-[13px] text-indigo-400 hover:text-indigo-300 font-semibold cursor-pointer"
               >
                 + View all {colleges.length} universities in your list →
               </button>

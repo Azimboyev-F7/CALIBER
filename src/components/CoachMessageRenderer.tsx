@@ -77,7 +77,7 @@ export const CoachMessageRenderer: React.FC<CoachMessageRendererProps> = ({
             return (
               <pre
                 key={`err-${index}`}
-                className="text-[11px] bg-black/40 p-2 rounded text-slate-400"
+                className="text-[12.5px] bg-[var(--c-surface-2)] p-2 rounded text-slate-400"
               >
                 {part.data}
               </pre>
@@ -100,11 +100,11 @@ export const CoachMessageRenderer: React.FC<CoachMessageRendererProps> = ({
               [&_li]:my-0.5
               [&_strong]:text-white [&_strong]:font-semibold
               [&_em]:text-slate-300 [&_em]:italic
-              [&_blockquote]:border-l-2 [&_blockquote]:border-indigo-400 [&_blockquote]:bg-indigo-950/20 [&_blockquote]:p-2.5 [&_blockquote]:rounded-r-lg [&_blockquote]:my-2 [&_blockquote]:text-[13.5px] [&_blockquote]:text-indigo-200
+              [&_blockquote]:bg-[var(--c-surface-2)] [&_blockquote]:p-3 [&_blockquote]:rounded-lg [&_blockquote]:my-2 [&_blockquote]:text-[13.5px] [&_blockquote]:text-indigo-200
               [&_table]:w-full [&_table]:my-2 [&_table]:text-[13px] [&_table]:border-collapse
               [&_th]:bg-white/10 [&_th]:p-2 [&_th]:text-left [&_th]:font-bold [&_th]:text-white [&_th]:border [&_th]:border-white/15
               [&_td]:p-2 [&_td]:border [&_td]:border-white/10 [&_td]:bg-white/[0.02]
-              [&_code]:bg-white/10 [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:rounded [&_code]:text-indigo-300 [&_code]:text-[12.5px]"
+              [&_code]:bg-white/10 [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:rounded [&_code]:text-indigo-300 [&_code]:text-[13px]"
           >
             <Markdown>{cleanMarkdown}</Markdown>
           </div>
@@ -114,7 +114,7 @@ export const CoachMessageRenderer: React.FC<CoachMessageRendererProps> = ({
       {/* Suggested Follow-up Quick Action Chips */}
       {suggestions.length > 0 && onFollowUpClick && (
         <div className="pt-2.5 mt-2 border-t border-white/10 space-y-1.5">
-          <span className="text-[10.5px] uppercase tracking-wider text-indigo-400 font-bold flex items-center gap-1">
+          <span className="text-[12px] text-indigo-400 font-bold flex items-center gap-1">
             <span className="material-symbols-outlined text-[13px]">lightbulb</span>
             Recommended Next Questions:
           </span>
@@ -123,10 +123,10 @@ export const CoachMessageRenderer: React.FC<CoachMessageRendererProps> = ({
               <button
                 key={i}
                 onClick={() => onFollowUpClick(sug)}
-                className="px-2.5 py-1 rounded-lg text-[11px] font-medium bg-indigo-500/15 hover:bg-indigo-500/30 text-indigo-200 border border-indigo-500/30 hover:border-indigo-400 transition-all cursor-pointer flex items-center gap-1 text-left"
+                className="px-2.5 py-1 rounded-lg text-[12.5px] font-medium bg-indigo-500/15 hover:bg-indigo-500/30 text-indigo-200 border border-indigo-500/30 hover:border-indigo-400 transition-all cursor-pointer flex items-center gap-1 text-left"
               >
                 <span>{sug}</span>
-                <span className="material-symbols-outlined text-[12px] opacity-75">
+                <span className="material-symbols-outlined text-[13px] opacity-75">
                   north_east
                 </span>
               </button>

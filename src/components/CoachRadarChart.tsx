@@ -144,7 +144,7 @@ export const CoachRadarChart: React.FC<CoachRadarChartProps> = React.memo(({
 
   return (
     <div
-      className={`my-3.5 p-4 sm:p-5 rounded-2xl bg-[#0b0c16]/95 border border-indigo-500/30 shadow-2xl shadow-black/60 space-y-3.5 backdrop-blur-md transition-colors ${className}`}
+      className={`my-3.5 p-4 sm:p-5 rounded-xl bg-[var(--c-surface)]/95 border border-indigo-500/30 shadow-black/60 space-y-3.5 backdrop-blur-md transition-colors ${className}`}
     >
       {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
@@ -156,13 +156,13 @@ export const CoachRadarChart: React.FC<CoachRadarChartProps> = React.memo(({
             <h4 className="text-[14px] font-bold text-white tracking-wide flex items-center gap-2">
               {title}
             </h4>
-            <p className="text-[11.5px] text-slate-400">
+            <p className="text-[12.5px] text-slate-400">
               Multi-dimensional admissions standing mapped against elite collegiate targets
             </p>
           </div>
         </div>
         <div className="flex items-center gap-1.5">
-          <span className="text-[10.5px] uppercase font-black tracking-wider px-2.5 py-1 rounded-md bg-indigo-500/20 text-indigo-300 border border-indigo-500/35">
+          <span className="text-[12px] font-black px-2.5 py-1 rounded-md bg-indigo-500/20 text-indigo-300 border border-indigo-500/35">
             Multi-Dimensional Radar
           </span>
         </div>
@@ -177,15 +177,15 @@ export const CoachRadarChart: React.FC<CoachRadarChartProps> = React.memo(({
           <defs>
             {/* Student Glow Gradient */}
             <radialGradient id="coachRadarStudentGlow" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stopColor="#818cf8" stopOpacity="0.4" />
-              <stop offset="70%" stopColor="#6366f1" stopOpacity="0.2" />
-              <stop offset="100%" stopColor="#4f46e5" stopOpacity="0.05" />
+              <stop offset="0%" stopColor="var(--ch-steel)" stopOpacity="0.4" />
+              <stop offset="70%" stopColor="var(--ch-steel)" stopOpacity="0.2" />
+              <stop offset="100%" stopColor="var(--ch-steel)" stopOpacity="0.05" />
             </radialGradient>
 
             {/* Benchmark Glow Gradient */}
             <radialGradient id="coachRadarBenchmarkGlow" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stopColor="#c084fc" stopOpacity="0.18" />
-              <stop offset="100%" stopColor="#a855f7" stopOpacity="0.02" />
+              <stop offset="0%" stopColor="var(--ch-steel)" stopOpacity="0.18" />
+              <stop offset="100%" stopColor="var(--ch-steel)" stopOpacity="0.02" />
             </radialGradient>
           </defs>
 
@@ -202,8 +202,8 @@ export const CoachRadarChart: React.FC<CoachRadarChartProps> = React.memo(({
               <g key={`level-${level}`}>
                 <polygon
                   points={levelPoints}
-                  fill={level === 100 ? 'rgba(255, 255, 255, 0.02)' : 'none'}
-                  stroke={level === 100 ? 'rgba(99, 102, 241, 0.35)' : 'rgba(255, 255, 255, 0.08)'}
+                  fill={level === 100 ? 'rgb(var(--ch-ink-rgb) / 0.02)' : 'none'}
+                  stroke={level === 100 ? 'rgb(var(--ch-steel-rgb) / 0.35)' : 'rgb(var(--ch-ink-rgb) / 0.08)'}
                   strokeWidth={level === 100 ? '1.5' : '0.9'}
                   strokeDasharray={level === 100 ? undefined : '3,3'}
                 />
@@ -211,7 +211,7 @@ export const CoachRadarChart: React.FC<CoachRadarChartProps> = React.memo(({
                 <text
                   x={centerX + 4}
                   y={centerY - (level / 100) * radius - 3}
-                  fill="rgba(148, 163, 184, 0.75)"
+                  fill="var(--ch-label-strong)"
                   fontSize="10"
                   fontWeight="700"
                   fontFamily="monospace"
@@ -232,7 +232,7 @@ export const CoachRadarChart: React.FC<CoachRadarChartProps> = React.memo(({
                 y1={centerY}
                 x2={endCoord.x}
                 y2={endCoord.y}
-                stroke={isHovered ? '#818cf8' : 'rgba(255, 255, 255, 0.12)'}
+                stroke={isHovered ? 'var(--ch-steel)' : 'rgb(var(--ch-ink-rgb) / 0.12)'}
                 strokeWidth={isHovered ? '2' : '1'}
               />
             );
@@ -243,7 +243,7 @@ export const CoachRadarChart: React.FC<CoachRadarChartProps> = React.memo(({
             <path
               d={benchmarkPath}
               fill="url(#coachRadarBenchmarkGlow)"
-              stroke="#c084fc"
+              stroke="var(--ch-steel)"
               strokeWidth="1.8"
               strokeDasharray="5,3"
             />
@@ -254,7 +254,7 @@ export const CoachRadarChart: React.FC<CoachRadarChartProps> = React.memo(({
             <path
               d={studentPath}
               fill="url(#coachRadarStudentGlow)"
-              stroke="#818cf8"
+              stroke="var(--ch-steel)"
               strokeWidth="2.6"
             />
           )}
@@ -269,8 +269,8 @@ export const CoachRadarChart: React.FC<CoachRadarChartProps> = React.memo(({
                   cx={benchmarkPt.x}
                   cy={benchmarkPt.y}
                   r={isHovered ? 4.5 : 3}
-                  fill="#c084fc"
-                  stroke="#1e1b4b"
+                  fill="var(--ch-steel)"
+                  stroke="var(--c-surface)"
                   strokeWidth="1.2"
                   opacity={0.9}
                 />
@@ -288,7 +288,7 @@ export const CoachRadarChart: React.FC<CoachRadarChartProps> = React.memo(({
                       cx={studentPt.x}
                       cy={studentPt.y}
                       r={9}
-                      fill="#818cf8"
+                      fill="var(--ch-steel)"
                       opacity={0.25}
                     />
                   )}
@@ -296,8 +296,8 @@ export const CoachRadarChart: React.FC<CoachRadarChartProps> = React.memo(({
                     cx={studentPt.x}
                     cy={studentPt.y}
                     r={isHovered ? 6 : 4.5}
-                    fill={isHovered ? '#ffffff' : '#818cf8'}
-                    stroke="#312e81"
+                    fill={isHovered ? 'var(--ch-ink)' : 'var(--ch-steel)'}
+                    stroke="var(--c-surface)"
                     strokeWidth="2.2"
                   />
                 </g>
@@ -328,7 +328,7 @@ export const CoachRadarChart: React.FC<CoachRadarChartProps> = React.memo(({
                   x={pos.lx}
                   y={pos.ly + pos.dy1}
                   textAnchor={pos.textAnchor}
-                  fill={isHovered ? '#ffffff' : '#e2e8f0'}
+                  fill={isHovered ? 'var(--ch-ink)' : 'var(--ch-ink-2)'}
                   fontSize={isHovered ? '13.5' : '13'}
                   fontWeight="800"
                   letterSpacing="0.01em"
@@ -341,7 +341,7 @@ export const CoachRadarChart: React.FC<CoachRadarChartProps> = React.memo(({
                   x={pos.lx}
                   y={pos.ly + pos.dy2}
                   textAnchor={pos.textAnchor}
-                  fill={isHovered ? '#a5b4fc' : '#94a3b8'}
+                  fill={isHovered ? 'var(--ch-steel)' : 'var(--ch-muted)'}
                   fontSize="11.5"
                   fontFamily="monospace"
                   fontWeight="700"
@@ -356,7 +356,7 @@ export const CoachRadarChart: React.FC<CoachRadarChartProps> = React.memo(({
         {/* Stable Fixed-Height Floating Inspector - Zero Layout Shifting & Zero Jitter */}
         <div className="w-full min-h-[46px] mt-2 flex items-center justify-center">
           {activeItem ? (
-            <div className="w-full p-2.5 rounded-xl bg-indigo-950/80 border border-indigo-400/50 flex flex-wrap items-center justify-between gap-2 text-[12.5px] backdrop-blur-md shadow-lg shadow-black/40">
+            <div className="w-full p-2.5 rounded-xl bg-indigo-950/80 border border-indigo-400/50 flex flex-wrap items-center justify-between gap-2 text-[13px] backdrop-blur-md shadow-black/40">
               <div className="flex items-center gap-2">
                 <span className="font-extrabold text-white text-[13px]">{activeItem.label}</span>
               </div>
@@ -368,10 +368,10 @@ export const CoachRadarChart: React.FC<CoachRadarChartProps> = React.memo(({
                   T20 Target: <strong className="text-purple-200 font-bold">{activeItem.benchmark}%</strong>
                 </span>
                 <span
-                  className={`text-[11px] font-bold px-2 py-0.5 rounded-md ${
+                  className={`text-[12.5px] font-bold px-2 py-0.5 rounded-md ${
                     activeItem.score >= activeItem.benchmark
                       ? 'bg-emerald-500/25 text-emerald-300 border border-emerald-500/40'
-                      : 'bg-amber-500/25 text-amber-300 border border-amber-500/40'
+                      : 'bg-white/[0.03] text-amber-300 border border-[var(--c-line-strong)]'
                   }`}
                 >
                   {activeItem.score >= activeItem.benchmark
@@ -381,7 +381,7 @@ export const CoachRadarChart: React.FC<CoachRadarChartProps> = React.memo(({
               </div>
             </div>
           ) : (
-            <div className="w-full p-2.5 rounded-xl bg-white/[0.02] border border-white/5 flex items-center justify-center text-[12px] text-slate-400">
+            <div className="w-full p-2.5 rounded-xl bg-white/[0.02] border border-white/5 flex items-center justify-center text-[13px] text-slate-400">
               <span>Hover over any axis or score pill below to inspect tactical benchmark deltas</span>
             </div>
           )}
@@ -400,16 +400,16 @@ export const CoachRadarChart: React.FC<CoachRadarChartProps> = React.memo(({
               onPointerLeave={() => setHoveredIndex(null)}
               className={`p-2 rounded-xl border transition-colors cursor-pointer select-none ${
                 isHovered
-                  ? 'bg-indigo-600/30 border-indigo-400 text-white shadow-md shadow-indigo-950/50'
+                  ? 'bg-indigo-600/30 border-indigo-400 text-white shadow-md'
                   : 'bg-white/[0.03] border-white/5 text-slate-300 hover:bg-white/[0.07] hover:border-white/10'
               }`}
             >
-              <div className="flex items-center justify-between text-[12px]">
+              <div className="flex items-center justify-between text-[13px]">
                 <span className="font-bold truncate max-w-[130px] text-slate-100">{item.label}</span>
               </div>
-              <div className="flex items-center justify-between text-[12.5px] mt-1 font-mono">
+              <div className="flex items-center justify-between text-[13px] mt-1 font-mono">
                 <span className="font-bold text-indigo-300">{item.score}%</span>
-                <span className={`text-[11px] font-semibold ${delta >= 0 ? 'text-emerald-400' : 'text-slate-400'}`}>
+                <span className={`text-[12.5px] font-semibold ${delta >= 0 ? 'text-emerald-400' : 'text-slate-400'}`}>
                   Target: {item.benchmark}%
                 </span>
               </div>
@@ -419,7 +419,7 @@ export const CoachRadarChart: React.FC<CoachRadarChartProps> = React.memo(({
       </div>
 
       {/* Legend & Toggle Strip */}
-      <div className="flex flex-wrap items-center justify-between text-[12px] text-slate-400 pt-1.5 border-t border-white/10">
+      <div className="flex flex-wrap items-center justify-between text-[13px] text-slate-400 pt-1.5 border-t border-white/10">
         <button
           type="button"
           onClick={() => setShowStudent(!showStudent)}
@@ -427,8 +427,8 @@ export const CoachRadarChart: React.FC<CoachRadarChartProps> = React.memo(({
             showStudent ? 'text-indigo-300 bg-indigo-500/15 border border-indigo-500/30' : 'text-slate-500 opacity-60'
           }`}
         >
-          <span className="w-3 h-3 rounded-full bg-indigo-400 shadow-[0_0_8px_#818cf8]"></span>
-          <span className="font-semibold text-[12px]">Your Rating Polygon</span>
+          <span className="w-3 h-3 rounded-full bg-indigo-400"></span>
+          <span className="font-semibold text-[13px]">Your Rating Polygon</span>
         </button>
 
         <button
@@ -439,7 +439,7 @@ export const CoachRadarChart: React.FC<CoachRadarChartProps> = React.memo(({
           }`}
         >
           <span className="w-3.5 h-1.5 border-t-2 border-dashed border-purple-400"></span>
-          <span className="font-semibold text-[12px]">Top-20 Target Baseline</span>
+          <span className="font-semibold text-[13px]">Top-20 Target Baseline</span>
         </button>
       </div>
     </div>

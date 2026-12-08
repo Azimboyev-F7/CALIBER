@@ -34,7 +34,7 @@ export const AddAwardModal: React.FC<AddAwardModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-[#020617]/80 backdrop-blur-md flex items-center justify-center p-4">
+    <div className="fixed inset-0 z-50 bg-[var(--c-bg)]/80 backdrop-blur-md flex items-center justify-center p-4">
       <div className="glass-modal max-w-md w-full p-5 md:p-6 space-y-4 shadow-2xl animate-fade-up">
         <div className="flex items-center justify-between border-b border-white/10 pb-3">
           <div className="flex items-center gap-2">
@@ -48,7 +48,7 @@ export const AddAwardModal: React.FC<AddAwardModalProps> = ({
 
         <form onSubmit={handleSubmit} className="space-y-3 text-left">
           <div>
-            <label className="block text-[12px] text-slate-300 font-medium mb-1">
+            <label className="block text-[13px] text-slate-300 font-medium mb-1">
               Honor / Award Title
             </label>
             <input
@@ -63,13 +63,13 @@ export const AddAwardModal: React.FC<AddAwardModalProps> = ({
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block text-[12px] text-slate-300 font-medium mb-1">
+              <label className="block text-[13px] text-slate-300 font-medium mb-1">
                 Level of Recognition
               </label>
               <select
                 value={level}
                 onChange={(e) => setLevel(e.target.value as any)}
-                className="input-minimal w-full px-3 py-2 text-[13px] bg-[#0a0a0f] text-white cursor-pointer"
+                className="input-minimal w-full px-3 py-2 text-[13px] bg-[var(--c-bg)] text-white cursor-pointer"
               >
                 <option value="National">National</option>
                 <option value="International">International</option>
@@ -80,7 +80,7 @@ export const AddAwardModal: React.FC<AddAwardModalProps> = ({
             </div>
 
             <div>
-              <label className="block text-[12px] text-slate-300 font-medium mb-1">
+              <label className="block text-[13px] text-slate-300 font-medium mb-1">
                 Year Received
               </label>
               <input
@@ -96,13 +96,13 @@ export const AddAwardModal: React.FC<AddAwardModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="px-3.5 py-1.5 text-[12px] text-slate-300 hover:text-white cursor-pointer"
+              className="px-3.5 py-1.5 text-[13px] text-slate-300 hover:text-white cursor-pointer"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="px-4 py-2 glass-btn-primary font-bold rounded-xl text-[12px] cursor-pointer"
+              className="px-4 py-2 glass-btn-primary font-bold rounded-xl text-[13px] cursor-pointer"
             >
               Add Award
             </button>

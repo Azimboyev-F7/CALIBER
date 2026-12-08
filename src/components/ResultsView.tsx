@@ -28,6 +28,11 @@ interface ResultsViewProps {
 type BenchmarkTarget = 't20' | 't50' | 'liberalArts';
 type ResultsTab = 'radar' | 'matrix' | 'simulator' | 'rubric';
 
+import letterImg from '../assets/scenes/letter.jpg';
+import { PageHeader } from './ui/PageHeader';
+import { Tabs } from './ui/Tabs';
+import { CaliperScale } from './CaliperScale';
+
 export const ResultsView: React.FC<ResultsViewProps> = ({
   userProfile,
   analysis,
@@ -168,7 +173,7 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
       benchmarkScore: currentBenchmark.rigor,
       nationalAvg: 64,
       icon: 'menu_book',
-      color: '#818cf8',
+      color: 'var(--ch-steel)',
       rubricRating: academicRigorScore >= 90 ? 'Tier 1 (Elite)' : academicRigorScore >= 80 ? 'Tier 2 (Strong)' : 'Tier 3 (Average)',
       rubricScale: '1 / 5 (Ivy Scale)',
       committeeLens: 'How much did the student challenge themselves relative to the most demanding courses offered at their high school?',
@@ -183,7 +188,7 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
       benchmarkScore: currentBenchmark.spike,
       nationalAvg: 52,
       icon: 'bolt',
-      color: '#a855f7',
+      color: 'var(--ch-steel)',
       rubricRating: extracurricularDepthScore >= 88 ? 'Tier 1 (Distinctive Hook)' : 'Tier 2 (Solid Specialization)',
       rubricScale: '1-2 / 5 (Ivy Scale)',
       committeeLens: 'Does this applicant have a sharp, memorable angle of distinction that will contribute to class vitality?',
@@ -198,7 +203,7 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
       benchmarkScore: currentBenchmark.leadership,
       nationalAvg: 58,
       icon: 'groups',
-      color: '#38bdf8',
+      color: 'var(--ch-sky)',
       rubricRating: leadershipScore >= 85 ? 'Tier 1-2 (Initiator/Founder)' : 'Tier 2-3 (Active Contributor)',
       rubricScale: '2 / 5 (Ivy Scale)',
       committeeLens: 'Did the student create opportunities for others or simply participate in existing institutional structures?',
@@ -213,7 +218,7 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
       benchmarkScore: currentBenchmark.awards,
       nationalAvg: 46,
       icon: 'military_tech',
-      color: '#f59e0b',
+      color: 'var(--ch-warn)',
       rubricRating: awardsScore >= 80 ? 'State / Regional Recognized' : 'School / Local Recognized',
       rubricScale: '2-3 / 5 (Ivy Scale)',
       committeeLens: 'Are the applicant’s skills recognized and validated by objective third-party institutions?',
@@ -228,7 +233,7 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
       benchmarkScore: currentBenchmark.cohesion,
       nationalAvg: 50,
       icon: 'auto_stories',
-      color: '#ec4899',
+      color: 'var(--ch-plum)',
       rubricRating: analysis.narrativeCohesionScore >= 85 ? 'High Cohesion' : 'Developing Narrative Arc',
       rubricScale: '1-2 / 5 (Ivy Scale)',
       committeeLens: 'Does the application tell one compelling, authentic story from transcript to essays and recommendations?',
@@ -256,7 +261,7 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
   );
 
   return (
-    <div className="max-w-[1140px] mx-auto px-4 md:px-8 py-6 md:py-8 space-y-6 text-[#f1f5f9] print:p-0 print:bg-white print:text-black">
+    <div className="max-w-[1320px] mx-auto px-4 md:px-8 py-8 md:py-14 space-y-10 text-[var(--c-ink)] print:p-0 print:bg-[#fff] print:text-black">
       {/* Toast Notification */}
       {toastMessage && (
         <div className="fixed bottom-5 right-5 z-50 glass-modal text-white font-semibold px-4 py-2.5 rounded-xl shadow-2xl flex items-center gap-2 border border-white/20 animate-fade-up text-[13px]">
@@ -265,30 +270,22 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
         </div>
       )}
 
-      {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-white/10 pb-5">
-        <div>
-          <div className="flex items-center gap-2 mb-1">
-            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 uppercase tracking-wider">
-              Admissions Diagnostic Audit
-            </span>
-            <span className="text-[12px] text-slate-400">
-              Evaluated for Class of {userProfile.graduationYear}
-            </span>
-          </div>
-          <h2 className="text-[24px] md:text-[28px] font-extrabold text-white tracking-tight">
-            Admissions Standing &amp; Competitiveness Matrix
-          </h2>
-          <p className="text-[13.5px] md:text-[14.5px] text-slate-300">
-            Comprehensive multi-pillar evaluation for <strong className="text-white">{userProfile.name}</strong> applying for <strong className="text-indigo-300">{userProfile.intendedMajor}</strong>.
-          </p>
-        </div>
-
-        <div className="flex items-center gap-2.5 flex-wrap">
+      <PageHeader
+        image={letterImg}
+        imagePosition="50% 25%"
+        title="Results"
+        description={
+          <>
+            Comprehensive multi-pillar evaluation for <strong className="text-white">{userProfile.name}</strong> applying for{' '}
+            <strong className="text-white">{userProfile.intendedMajor}</strong>.
+          </>
+        }
+        actions={
+          <>
           {/* Preview PDF Button */}
           <button
             onClick={() => setIsPreviewModalOpen(true)}
-            className="glass-btn-secondary px-3.5 py-1.5 rounded-xl text-[12.5px] font-semibold flex items-center gap-1.5 cursor-pointer hover:border-indigo-400/40 text-slate-200 hover:text-white transition-colors"
+            className="glass-btn-secondary px-3.5 py-1.5 rounded-xl text-[13px] font-semibold flex items-center gap-1.5 cursor-pointer hover:border-indigo-400/40 text-slate-200 hover:text-white transition-colors"
             title="Review rendered admissions dossier before downloading"
           >
             <span className="material-symbols-outlined text-[16px] text-indigo-400">preview</span>
@@ -299,7 +296,7 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
             <button
               onClick={handleExportPDF}
               disabled={isExportingDirectly}
-              className="px-3 py-1.5 text-[12.5px] font-semibold flex items-center gap-1.5 cursor-pointer disabled:opacity-50 hover:text-white transition-colors"
+              className="px-3 py-1.5 text-[13px] font-semibold flex items-center gap-1.5 cursor-pointer disabled:opacity-50 hover:text-white transition-colors"
               title="Download complete admissions profile & analysis as PDF"
             >
               <span className={`material-symbols-outlined text-[16px] text-rose-400 ${isExportingDirectly ? 'animate-spin' : ''}`}>
@@ -311,7 +308,7 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
             <button
               onClick={() => setIsExportModalOpen(true)}
               disabled={isExportingDirectly}
-              className="px-2 py-1.5 text-[12px] text-slate-400 hover:text-white hover:bg-white/10 rounded-r-lg transition-colors cursor-pointer"
+              className="px-2 py-1.5 text-[13px] text-slate-400 hover:text-white hover:bg-white/10 rounded-r-lg transition-colors cursor-pointer"
               title="Customize PDF export options"
             >
               <span className="material-symbols-outlined text-[15px]">tune</span>
@@ -320,169 +317,93 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
 
           <button
             onClick={() => onNavigate('coach')}
-            className="px-4 py-2 glass-btn-primary text-[12.5px] font-bold rounded-xl flex items-center gap-1.5 cursor-pointer shadow-lg shadow-indigo-500/25"
+            className="px-4 py-2 glass-btn-primary text-[13px] font-bold rounded-xl flex items-center gap-1.5 cursor-pointer"
           >
             <span className="material-symbols-outlined text-[17px]">chat</span>
             <span>Consult AI Coach</span>
           </button>
-        </div>
-      </div>
+          </>
+        }
+      />
 
-      {/* High-Level Score Banner */}
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-4">
-        <div className="md:col-span-4 glass-card rounded-2xl p-5 border border-indigo-500/30 bg-gradient-to-br from-indigo-950/40 via-[#10101a] to-[#0d0d14] flex items-center justify-between shadow-[0_6px_24px_0_rgba(0,0,0,0.32)]">
-          <div className="space-y-1">
-            <div className="flex items-center gap-2">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-indigo-400">
-                Overall Standing
-              </span>
-            </div>
-            <h3 className="text-[26px] font-extrabold text-white">
-              {analysis.overallRating}
-            </h3>
-            <div className="flex flex-col gap-1">
-              <div className="flex items-center gap-1.5 flex-wrap">
-                <p className="text-[12px] text-slate-300">
-                  Composite Profile Index: <strong className="text-indigo-300">{overallStandingScore}/100</strong>
-                </p>
-                {isLowCompleteness && (
-                  <span className="px-1.5 py-0.5 rounded text-[9.5px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30 inline-flex items-center gap-1">
-                    <span className="material-symbols-outlined text-[10px]">info</span>
-                    Estimate based on limited data
-                  </span>
-                )}
-              </div>
-              <div className="flex items-center gap-1.5 text-[10.5px]">
-                <span className={`px-2 py-0.5 rounded-md font-semibold flex items-center gap-1 ${isLowCompleteness ? 'bg-amber-500/15 border border-amber-500/30 text-amber-200' : 'bg-indigo-500/15 border border-indigo-500/30 text-indigo-200'}`}>
-                  <span className={`material-symbols-outlined text-[12px] ${isLowCompleteness ? 'text-amber-400' : 'text-emerald-400'}`}>{isLowCompleteness ? 'show_chart' : 'verified'}</span>
-                  Confidence: {confidenceScore}% ({marginOfError})
-                </span>
-              </div>
-            </div>
-          </div>
-          <div className="w-14 h-14 rounded-2xl bg-indigo-600/20 border border-indigo-400/30 flex items-center justify-center text-indigo-300 shadow-lg shadow-indigo-500/20 shrink-0">
-            <span className="material-symbols-outlined text-[28px]">stars</span>
-          </div>
+      <section className="grid gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16 border-y border-[var(--c-line)] py-10">
+        <div>
+          <p className="text-[14px] text-slate-300">Composite Profile Index</p>
+          <p className="title-card tabular-nums text-white text-[clamp(6rem,14vw,11rem)] mt-2">
+            {overallStandingScore}
+            <span className="text-[0.22em] text-slate-400 ml-2">/100</span>
+          </p>
+          <CaliperScale value={overallStandingScore} className="mt-4" />
+          <h2 className="title-card text-[32px] text-white mt-6">{analysis.overallRating}</h2>
+          <p className="text-[14px] text-slate-400 mt-2">
+            Confidence {confidenceScore}% ({marginOfError}){isLowCompleteness ? '. Estimate based on limited data.' : ''}
+          </p>
         </div>
 
-        <div className="md:col-span-8 glass-card rounded-2xl p-5 flex flex-col justify-between border border-white/10 shadow-[0_6px_24px_0_rgba(0,0,0,0.32)]">
+        <div className="flex flex-col justify-between gap-8">
           <div>
-            <div className="flex items-center justify-between gap-2 mb-1.5">
-              <div className="flex items-center gap-2">
-                <span className="material-symbols-outlined text-indigo-400 text-[18px]">psychology</span>
-                <h3 className="text-[11px] text-indigo-400 font-bold uppercase tracking-wider">
-                  Strategic Admissions Committee Assessment
-                </h3>
-              </div>
-              <span className="text-[10px] text-slate-400 bg-white/[0.04] px-2 py-0.5 rounded border border-white/10 flex items-center gap-1">
-                <span className={`w-1.5 h-1.5 rounded-full ${isLowCompleteness ? 'bg-amber-400' : 'bg-indigo-400'}`}></span>
-                {`Self-Reported Estimate (${marginOfError})`}
-              </span>
-            </div>
-            <p className="text-[13px] md:text-[13.5px] text-slate-200 leading-relaxed font-normal">
-              "{analysis.aiInsight}"
+            <h2 className="text-[14px] text-slate-300 mb-4">Strategic Admissions Committee Assessment</h2>
+            <p className="text-[20px] md:text-[24px] leading-relaxed text-white">{analysis.aiInsight}</p>
+          </div>
+          <div className="text-[13px] text-slate-400 flex flex-col gap-3">
+            <p>
+              Self-reported estimate, calculated from {profileCompleteness}% profile data ({userProfile.unweightedGpa ? `GPA: ${userProfile.unweightedGpa}` : 'GPA pending'}, {userProfile.activities.length} {userProfile.activities.length === 1 ? 'activity' : 'activities'}, {userProfile.awards.length} {userProfile.awards.length === 1 ? 'award' : 'awards'}).
             </p>
-          </div>
-          <div className="pt-2.5 mt-2.5 border-t border-white/10 flex items-center justify-between text-[11px] text-slate-400">
-            <span className="flex items-center gap-1">
-              <span className="material-symbols-outlined text-[13px] text-indigo-400">info</span>
-              Calculated from {profileCompleteness}% profile data ({userProfile.unweightedGpa ? `GPA: ${userProfile.unweightedGpa}` : 'GPA pending'}, {userProfile.activities.length} {userProfile.activities.length === 1 ? 'activity' : 'activities'}, {userProfile.awards.length} {userProfile.awards.length === 1 ? 'award' : 'awards'}).
-            </span>
-            <span className="text-slate-400 font-medium">Model Margin: <strong className={isLowCompleteness ? 'text-amber-300 font-bold' : 'text-slate-200'}>{marginOfError}</strong></span>
+            <details>
+              <summary className="cursor-pointer text-slate-200 font-medium">How scores are produced</summary>
+              <div className="mt-3 flex flex-col gap-2">
+                <p className="flex items-center gap-2 flex-wrap">
+                  <ScoreEvaluationBadge type="calculated" showIcon />
+                  <span>scores are computed directly from your GPA, test scores, and activity data.</span>
+                </p>
+                <p className="flex items-center gap-2 flex-wrap">
+                  <ScoreEvaluationBadge type="ai-evaluated" showIcon />
+                  <span>scores reflect a qualitative assessment of narrative fit and are inherently more subjective.</span>
+                </p>
+              </div>
+            </details>
           </div>
         </div>
-      </div>
-
-      {/* Score Methodology Distinction Legend */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 px-4 py-2.5 rounded-xl bg-white/[0.03] border border-white/10 text-[11.5px]">
-        <div className="flex items-center gap-2 flex-wrap">
-          <span className="flex items-center gap-1.5 font-semibold text-slate-200">
-            <span className="material-symbols-outlined text-[15px] text-indigo-400">info</span>
-            Score Methodology:
-          </span>
-          <span className="text-slate-300 flex items-center gap-1.5 flex-wrap">
-            <ScoreEvaluationBadge type="calculated" showIcon />
-            <span>scores are computed directly from your GPA, test scores, and activity data.</span>
-          </span>
-          <span className="text-slate-500 hidden lg:inline">•</span>
-          <span className="text-slate-300 flex items-center gap-1.5 flex-wrap">
-            <ScoreEvaluationBadge type="ai-evaluated" showIcon />
-            <span>scores reflect a qualitative assessment of narrative fit and are inherently more subjective.</span>
-          </span>
-        </div>
-      </div>
+      </section>
 
       {/* Tabs Navigation */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-3">
-        <div className="flex items-center gap-2 flex-wrap">
-          <button
-            onClick={() => setActiveTab('radar')}
-            className={`px-3.5 py-1.5 rounded-xl text-[12.5px] font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
-              activeTab === 'radar'
-                ? 'bg-indigo-600 text-white shadow-md shadow-indigo-500/25 border border-indigo-400/40'
-                : 'text-slate-400 hover:text-white hover:bg-white/[0.04]'
-            }`}
-          >
-            <span className="material-symbols-outlined text-[16px]">radar</span>
-            <span>Spike Radar Chart</span>
-          </button>
-          <button
-            onClick={() => setActiveTab('matrix')}
-            className={`px-3.5 py-1.5 rounded-xl text-[12.5px] font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
-              activeTab === 'matrix'
-                ? 'bg-indigo-600 text-white shadow-md shadow-indigo-500/25 border border-indigo-400/40'
-                : 'text-slate-400 hover:text-white hover:bg-white/[0.04]'
-            }`}
-          >
-            <span className="material-symbols-outlined text-[16px]">bar_chart</span>
-            <span>Pillars &amp; Delta Matrix</span>
-          </button>
-          <button
-            onClick={() => setActiveTab('simulator')}
-            className={`px-3.5 py-1.5 rounded-xl text-[12.5px] font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
-              activeTab === 'simulator'
-                ? 'bg-indigo-600 text-white shadow-md shadow-indigo-500/25 border border-indigo-400/40'
-                : 'text-slate-400 hover:text-white hover:bg-white/[0.04]'
-            }`}
-          >
-            <span className="material-symbols-outlined text-[16px]">analytics</span>
-            <span>Admissions Odds Simulator</span>
-          </button>
-          <button
-            onClick={() => setActiveTab('rubric')}
-            className={`px-3.5 py-1.5 rounded-xl text-[12.5px] font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
-              activeTab === 'rubric'
-                ? 'bg-indigo-600 text-white shadow-md shadow-indigo-500/25 border border-indigo-400/40'
-                : 'text-slate-400 hover:text-white hover:bg-white/[0.04]'
-            }`}
-          >
-            <span className="material-symbols-outlined text-[16px]">fact_check</span>
-            <span>Committee Rubric Lens</span>
-          </button>
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div className="min-w-0 flex-1">
+          <Tabs<typeof activeTab>
+            label="Results view"
+            value={activeTab}
+            onChange={setActiveTab}
+            items={[
+              { id: 'radar', label: 'Spike radar' },
+              { id: 'matrix', label: 'Pillars' },
+              { id: 'simulator', label: 'Odds simulator' },
+              { id: 'rubric', label: 'Committee rubric' },
+            ]}
+          />
         </div>
 
         {/* Benchmark Switcher */}
         <div className="flex items-center bg-white/[0.04] p-0.5 rounded-xl border border-white/10 shrink-0">
           <button
             onClick={() => setBenchmarkTarget('t20')}
-            className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition-all cursor-pointer ${
-              benchmarkTarget === 't20' ? 'bg-purple-600 text-white shadow' : 'text-slate-400 hover:text-white'
+            className={`px-2.5 py-1 rounded-lg text-[12.5px] font-bold transition-all cursor-pointer ${
+              benchmarkTarget === 't20' ? 'bg-[var(--c-surface-2)] text-white' : 'text-slate-400 hover:text-white'
             }`}
           >
             Top 20
           </button>
           <button
             onClick={() => setBenchmarkTarget('t50')}
-            className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition-all cursor-pointer ${
-              benchmarkTarget === 't50' ? 'bg-purple-600 text-white shadow' : 'text-slate-400 hover:text-white'
+            className={`px-2.5 py-1 rounded-lg text-[12.5px] font-bold transition-all cursor-pointer ${
+              benchmarkTarget === 't50' ? 'bg-[var(--c-surface-2)] text-white' : 'text-slate-400 hover:text-white'
             }`}
           >
             Top 50
           </button>
           <button
             onClick={() => setBenchmarkTarget('liberalArts')}
-            className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition-all cursor-pointer ${
-              benchmarkTarget === 'liberalArts' ? 'bg-purple-600 text-white shadow' : 'text-slate-400 hover:text-white'
+            className={`px-2.5 py-1 rounded-lg text-[12.5px] font-bold transition-all cursor-pointer ${
+              benchmarkTarget === 'liberalArts' ? 'bg-[var(--c-surface-2)] text-white' : 'text-slate-400 hover:text-white'
             }`}
           >
             Top LAC
@@ -494,7 +415,7 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
       {activeTab === 'radar' && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 animate-fade-in">
           {/* D3 Radar Chart Container (Span 7) */}
-          <div className="lg:col-span-7 glass-card rounded-2xl p-5 md:p-6 flex flex-col justify-between shadow-[0_6px_24px_0_rgba(0,0,0,0.32)] border border-white/15">
+          <div className="lg:col-span-7 glass-card rounded-xl p-5 md:p-6 flex flex-col justify-between border border-white/15">
             <div className="space-y-3">
               <div className="flex items-center justify-between">
                 <div>
@@ -502,14 +423,14 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
                     <span className="material-symbols-outlined text-indigo-400 text-[20px]">radar</span>
                     Applicant Narrative Spike Geometry
                   </h3>
-                  <p className="text-[12px] text-slate-400">
+                  <p className="text-[13px] text-slate-400">
                     D3-rendered polygon mapping your profile dimensions against the {currentBenchmark.targetName}.
                   </p>
                 </div>
 
                 <button
                   onClick={() => setActiveTab('matrix')}
-                  className="glass-btn-secondary px-2.5 py-1 rounded-lg text-[11.5px] font-semibold text-slate-300 flex items-center gap-1 cursor-pointer hover:text-white"
+                  className="glass-btn-secondary px-2.5 py-1 rounded-lg text-[12.5px] font-semibold text-slate-300 flex items-center gap-1 cursor-pointer hover:text-white"
                   title="Switch to bar chart matrix view"
                 >
                   <span className="material-symbols-outlined text-[14px]">view_column</span>
@@ -528,22 +449,22 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
             </div>
 
             {/* Quick Metrics Strip */}
-            <div className="mt-4 pt-3.5 border-t border-white/10 grid grid-cols-3 gap-2 text-center text-[11px]">
+            <div className="mt-4 pt-3.5 border-t border-white/10 grid grid-cols-3 gap-2 text-center text-[12.5px]">
               <div className="p-2 rounded-xl bg-white/[0.03] border border-white/5">
-                <span className="text-slate-400 block text-[10px] uppercase font-bold">Strongest Dimension</span>
+                <span className="text-slate-400 block text-[12px] font-bold">Strongest Dimension</span>
                 <span className="font-bold text-emerald-300 truncate block mt-0.5">
                   {radarDimensions.reduce((prev, curr) => (curr.studentScore > prev.studentScore ? curr : prev)).name}
                 </span>
               </div>
               <div className="p-2 rounded-xl bg-white/[0.03] border border-white/5">
-                <span className="text-slate-400 block text-[10px] uppercase font-bold">Opportunity Gap</span>
+                <span className="text-slate-400 block text-[12px] font-bold">Opportunity Gap</span>
                 <span className="font-bold text-amber-300 truncate block mt-0.5">
                   {radarDimensions.reduce((prev, curr) => (curr.studentScore - curr.benchmarkScore < prev.studentScore - prev.benchmarkScore ? curr : prev)).name}
                 </span>
               </div>
               <div className="p-2 rounded-xl bg-white/[0.03] border border-white/5">
                 <div className="flex items-center justify-center gap-1">
-                  <span className="text-slate-400 block text-[10px] uppercase font-bold">Selected Lens</span>
+                  <span className="text-slate-400 block text-[12px] font-bold">Selected Lens</span>
                   {activeRadarDim.evalType && <ScoreEvaluationBadge type={activeRadarDim.evalType} />}
                 </div>
                 <span className="font-bold text-indigo-300 truncate block mt-0.5">
@@ -554,11 +475,11 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
           </div>
 
           {/* Spike Spotlight & Deep-Dive (Span 5) */}
-          <div className="lg:col-span-5 glass-card rounded-2xl p-5 md:p-6 flex flex-col justify-between shadow-[0_6px_24px_0_rgba(0,0,0,0.32)] border border-indigo-500/30 bg-gradient-to-b from-indigo-950/30 via-[#10101a] to-[#0d0d14]">
+          <div className="lg:col-span-5 glass-card rounded-xl p-5 md:p-6 flex flex-col justify-between border border-indigo-500/30 bg-[var(--c-surface)] ">
             <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-500 to-purple-600 flex items-center justify-center text-white shadow-lg shadow-indigo-500/30">
+                  <div className="w-9 h-9 rounded-xl border border-[var(--c-line-strong)] text-slate-200 flex items-center justify-center">
                     <span className="material-symbols-outlined text-[20px]">{activeRadarDim.icon || 'bolt'}</span>
                   </div>
                   <div>
@@ -568,10 +489,10 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
                       </h3>
                       {activeRadarDim.evalType && <ScoreEvaluationBadge type={activeRadarDim.evalType} />}
                     </div>
-                    <span className="text-[11px] text-indigo-300 font-medium">Selected Dimension Strategy</span>
+                    <span className="text-[12.5px] text-indigo-300 font-medium">Selected Dimension Strategy</span>
                   </div>
                 </div>
-                <span className="px-2.5 py-1 rounded-full text-[10.5px] font-extrabold uppercase bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                <span className="px-2.5 py-1 rounded text-[12px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
                   {activeRadarDim.rubricRating || 'Competitive'}
                 </span>
               </div>
@@ -580,24 +501,24 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
               <div className="bg-white/[0.04] p-4 rounded-xl border border-white/10 space-y-2">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-1.5 flex-wrap">
-                    <span className="text-[10.5px] font-bold text-indigo-400 uppercase tracking-wider">
+                    <span className="text-[12px] font-bold text-indigo-400">
                       Dimension Evaluation
                     </span>
                     {activeRadarDim.evalType && <ScoreEvaluationBadge type={activeRadarDim.evalType} />}
-                    <span className="text-[10px] font-mono text-slate-400 bg-white/[0.05] px-1.5 py-0.2 rounded border border-white/10" title="Statistical margin of error based on self-reported inputs">
+                    <span className="text-[12px] font-mono text-slate-400 bg-white/[0.05] px-1.5 py-0.2 rounded border border-white/10" title="Statistical margin of error based on self-reported inputs">
                       {marginOfError}
                     </span>
                   </div>
                   <div className="text-right">
-                    <span className="text-[12px] font-extrabold text-white">
-                      {activeRadarDim.studentScore}% <span className="text-[10px] text-slate-400 font-normal">({marginOfError})</span> <span className="text-slate-400 text-[10.5px] font-normal">vs {activeRadarDim.benchmarkScore}% pool</span>
+                    <span className="text-[13px] font-extrabold text-white">
+                      {activeRadarDim.studentScore}% <span className="text-[12px] text-slate-400 font-normal">({marginOfError})</span> <span className="text-slate-400 text-[12px] font-normal">vs {activeRadarDim.benchmarkScore}% pool</span>
                     </span>
                   </div>
                 </div>
-                <p className="text-[12.5px] text-slate-200 leading-relaxed">
+                <p className="text-[13px] text-slate-200 leading-relaxed">
                   {activeRadarDim.description}
                 </p>
-                <div className="pt-2 flex items-center justify-between text-[11px] text-slate-400 border-t border-white/5">
+                <div className="pt-2 flex items-center justify-between text-[12.5px] text-slate-400 border-t border-white/5">
                   <span>Ivy Scale Target: <strong>{activePillar.rubricScale || '1-2 / 5'}</strong></span>
                   <span className={activeRadarDim.studentScore >= activeRadarDim.benchmarkScore ? 'text-emerald-300 font-bold' : 'text-amber-300 font-bold'}>
                     {activeRadarDim.studentScore >= activeRadarDim.benchmarkScore ? `+${activeRadarDim.studentScore - activeRadarDim.benchmarkScore}% Lead` : `${activeRadarDim.studentScore - activeRadarDim.benchmarkScore}% Gap`}
@@ -606,39 +527,39 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
               </div>
 
               {/* Primary Spike Archetype Card */}
-              <div className="bg-gradient-to-br from-purple-950/20 to-indigo-950/20 p-3.5 rounded-xl border border-purple-500/20 space-y-1.5">
+              <div className="bg-[var(--c-surface)] p-3.5 rounded-xl border border-purple-500/20 space-y-1.5">
                 <div className="flex items-center justify-between">
-                  <span className="text-[10.5px] font-bold text-purple-300 uppercase tracking-wider flex items-center gap-1.5">
+                  <span className="text-[12px] font-bold text-purple-300 flex items-center gap-1.5">
                     <span className="material-symbols-outlined text-[13px]">verified</span>
                     Admissions Spike Archetype
                     <ScoreEvaluationBadge type="ai-evaluated" />
                   </span>
-                  <span className="text-[11px] text-indigo-300 font-bold">{analysis.spikeCategory}</span>
+                  <span className="text-[12.5px] text-indigo-300 font-bold">{analysis.spikeCategory}</span>
                 </div>
-                <p className="text-[12px] text-slate-300 leading-relaxed">
+                <p className="text-[13px] text-slate-300 leading-relaxed">
                   {analysis.spikeDescription}
                 </p>
               </div>
 
               {/* Reader Committee Perspective */}
               <div className="p-3 rounded-xl bg-indigo-500/10 border border-indigo-500/20 space-y-1">
-                <div className="flex items-center gap-1.5 text-indigo-300 text-[11px] font-bold">
+                <div className="flex items-center gap-1.5 text-indigo-300 text-[12.5px] font-bold">
                   <span className="material-symbols-outlined text-[14px]">record_voice_over</span>
                   Committee Reader Deliberation Lens:
                 </div>
-                <p className="text-[11.5px] text-slate-200 italic leading-snug">
+                <p className="text-[12.5px] text-slate-200 italic leading-snug">
                   "{activePillar.committeeLens}"
                 </p>
               </div>
 
               {/* Priority Recommendation */}
               {analysis.priorityRecommendation && (
-                <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/20 space-y-1">
-                  <div className="flex items-center gap-1.5 text-amber-300 text-[11px] font-bold">
+                <div className="p-3 rounded-xl bg-white/[0.03] border border-[var(--c-line-strong)] space-y-1">
+                  <div className="flex items-center gap-1.5 text-amber-300 text-[12.5px] font-bold">
                     <span className="material-symbols-outlined text-[14px]">priority_high</span>
                     Key Tactical Move:
                   </div>
-                  <p className="text-[11.5px] text-slate-300 leading-relaxed">
+                  <p className="text-[12.5px] text-slate-300 leading-relaxed">
                     {activePillar.tacticalMove || analysis.priorityRecommendation.description}
                   </p>
                 </div>
@@ -648,7 +569,7 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
             <div className="pt-4 mt-2 border-t border-white/10">
               <button
                 onClick={() => onNavigate('coach')}
-                className="w-full py-2.5 glass-btn-primary font-bold text-[13px] rounded-xl flex items-center justify-center gap-2 cursor-pointer shadow-lg shadow-indigo-500/25"
+                className="w-full py-2.5 glass-btn-secondary font-bold text-[13px] rounded-xl flex items-center justify-center gap-2 cursor-pointer"
               >
                 <span className="material-symbols-outlined text-[17px]">psychology</span>
                 <span>Ask AI Coach: Elevate {activeRadarDim.shortName}</span>
@@ -662,7 +583,7 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
       {activeTab === 'matrix' && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 animate-fade-in">
           {/* Main Visual Delta Bars (Span 7) */}
-          <div className="lg:col-span-7 glass-card rounded-2xl p-5 md:p-6 flex flex-col justify-between shadow-[0_6px_24px_0_rgba(0,0,0,0.32)] border border-white/15">
+          <div className="lg:col-span-7 glass-card rounded-xl p-5 md:p-6 flex flex-col justify-between border border-white/15">
             <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <div>
@@ -670,20 +591,20 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
                     <span className="material-symbols-outlined text-indigo-400 text-[20px]">tune</span>
                     Admissions Competitiveness Delta
                   </h3>
-                  <p className="text-[12px] text-slate-400">
+                  <p className="text-[13px] text-slate-400">
                     Comparing your metrics against the {currentBenchmark.targetName}.
                   </p>
                 </div>
                 <div className="flex items-center gap-3">
                   <button
                     onClick={() => setActiveTab('radar')}
-                    className="glass-btn-secondary px-2.5 py-1 rounded-lg text-[11.5px] font-semibold text-slate-300 flex items-center gap-1 cursor-pointer hover:text-white"
+                    className="glass-btn-secondary px-2.5 py-1 rounded-lg text-[12.5px] font-semibold text-slate-300 flex items-center gap-1 cursor-pointer hover:text-white"
                     title="Switch to Spike Radar Chart view"
                   >
                     <span className="material-symbols-outlined text-[14px]">radar</span>
                     <span>Radar View</span>
                   </button>
-                  <div className="hidden sm:flex items-center gap-3 text-[11px]">
+                  <div className="hidden sm:flex items-center gap-3 text-[12.5px]">
                     <div className="flex items-center gap-1.5 text-indigo-300 font-semibold">
                       <span className="w-2.5 h-2.5 rounded-full bg-indigo-400"></span>
                       <span>Your Standing</span>
@@ -709,7 +630,7 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
                       onClick={() => setSelectedPillarKey(d.shortName)}
                       className={`p-3.5 rounded-xl border transition-all cursor-pointer ${
                         isSelected
-                          ? 'bg-indigo-500/15 border-indigo-400 shadow-md shadow-indigo-500/15'
+                          ? 'bg-indigo-500/15 border-indigo-400 shadow-md'
                           : 'bg-white/[0.03] border-white/10 hover:bg-white/[0.06] hover:border-white/20'
                       }`}
                     >
@@ -726,7 +647,7 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
                               <h4 className="text-[13.5px] font-bold text-white">{d.pillar}</h4>
                               {d.evalType && <ScoreEvaluationBadge type={d.evalType} />}
                             </div>
-                            <span className="text-[11px] text-slate-400">{d.rubricRating}</span>
+                            <span className="text-[12.5px] text-slate-400">{d.rubricRating}</span>
                           </div>
                         </div>
 
@@ -734,19 +655,19 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
                           <div className="text-right">
                             <div className="flex items-center justify-end gap-1">
                               <span className="text-[14px] font-extrabold text-white">{d.studentScore}%</span>
-                              <span className="text-[10px] font-mono text-slate-400 bg-white/[0.05] px-1 py-0.2 rounded border border-white/10" title="Statistical margin of error based on self-reported inputs">
+                              <span className="text-[12px] font-mono text-slate-400 bg-white/[0.05] px-1 py-0.2 rounded border border-white/10" title="Statistical margin of error based on self-reported inputs">
                                 {marginOfError}
                               </span>
                             </div>
-                            <span className="text-[9.5px] text-slate-400">
+                            <span className="text-[12px] text-slate-400">
                               {isLowCompleteness ? 'Preliminary Est.' : 'Est. Self-Reported'}
                             </span>
                           </div>
                           <span
-                            className={`px-2.5 py-0.5 rounded-full text-[10.5px] font-extrabold uppercase border ${
+                            className={`px-2.5 py-0.5 rounded-full text-[12px] font-semibold border ${
                               isAhead
                                 ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30'
-                                : 'bg-amber-500/20 text-amber-300 border-amber-500/30'
+                                : 'bg-white/[0.03] text-amber-300 border-[var(--c-line-strong)]'
                             }`}
                           >
                             {isAhead ? `+${diff}% Lead` : `${diff}% Delta`}
@@ -765,13 +686,13 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
                         ></div>
                         {/* Target Pool Line Marker */}
                         <div
-                          className="absolute top-0 bottom-0 w-1 bg-white shadow-[0_0_8px_#ffffff] z-10"
+                          className="absolute top-0 bottom-0 w-1 bg-white z-10"
                           style={{ left: `${d.benchmarkScore}%` }}
                           title={`Target Benchmark: ${d.benchmarkScore}%`}
                         ></div>
                       </div>
 
-                      <div className="flex justify-between items-center text-[10.5px] text-slate-400 mt-1.5">
+                      <div className="flex justify-between items-center text-[12px] text-slate-400 mt-1.5">
                         <span>National Applicant Avg: {d.nationalAvg}%</span>
                         <span className="font-semibold text-purple-300">{currentBenchmark.targetName}: {d.benchmarkScore}%</span>
                       </div>
@@ -791,33 +712,33 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
                   <span className="font-bold text-white text-[13px]">{activePillar.pillar} Strategic Analysis</span>
                   {activePillar.evalType && <ScoreEvaluationBadge type={activePillar.evalType} />}
                 </div>
-                <span className="text-[11px] font-bold text-indigo-300 bg-indigo-500/20 px-2 py-0.5 rounded-full border border-indigo-500/30">
+                <span className="text-[12.5px] font-bold text-indigo-300 bg-indigo-500/20 px-2 py-0.5 rounded border border-indigo-500/30">
                   Ivy Rubric: {activePillar.rubricScale}
                 </span>
               </div>
-              <p className="text-[12px] text-slate-300 leading-relaxed">
+              <p className="text-[13px] text-slate-300 leading-relaxed">
                 {activePillar.rationale}
               </p>
-              <div className="p-2.5 rounded-lg bg-indigo-500/10 border border-indigo-500/20 text-[11.5px] text-indigo-200">
+              <div className="p-2.5 rounded-lg bg-indigo-500/10 border border-indigo-500/20 text-[12.5px] text-indigo-200">
                 <strong>Tactical Next Step:</strong> {activePillar.tacticalMove}
               </div>
             </div>
           </div>
 
           {/* Spike Spotlight & AI Advisory (Span 5) */}
-          <div className="lg:col-span-5 glass-card rounded-2xl p-5 md:p-6 flex flex-col justify-between shadow-[0_6px_24px_0_rgba(0,0,0,0.32)] border border-indigo-500/30 bg-gradient-to-b from-indigo-950/30 via-[#10101a] to-[#0d0d14]">
+          <div className="lg:col-span-5 glass-card rounded-xl p-5 md:p-6 flex flex-col justify-between border border-indigo-500/30 bg-[var(--c-surface)] ">
             <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-500 to-purple-600 flex items-center justify-center text-white shadow-lg shadow-indigo-500/30">
+                  <div className="w-9 h-9 rounded-xl border border-[var(--c-line-strong)] text-slate-200 flex items-center justify-center">
                     <span className="material-symbols-outlined text-[20px]">bolt</span>
                   </div>
                   <div>
                     <h3 className="text-[16px] font-bold text-white">Your Spike Blueprint</h3>
-                    <span className="text-[11px] text-indigo-300 font-medium">Primary Hook for Admissions Readers</span>
+                    <span className="text-[12.5px] text-indigo-300 font-medium">Primary Hook for Admissions Readers</span>
                   </div>
                 </div>
-                <span className="px-2.5 py-1 rounded-full text-[10.5px] font-extrabold uppercase bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                <span className="px-2.5 py-1 rounded text-[12px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
                   Competitive
                 </span>
               </div>
@@ -826,12 +747,12 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
               <div className="bg-white/[0.04] p-4 rounded-xl border border-white/10 space-y-2">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-1.5">
-                    <span className="text-[10.5px] font-bold text-indigo-400 uppercase tracking-wider">
+                    <span className="text-[12px] font-bold text-indigo-400">
                       Applicant Spike Archetype
                     </span>
                     <ScoreEvaluationBadge type="ai-evaluated" />
                   </div>
-                  <span className="text-[11px] text-emerald-400 font-bold flex items-center gap-1">
+                  <span className="text-[12.5px] text-emerald-400 font-bold flex items-center gap-1">
                     <span className="material-symbols-outlined text-[13px]">verified</span>
                     Focused Hook
                   </span>
@@ -839,30 +760,30 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
                 <h4 className="text-[16px] font-extrabold text-white">
                   {analysis.spikeCategory}
                 </h4>
-                <p className="text-[12.5px] text-slate-300 leading-relaxed">
+                <p className="text-[13px] text-slate-300 leading-relaxed">
                   {analysis.spikeDescription}
                 </p>
               </div>
 
               {/* Committee Pitch */}
               <div className="p-3.5 rounded-xl bg-indigo-500/10 border border-indigo-500/20 space-y-1">
-                <div className="flex items-center gap-1.5 text-indigo-300 text-[11.5px] font-bold">
+                <div className="flex items-center gap-1.5 text-indigo-300 text-[12.5px] font-bold">
                   <span className="material-symbols-outlined text-[15px]">record_voice_over</span>
                   Admissions Committee Discussion:
                 </div>
-                <p className="text-[12px] text-slate-200 italic leading-snug">
+                <p className="text-[13px] text-slate-200 italic leading-snug">
                   "Demonstrates superior coursework foundations and tangible project execution in {userProfile.intendedMajor}."
                 </p>
               </div>
 
               {/* Priority Recommendation */}
               {analysis.priorityRecommendation && (
-                <div className="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/20 space-y-1">
-                  <div className="flex items-center gap-1.5 text-amber-300 text-[11.5px] font-bold">
+                <div className="p-3.5 rounded-xl bg-white/[0.03] border border-[var(--c-line-strong)] space-y-1">
+                  <div className="flex items-center gap-1.5 text-amber-300 text-[12.5px] font-bold">
                     <span className="material-symbols-outlined text-[15px]">priority_high</span>
                     {analysis.priorityRecommendation.title}
                   </div>
-                  <p className="text-[12px] text-slate-300 leading-relaxed">
+                  <p className="text-[13px] text-slate-300 leading-relaxed">
                     {analysis.priorityRecommendation.description}
                   </p>
                 </div>
@@ -872,7 +793,7 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
             <div className="pt-4 mt-2 border-t border-white/10">
               <button
                 onClick={() => onNavigate('coach')}
-                className="w-full py-2.5 glass-btn-primary font-bold text-[13px] rounded-xl flex items-center justify-center gap-2 cursor-pointer shadow-lg shadow-indigo-500/25"
+                className="w-full py-2.5 glass-btn-secondary font-bold text-[13px] rounded-xl flex items-center justify-center gap-2 cursor-pointer"
               >
                 <span className="material-symbols-outlined text-[17px]">psychology</span>
                 <span>Ask AI Coach: How to Elevate This Spike</span>
@@ -886,7 +807,7 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
       {activeTab === 'simulator' && (
         <div className="space-y-5 animate-fade-in">
           {/* Institutional Data & Profile Fit Header */}
-          <div className="p-3.5 rounded-xl bg-gradient-to-r from-indigo-950/30 via-[#131322] to-purple-950/20 border border-indigo-500/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-[12px]">
+          <div className="p-3.5 rounded-xl bg-[var(--c-surface)] border border-indigo-500/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-[13px]">
             <div className="flex items-center gap-2 text-slate-300">
               <span className="material-symbols-outlined text-indigo-400 text-[18px] shrink-0">verified</span>
               <span>
@@ -894,7 +815,7 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
               </span>
             </div>
             <div className="flex items-center gap-2 shrink-0">
-              <span className="text-[11px] font-bold text-emerald-300 bg-emerald-500/20 border border-emerald-500/30 px-2.5 py-1 rounded-lg flex items-center gap-1">
+              <span className="text-[12.5px] font-bold text-emerald-300 bg-emerald-500/20 border border-emerald-500/30 px-2.5 py-1 rounded-lg flex items-center gap-1">
                 <span className="material-symbols-outlined text-[13px]">verified_user</span>
                 Verified CDS Benchmarks
               </span>
@@ -903,19 +824,19 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {/* Reach Schools Card */}
-            <div className="glass-card rounded-2xl p-5 border border-rose-500/30 bg-gradient-to-b from-rose-950/20 to-transparent space-y-4">
+            <div className="glass-card rounded-xl p-5 border border-rose-500/30 bg-[var(--c-surface)] space-y-4">
               <div className="flex items-center justify-between border-b border-white/10 pb-3">
                 <div className="flex items-center gap-2">
                   <span className="material-symbols-outlined text-rose-400 text-[20px]">rocket_launch</span>
                   <h3 className="text-[15px] font-bold text-white">Reach Institutions</h3>
                 </div>
-                <span className="px-2 py-0.5 rounded-full text-[10.5px] font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30">
+                <span className="px-2 py-0.5 rounded text-[12px] font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30">
                   {reachColleges.length} Schools
                 </span>
               </div>
 
               <div className="space-y-1.5">
-                <div className="flex justify-between items-center text-[12px]">
+                <div className="flex justify-between items-center text-[13px]">
                   <div className="flex items-center gap-1.5">
                     <span className="text-slate-400">Institutional Selectivity</span>
                   </div>
@@ -933,21 +854,21 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
 
               <div className="space-y-2">
                 {reachColleges.length === 0 ? (
-                  <p className="text-[12px] text-slate-500 italic py-2 text-center">No reach institutions added</p>
+                  <p className="text-[13px] text-slate-500 italic py-2 text-center">No reach institutions added</p>
                 ) : (
                   reachColleges.map((c) => (
-                    <div key={c.id} className="p-2.5 rounded-xl bg-white/[0.03] border border-white/10 space-y-1 text-[12px]">
+                    <div key={c.id} className="p-2.5 rounded-xl bg-white/[0.03] border border-white/10 space-y-1 text-[13px]">
                       <div className="flex items-center justify-between">
                         <span className="font-semibold text-white">{c.name}</span>
                         <span className="text-rose-300 font-bold">{c.baselineAcceptanceRate || c.acceptanceRate}</span>
                       </div>
                       {(c.profileFit?.satPercentilePosition || c.profileFit?.gpaComparison) && (
-                        <div className="text-[11px] text-indigo-300">
+                        <div className="text-[12.5px] text-indigo-300">
                           <strong>Profile Fit:</strong> {c.profileFit.satPercentilePosition ? `SAT ${c.profileFit.satPercentilePosition}` : c.profileFit.gpaComparison}
                         </div>
                       )}
                       {c.profileFit?.topWeightedFactors && c.profileFit.topWeightedFactors.length > 0 && (
-                        <div className="text-[10.5px] text-slate-400">
+                        <div className="text-[12px] text-slate-400">
                           <span className="text-amber-300 font-medium">This school weighs:</span> {c.profileFit.topWeightedFactors.join(', ')}
                         </div>
                       )}
@@ -956,25 +877,25 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
                 )}
               </div>
 
-              <p className="text-[11.5px] text-slate-300 italic">
+              <p className="text-[12.5px] text-slate-300 italic">
                 Acceptance hinges on primary spike distinction and exceptional supplement essays.
               </p>
             </div>
 
             {/* Target Schools Card */}
-            <div className="glass-card rounded-2xl p-5 border border-amber-500/30 bg-gradient-to-b from-amber-950/20 to-transparent space-y-4">
+            <div className="glass-card rounded-xl p-5 border border-[var(--c-line-strong)] bg-[var(--c-surface)] space-y-4">
               <div className="flex items-center justify-between border-b border-white/10 pb-3">
                 <div className="flex items-center gap-2">
                   <span className="material-symbols-outlined text-amber-400 text-[20px]">track_changes</span>
                   <h3 className="text-[15px] font-bold text-white">Target Institutions</h3>
                 </div>
-                <span className="px-2 py-0.5 rounded-full text-[10.5px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                <span className="px-2 py-0.5 rounded text-[12px] font-bold bg-white/[0.03] text-amber-300 border border-[var(--c-line-strong)]">
                   {targetColleges.length} Schools
                 </span>
               </div>
 
               <div className="space-y-1.5">
-                <div className="flex justify-between items-center text-[12px]">
+                <div className="flex justify-between items-center text-[13px]">
                   <div className="flex items-center gap-1.5">
                     <span className="text-slate-400">Institutional Selectivity</span>
                   </div>
@@ -992,21 +913,21 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
 
               <div className="space-y-2">
                 {targetColleges.length === 0 ? (
-                  <p className="text-[12px] text-slate-500 italic py-2 text-center">No target institutions added</p>
+                  <p className="text-[13px] text-slate-500 italic py-2 text-center">No target institutions added</p>
                 ) : (
                   targetColleges.map((c) => (
-                    <div key={c.id} className="p-2.5 rounded-xl bg-white/[0.03] border border-white/10 space-y-1 text-[12px]">
+                    <div key={c.id} className="p-2.5 rounded-xl bg-white/[0.03] border border-white/10 space-y-1 text-[13px]">
                       <div className="flex items-center justify-between">
                         <span className="font-semibold text-white">{c.name}</span>
                         <span className="text-amber-300 font-bold">{c.baselineAcceptanceRate || c.acceptanceRate}</span>
                       </div>
                       {(c.profileFit?.satPercentilePosition || c.profileFit?.gpaComparison) && (
-                        <div className="text-[11px] text-indigo-300">
+                        <div className="text-[12.5px] text-indigo-300">
                           <strong>Profile Fit:</strong> {c.profileFit.satPercentilePosition ? `SAT ${c.profileFit.satPercentilePosition}` : c.profileFit.gpaComparison}
                         </div>
                       )}
                       {c.profileFit?.topWeightedFactors && c.profileFit.topWeightedFactors.length > 0 && (
-                        <div className="text-[10.5px] text-slate-400">
+                        <div className="text-[12px] text-slate-400">
                           <span className="text-amber-300 font-medium">This school weighs:</span> {c.profileFit.topWeightedFactors.join(', ')}
                         </div>
                       )}
@@ -1015,25 +936,25 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
                 )}
               </div>
 
-              <p className="text-[11.5px] text-slate-300 italic">
+              <p className="text-[12.5px] text-slate-300 italic">
                 Strong academic baseline matches the middle 50% of admitted freshmen.
               </p>
             </div>
 
             {/* Safety Schools Card */}
-            <div className="glass-card rounded-2xl p-5 border border-emerald-500/30 bg-gradient-to-b from-emerald-950/20 to-transparent space-y-4">
+            <div className="glass-card rounded-xl p-5 border border-emerald-500/30 bg-[var(--c-surface)] space-y-4">
               <div className="flex items-center justify-between border-b border-white/10 pb-3">
                 <div className="flex items-center gap-2">
                   <span className="material-symbols-outlined text-emerald-400 text-[20px]">shield</span>
                   <h3 className="text-[15px] font-bold text-white">Safety Institutions</h3>
                 </div>
-                <span className="px-2 py-0.5 rounded-full text-[10.5px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                <span className="px-2 py-0.5 rounded text-[12px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
                   {safetyColleges.length} Schools
                 </span>
               </div>
 
               <div className="space-y-1.5">
-                <div className="flex justify-between items-center text-[12px]">
+                <div className="flex justify-between items-center text-[13px]">
                   <div className="flex items-center gap-1.5">
                     <span className="text-slate-400">Institutional Selectivity</span>
                   </div>
@@ -1051,21 +972,21 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
 
               <div className="space-y-2">
                 {safetyColleges.length === 0 ? (
-                  <p className="text-[12px] text-slate-500 italic py-2 text-center">No safety institutions added</p>
+                  <p className="text-[13px] text-slate-500 italic py-2 text-center">No safety institutions added</p>
                 ) : (
                   safetyColleges.map((c) => (
-                    <div key={c.id} className="p-2.5 rounded-xl bg-white/[0.03] border border-white/10 space-y-1 text-[12px]">
+                    <div key={c.id} className="p-2.5 rounded-xl bg-white/[0.03] border border-white/10 space-y-1 text-[13px]">
                       <div className="flex items-center justify-between">
                         <span className="font-semibold text-white">{c.name}</span>
                         <span className="text-emerald-300 font-bold">{c.baselineAcceptanceRate || c.acceptanceRate}</span>
                       </div>
                       {(c.profileFit?.satPercentilePosition || c.profileFit?.gpaComparison) && (
-                        <div className="text-[11px] text-indigo-300">
+                        <div className="text-[12.5px] text-indigo-300">
                           <strong>Profile Fit:</strong> {c.profileFit.satPercentilePosition ? `SAT ${c.profileFit.satPercentilePosition}` : c.profileFit.gpaComparison}
                         </div>
                       )}
                       {c.profileFit?.topWeightedFactors && c.profileFit.topWeightedFactors.length > 0 && (
-                        <div className="text-[10.5px] text-slate-400">
+                        <div className="text-[12px] text-slate-400">
                           <span className="text-amber-300 font-medium">This school weighs:</span> {c.profileFit.topWeightedFactors.join(', ')}
                         </div>
                       )}
@@ -1074,23 +995,23 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
                 )}
               </div>
 
-              <p className="text-[11.5px] text-slate-300 italic">
+              <p className="text-[12.5px] text-slate-300 italic">
                 Comfortable safety margins; ideal for early merit scholarship consideration.
               </p>
             </div>
           </div>
 
           {/* Data-Backed Explanatory Card */}
-          <div className="p-4 rounded-xl bg-white/[0.02] border border-white/10 flex items-start gap-3 text-[12px] text-slate-300">
+          <div className="p-4 rounded-xl bg-white/[0.02] border border-white/10 flex items-start gap-3 text-[13px] text-slate-300">
             <span className="material-symbols-outlined text-indigo-400 text-[18px] shrink-0 mt-0.5">info</span>
             <div className="space-y-1">
               <div className="font-semibold text-white flex items-center gap-2">
                 <span>Institutional Acceptance Rates &amp; Profile Fit</span>
-                <span className="text-[10.5px] font-mono text-indigo-300 bg-indigo-500/20 px-2 py-0.5 rounded border border-indigo-500/30">
+                <span className="text-[12px] font-mono text-indigo-300 bg-indigo-500/20 px-2 py-0.5 rounded border border-indigo-500/30">
                   Common Data Set (CDS)
                 </span>
               </div>
-              <p className="text-slate-400 leading-relaxed text-[11.5px]">
+              <p className="text-slate-400 leading-relaxed text-[12.5px]">
                 Admissions rates reflect verified institutional reports. Rather than calculating fabricated personal percentages, CALIBER compares your profile against middle 50% test score ranges, average enrolled GPAs, and the factors rated "Very Important" in each university's official Common Data Set.
               </p>
             </div>
@@ -1100,10 +1021,10 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
 
       {/* TAB 3: COMMITTEE RUBRIC LENS */}
       {activeTab === 'rubric' && (
-        <div className="glass-card rounded-2xl p-6 border border-white/10 space-y-5 animate-fade-in">
+        <div className="glass-card rounded-xl p-6 border border-white/10 space-y-5 animate-fade-in">
           <div className="border-b border-white/10 pb-3">
             <h3 className="text-[16px] font-bold text-white">Ivy League 1-5 Admissions Scoring Rubric Breakdown</h3>
-            <p className="text-[12px] text-slate-400">
+            <p className="text-[13px] text-slate-400">
               How reader committees convert grades, testing, activities, and essays into quantitative ratings.
             </p>
           </div>
@@ -1117,14 +1038,14 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
                     <span className="font-bold text-white text-[13.5px]">{p.pillar}</span>
                     {p.evalType && <ScoreEvaluationBadge type={p.evalType} />}
                   </div>
-                  <span className="text-[11px] font-bold text-indigo-300 bg-indigo-500/20 px-2 py-0.5 rounded-full border border-indigo-500/30">
+                  <span className="text-[12.5px] font-bold text-indigo-300 bg-indigo-500/20 px-2 py-0.5 rounded border border-indigo-500/30">
                     {p.rubricScale}
                   </span>
                 </div>
-                <p className="text-[12px] text-slate-300 font-medium">
+                <p className="text-[13px] text-slate-300 font-medium">
                   <strong>Reader Question:</strong> {p.committeeLens}
                 </p>
-                <p className="text-[11.5px] text-slate-400 leading-relaxed">
+                <p className="text-[12.5px] text-slate-400 leading-relaxed">
                   {p.rationale}
                 </p>
               </div>
@@ -1136,9 +1057,9 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
       {/* Strengths, Gaps, and Immediate Action Plan Checklist */}
       <div className="grid grid-cols-1 md:grid-cols-12 gap-5">
         {/* Strengths (Span 4) */}
-        <div className="md:col-span-4 glass-card rounded-2xl p-5 flex flex-col justify-between shadow-[0_6px_24px_0_rgba(0,0,0,0.32)]">
+        <div className="md:col-span-4 glass-card rounded-xl p-5 flex flex-col justify-between">
           <div>
-            <h3 className="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-3 border-b border-white/10 pb-2 flex items-center gap-1.5">
+            <h3 className="text-[12.5px] font-bold text-slate-400 mb-3 border-b border-white/10 pb-2 flex items-center gap-1.5">
               <span className="material-symbols-outlined text-emerald-400 text-[15px]">verified</span>
               Key Strengths &amp; Anchors
             </h3>
@@ -1150,33 +1071,33 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
                   </span>
                   <div>
                     <p className="text-[13px] font-semibold text-white">{strength.title}</p>
-                    <p className="text-[11.5px] text-slate-300 font-normal">{strength.description}</p>
+                    <p className="text-[12.5px] text-slate-300 font-normal">{strength.description}</p>
                   </div>
                 </li>
               ))}
             </ul>
           </div>
 
-          <div className="pt-3 mt-4 border-t border-white/10 text-[11px] text-slate-400 flex items-center gap-1">
+          <div className="pt-3 mt-4 border-t border-white/10 text-[12.5px] text-slate-400 flex items-center gap-1">
             <span className="material-symbols-outlined text-[14px] text-indigo-400">info</span>
             Highlight these core anchors in your primary application essay.
           </div>
         </div>
 
         {/* Gaps (Span 4) */}
-        <div className="md:col-span-4 glass-card rounded-2xl p-5 shadow-[0_6px_24px_0_rgba(0,0,0,0.32)] border border-rose-500/30 bg-gradient-to-br from-rose-950/20 to-transparent flex flex-col justify-between">
+        <div className="md:col-span-4 glass-card rounded-xl p-5 border border-rose-500/30 bg-[var(--c-surface)] flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between mb-3 border-b border-white/10 pb-2">
-              <h3 className="text-[11px] font-bold text-rose-400 uppercase tracking-wider flex items-center gap-1.5">
+              <h3 className="text-[12.5px] font-bold text-rose-400 flex items-center gap-1.5">
                 <span className="material-symbols-outlined text-[15px]">crisis_alert</span>
                 Gaps &amp; Opportunities
               </h3>
               <button
                 onClick={() => onNavigate('coach')}
-                className="text-[10.5px] font-bold text-rose-300 hover:text-white bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 px-2 py-0.5 rounded-full transition-all flex items-center gap-0.5 cursor-pointer"
+                className="text-[12px] font-bold text-rose-300 hover:text-white bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 px-2 py-0.5 rounded-full transition-all flex items-center gap-0.5 cursor-pointer"
               >
                 <span>Coach</span>
-                <span className="material-symbols-outlined text-[11px]">arrow_forward</span>
+                <span className="material-symbols-outlined text-[12.5px]">arrow_forward</span>
               </button>
             </div>
             <div className="space-y-3">
@@ -1187,9 +1108,9 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
                 >
                   <div className="flex items-center gap-1.5">
                     <span className="material-symbols-outlined text-rose-300 text-[16px]">warning</span>
-                    <span className="text-[12.5px] font-semibold text-white">{gap.title}</span>
+                    <span className="text-[13px] font-semibold text-white">{gap.title}</span>
                   </div>
-                  <p className="text-[11.5px] text-slate-300 leading-relaxed pl-5">
+                  <p className="text-[12.5px] text-slate-300 leading-relaxed pl-5">
                     {gap.suggestion}
                   </p>
                 </div>
@@ -1199,7 +1120,7 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
 
           <button
             onClick={() => onNavigate('coach')}
-            className="mt-4 w-full py-2 bg-rose-500/20 hover:bg-rose-500/30 border border-rose-500/40 text-rose-200 text-[12px] font-semibold rounded-xl flex items-center justify-center gap-1.5 transition-all cursor-pointer"
+            className="mt-4 w-full py-2 bg-rose-500/20 hover:bg-rose-500/30 border border-rose-500/40 text-rose-200 text-[13px] font-semibold rounded-xl flex items-center justify-center gap-1.5 transition-all cursor-pointer"
           >
             <span className="material-symbols-outlined text-[15px]">psychology</span>
             <span>Develop Strategy with AI Coach</span>
@@ -1207,16 +1128,16 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
         </div>
 
         {/* Next Action Checklist (Span 4) */}
-        <div className="md:col-span-4 glass-card rounded-2xl p-5 flex flex-col justify-between shadow-[0_6px_24px_0_rgba(0,0,0,0.32)]">
+        <div className="md:col-span-4 glass-card rounded-xl p-5 flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between mb-3 border-b border-white/10 pb-2">
-              <h3 className="text-[11px] font-bold text-slate-400 uppercase tracking-wider flex items-center gap-1">
+              <h3 className="text-[12.5px] font-bold text-slate-400 flex items-center gap-1">
                 <span className="material-symbols-outlined text-indigo-400 text-[15px]">checklist</span>
                 Next Action Roadmap
               </h3>
               <button
                 onClick={() => setIsAddingStep(!isAddingStep)}
-                className="text-[11px] text-indigo-400 hover:text-indigo-300 flex items-center gap-0.5 font-semibold cursor-pointer"
+                className="text-[12.5px] text-indigo-400 hover:text-indigo-300 flex items-center gap-0.5 font-semibold cursor-pointer"
               >
                 <span className="material-symbols-outlined text-[13px]">add</span>
                 Add Step
@@ -1230,12 +1151,12 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
                   placeholder="Enter action item..."
                   value={newStepText}
                   onChange={(e) => setNewStepText(e.target.value)}
-                  className="input-minimal flex-1 px-3 py-1.5 text-[12px]"
+                  className="input-minimal flex-1 px-3 py-1.5 text-[13px]"
                   autoFocus
                 />
                 <button
                   type="submit"
-                  className="px-3 py-1.5 glass-btn-primary rounded-xl text-[11.5px] font-bold"
+                  className="px-3 py-1.5 glass-btn-secondary rounded-xl text-[12.5px] font-bold"
                 >
                   Add
                 </button>
@@ -1265,7 +1186,7 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
                       {step.completed ? 'check_box' : 'check_box_outline_blank'}
                     </span>
                     <span
-                      className={`text-[12px] font-medium leading-snug ${
+                      className={`text-[13px] font-medium leading-snug ${
                         step.completed ? 'line-through text-slate-400' : 'text-slate-200'
                       }`}
                     >
@@ -1273,11 +1194,11 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
                     </span>
                   </div>
                   <span
-                    className={`px-1.5 py-0.5 rounded text-[9.5px] font-bold uppercase tracking-wider shrink-0 ${
+                    className={`px-1.5 py-0.5 rounded text-[12px] font-bold shrink-0 ${
                       step.priority === 'high'
                         ? 'bg-rose-500/20 text-rose-300'
                         : step.priority === 'medium'
-                        ? 'bg-amber-500/20 text-amber-300'
+                        ? 'bg-white/[0.03] text-amber-300'
                         : 'bg-blue-500/20 text-blue-300'
                     }`}
                   >
@@ -1289,12 +1210,12 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
           </div>
 
           <div className="pt-3 mt-4 border-t border-white/10 flex items-center justify-between">
-            <span className="text-[11px] text-slate-400">
+            <span className="text-[12.5px] text-slate-400">
               {(analysis.immediateNextSteps || (analysis as any).nextSteps || []).filter((s: any) => s.completed).length} of {(analysis.immediateNextSteps || (analysis as any).nextSteps || []).length} complete
             </span>
             <button
               onClick={() => onNavigate('coach')}
-              className="text-[11.5px] font-semibold text-indigo-400 hover:text-indigo-300 flex items-center gap-1 cursor-pointer"
+              className="text-[12.5px] font-semibold text-indigo-400 hover:text-indigo-300 flex items-center gap-1 cursor-pointer"
             >
               <span>Strategize with Coach</span>
               <span className="material-symbols-outlined text-[13px]">arrow_forward</span>
@@ -1304,16 +1225,16 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
       </div>
 
       {/* Download Full Official Dossier Card */}
-      <div className="glass-panel p-5 md:p-6 rounded-2xl border border-indigo-500/25 bg-gradient-to-r from-indigo-950/40 via-[#121222] to-[#0c0c16] flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-xl">
+      <div className="glass-panel p-5 md:p-6 rounded-xl border border-indigo-500/25 bg-[var(--c-surface)] flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="flex items-center gap-3.5">
-          <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-indigo-500/20 to-purple-500/20 border border-indigo-500/30 flex items-center justify-center text-rose-400 shrink-0">
+          <div className="w-12 h-12 rounded-xl bg-white/[0.04] border border-indigo-500/30 flex items-center justify-center text-rose-400 shrink-0">
             <span className="material-symbols-outlined text-[26px]">picture_as_pdf</span>
           </div>
           <div>
             <h4 className="text-[15px] font-bold text-white">
               Download Complete Admissions Dossier (PDF)
             </h4>
-            <p className="text-[12.5px] text-slate-300">
+            <p className="text-[13px] text-slate-300">
               Export high-resolution report containing full academic profile, extracurricular spike audit, target university balance, and personalized roadmap.
             </p>
           </div>
@@ -1322,7 +1243,7 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
         <div className="flex items-center gap-2.5 shrink-0 flex-wrap">
           <button
             onClick={() => setIsPreviewModalOpen(true)}
-            className="px-3.5 py-2 glass-btn-secondary text-[12px] font-semibold rounded-xl flex items-center gap-1.5 cursor-pointer hover:border-indigo-400/40 text-slate-200 hover:text-white transition-colors"
+            className="px-3.5 py-2 glass-btn-secondary text-[13px] font-semibold rounded-xl flex items-center gap-1.5 cursor-pointer hover:border-indigo-400/40 text-slate-200 hover:text-white transition-colors"
             title="Preview rendered admissions dossier before downloading"
           >
             <span className="material-symbols-outlined text-[16px] text-indigo-400">preview</span>
@@ -1330,7 +1251,7 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
           </button>
           <button
             onClick={() => setIsExportModalOpen(true)}
-            className="px-3 py-2 glass-btn-secondary text-[12px] font-semibold rounded-xl flex items-center gap-1.5 cursor-pointer hover:border-indigo-400/40"
+            className="px-3 py-2 glass-btn-secondary text-[13px] font-semibold rounded-xl flex items-center gap-1.5 cursor-pointer hover:border-indigo-400/40"
           >
             <span className="material-symbols-outlined text-[15px]">tune</span>
             <span>Options</span>
@@ -1338,7 +1259,7 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
           <button
             onClick={handleExportPDF}
             disabled={isExportingDirectly}
-            className="px-4 py-2 glass-btn-primary text-[12.5px] font-bold rounded-xl flex items-center gap-1.5 cursor-pointer shadow-lg shadow-indigo-500/30 disabled:opacity-50"
+            className="px-4 py-2 glass-btn-primary text-[13px] font-bold rounded-xl flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
           >
             <span className={`material-symbols-outlined text-[16px] ${isExportingDirectly ? 'animate-spin' : ''}`}>
               {isExportingDirectly ? 'progress_activity' : 'download'}

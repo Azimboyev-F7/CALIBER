@@ -103,7 +103,7 @@ export const PDFPreviewModal: React.FC<PDFPreviewModalProps> = ({
 
         if (ctx) {
           // Fill deep obsidian dark background matching Caliber theme
-          ctx.fillStyle = '#0b0f19';
+          ctx.fillStyle = '#0b1220';
           ctx.fillRect(0, 0, canvas.width, canvas.height);
 
           await page.render({
@@ -260,22 +260,22 @@ export const PDFPreviewModal: React.FC<PDFPreviewModalProps> = ({
 
   return (
     <AnimatePresence>
-      <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 md:p-6 bg-black/85 backdrop-blur-md">
+      <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 md:p-6 bg-[var(--c-scrim)] backdrop-blur-md">
         <motion.div
           initial={{ opacity: 0, scale: 0.96, y: 10 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.96, y: 10 }}
           transition={{ duration: 0.22, ease: 'easeOut' }}
-          className="relative w-full max-w-7xl h-[92vh] max-h-[1050px] bg-[#0b0f19] border border-white/15 rounded-2xl shadow-2xl flex flex-col overflow-hidden text-slate-100"
+          className="relative w-full max-w-7xl h-[92vh] max-h-[1050px] bg-[var(--c-bg)] border border-white/15 rounded-xl flex flex-col overflow-hidden text-slate-100"
         >
           {/* Top Brand Ambient Accent Bar */}
-          <div className="h-1 w-full bg-gradient-to-r from-indigo-500 via-purple-500 to-fuchsia-500 shrink-0" />
+          <div className="h-px w-full bg-[var(--c-line)] shrink-0" />
 
           {/* Modal Header */}
-          <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6 sm:py-3.5 border-b border-white/10 bg-[#101626] shrink-0">
+          <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6 sm:py-3.5 border-b border-white/10 bg-[var(--c-surface)] shrink-0">
             {/* Title & Document Info */}
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500/20 to-purple-500/20 border border-indigo-500/40 flex items-center justify-center text-indigo-300 shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-white/[0.04] border border-indigo-500/40 flex items-center justify-center text-indigo-300 shrink-0">
                 <span className="material-symbols-outlined text-[22px]">preview</span>
               </div>
               <div>
@@ -283,16 +283,16 @@ export const PDFPreviewModal: React.FC<PDFPreviewModalProps> = ({
                   <h3 className="text-[16px] sm:text-[17px] font-bold text-white tracking-tight">
                     Admissions Dossier • Document Preview
                   </h3>
-                  <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+                  <span className="px-2 py-0.5 rounded text-[12px] font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
                     Caliber Dark Aesthetic
                   </span>
                   {totalPages > 0 && (
-                    <span className="px-2 py-0.5 rounded-full text-[10px] font-medium bg-white/[0.06] text-slate-300 border border-white/10">
+                    <span className="px-2 py-0.5 rounded text-[12px] font-medium bg-white/[0.06] text-slate-300 border border-white/10">
                       {totalPages} Pages High-DPI Canvas
                     </span>
                   )}
                 </div>
-                <p className="text-[12px] text-slate-400">
+                <p className="text-[13px] text-slate-400">
                   Interactive in-app review for <strong className="text-white">{userProfile.name || 'Candidate'}</strong> ({userProfile.intendedMajor || 'Undecided'})
                 </p>
               </div>
@@ -308,7 +308,7 @@ export const PDFPreviewModal: React.FC<PDFPreviewModalProps> = ({
                       key={pNum}
                       type="button"
                       onClick={() => scrollToPage(pNum)}
-                      className={`px-2.5 py-1 rounded-lg text-[11.5px] font-bold cursor-pointer transition-colors ${
+                      className={`px-2.5 py-1 rounded-lg text-[12.5px] font-bold cursor-pointer transition-colors ${
                         currentPage === pNum
                           ? 'bg-indigo-600 text-white shadow-sm'
                           : 'text-slate-400 hover:text-white hover:bg-white/5'
@@ -325,18 +325,18 @@ export const PDFPreviewModal: React.FC<PDFPreviewModalProps> = ({
                 <button
                   type="button"
                   onClick={() => setZoomLevel((z) => Math.max(z - 15, 60))}
-                  className="px-2 py-1 text-slate-300 hover:text-white hover:bg-white/10 rounded-lg text-[12px] font-semibold cursor-pointer"
+                  className="px-2 py-1 text-slate-300 hover:text-white hover:bg-white/10 rounded-lg text-[13px] font-semibold cursor-pointer"
                   title="Zoom Out"
                 >
                   <span className="material-symbols-outlined text-[16px]">remove</span>
                 </button>
-                <span className="px-2 text-[11.5px] font-mono text-indigo-300 min-w-[48px] text-center">
+                <span className="px-2 text-[12.5px] font-mono text-indigo-300 min-w-[48px] text-center">
                   {zoomLevel}%
                 </span>
                 <button
                   type="button"
                   onClick={() => setZoomLevel((z) => Math.min(z + 15, 160))}
-                  className="px-2 py-1 text-slate-300 hover:text-white hover:bg-white/10 rounded-lg text-[12px] font-semibold cursor-pointer"
+                  className="px-2 py-1 text-slate-300 hover:text-white hover:bg-white/10 rounded-lg text-[13px] font-semibold cursor-pointer"
                   title="Zoom In"
                 >
                   <span className="material-symbols-outlined text-[16px]">add</span>
@@ -345,7 +345,7 @@ export const PDFPreviewModal: React.FC<PDFPreviewModalProps> = ({
                 <button
                   type="button"
                   onClick={() => setZoomLevel(100)}
-                  className="px-2.5 py-1 text-[11.5px] text-slate-300 hover:text-white hover:bg-white/10 rounded-lg font-medium cursor-pointer"
+                  className="px-2.5 py-1 text-[12.5px] text-slate-300 hover:text-white hover:bg-white/10 rounded-lg font-medium cursor-pointer"
                 >
                   Fit
                 </button>
@@ -355,7 +355,7 @@ export const PDFPreviewModal: React.FC<PDFPreviewModalProps> = ({
               <button
                 type="button"
                 onClick={() => setShowSectionNav((v) => !v)}
-                className={`hidden lg:flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-[12px] font-medium transition-colors cursor-pointer ${
+                className={`hidden lg:flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-[13px] font-medium transition-colors cursor-pointer ${
                   showSectionNav
                     ? 'bg-indigo-500/15 border-indigo-500/40 text-indigo-200'
                     : 'bg-white/[0.04] border-white/10 text-slate-300 hover:text-white'
@@ -370,7 +370,7 @@ export const PDFPreviewModal: React.FC<PDFPreviewModalProps> = ({
               <button
                 type="button"
                 onClick={handleOpenNewTab}
-                className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-white/10 bg-white/[0.04] text-slate-300 hover:text-white hover:bg-white/[0.08] text-[12px] font-medium transition-colors cursor-pointer"
+                className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-white/10 bg-white/[0.04] text-slate-300 hover:text-white hover:bg-white/[0.08] text-[13px] font-medium transition-colors cursor-pointer"
                 title="Open PDF in a new browser tab"
               >
                 <span className="material-symbols-outlined text-[16px]">open_in_new</span>
@@ -382,7 +382,7 @@ export const PDFPreviewModal: React.FC<PDFPreviewModalProps> = ({
                 type="button"
                 onClick={handleDownload}
                 disabled={isCompiling || isDownloading}
-                className="px-4 py-1.5 rounded-xl glass-btn-primary text-[12.5px] font-bold flex items-center gap-2 cursor-pointer shadow-lg shadow-indigo-500/25 disabled:opacity-50"
+                className="px-4 py-1.5 rounded-xl glass-btn-primary text-[13px] font-bold flex items-center gap-2 cursor-pointer disabled:opacity-50"
               >
                 <span className={`material-symbols-outlined text-[16px] ${isDownloading ? 'animate-spin' : ''}`}>
                   {isDownloading ? 'progress_activity' : 'download'}
@@ -406,12 +406,12 @@ export const PDFPreviewModal: React.FC<PDFPreviewModalProps> = ({
           <div className="flex-1 flex overflow-hidden relative">
             {/* Sections Guide Sidebar */}
             {showSectionNav && (
-              <div className="w-72 hidden lg:flex flex-col border-r border-white/10 bg-[#0e1422] shrink-0 p-3.5 overflow-y-auto">
+              <div className="w-72 hidden lg:flex flex-col border-r border-white/10 bg-[var(--c-surface)] shrink-0 p-3.5 overflow-y-auto">
                 <div className="flex items-center justify-between pb-2 mb-2 border-b border-white/10">
-                  <span className="text-[11px] font-bold text-indigo-300 uppercase tracking-wider">
+                  <span className="text-[12.5px] font-bold text-indigo-300">
                     Dossier Sections
                   </span>
-                  <span className="text-[10px] text-slate-400">
+                  <span className="text-[12px] text-slate-400">
                     {dossierSections.length} components
                   </span>
                 </div>
@@ -435,15 +435,15 @@ export const PDFPreviewModal: React.FC<PDFPreviewModalProps> = ({
                           <span className={`material-symbols-outlined text-[15px] ${sec.color}`}>
                             {sec.icon}
                           </span>
-                          <span className="text-[12px] font-bold text-white leading-snug">
+                          <span className="text-[13px] font-bold text-white leading-snug">
                             {sec.title}
                           </span>
                         </div>
-                        <span className="px-1.5 py-0.2 rounded text-[9.5px] font-semibold bg-white/[0.08] text-slate-300">
+                        <span className="px-1.5 py-0.2 rounded text-[12px] font-semibold bg-white/[0.08] text-slate-300">
                           P.{sec.page}
                         </span>
                       </div>
-                      <p className="text-[10.5px] text-slate-400 line-clamp-2 pl-5">
+                      <p className="text-[12px] text-slate-400 line-clamp-2 pl-5">
                         {sec.desc}
                       </p>
                     </div>
@@ -452,7 +452,7 @@ export const PDFPreviewModal: React.FC<PDFPreviewModalProps> = ({
 
                 {/* Section Quick Summary Note */}
                 <div className="mt-auto pt-3 border-t border-white/10">
-                  <div className="p-2.5 rounded-xl bg-indigo-950/30 border border-indigo-500/20 text-[11px] text-slate-300 flex items-start gap-2">
+                  <div className="p-2.5 rounded-xl bg-indigo-950/30 border border-indigo-500/20 text-[12.5px] text-slate-300 flex items-start gap-2">
                     <span className="material-symbols-outlined text-[16px] text-indigo-400 shrink-0 mt-0.5">
                       verified
                     </span>
@@ -467,14 +467,14 @@ export const PDFPreviewModal: React.FC<PDFPreviewModalProps> = ({
             {/* Central Canvas Viewport Area (Scrollable Document Feed) */}
             <div
               ref={scrollContainerRef}
-              className="flex-1 flex flex-col items-center p-4 sm:p-8 bg-[#060810] overflow-y-auto relative scroll-smooth"
+              className="flex-1 flex flex-col items-center p-4 sm:p-8 bg-[var(--c-bg)] overflow-y-auto relative scroll-smooth"
             >
               {/* Compiling / Loading State */}
               {isCompiling ? (
-                <div className="my-auto flex flex-col items-center justify-center gap-4 text-center max-w-md p-8 rounded-2xl bg-[#111728] border border-white/10 shadow-2xl">
+                <div className="my-auto flex flex-col items-center justify-center gap-4 text-center max-w-md p-8 rounded-xl bg-[var(--c-surface)] border border-white/10">
                   <div className="relative w-16 h-16 flex items-center justify-center">
                     <div className="absolute inset-0 rounded-full border-2 border-indigo-500/20 animate-ping" />
-                    <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-indigo-600 to-purple-600 flex items-center justify-center shadow-lg shadow-indigo-500/30">
+                    <div className="w-12 h-12 rounded-xl border border-[var(--c-line-strong)] text-slate-200 flex items-center justify-center">
                       <span className="material-symbols-outlined text-[26px] text-white animate-spin">
                         progress_activity
                       </span>
@@ -485,16 +485,16 @@ export const PDFPreviewModal: React.FC<PDFPreviewModalProps> = ({
                     <h4 className="text-[15px] font-bold text-white mb-1">
                       Generating High-DPI Canvas Preview
                     </h4>
-                    <p className="text-[12px] text-indigo-300 font-mono">
+                    <p className="text-[13px] text-indigo-300 font-mono">
                       {compileStatus || 'Drawing vector geometry & selectivity curves...'}
                     </p>
                   </div>
 
                   {/* Progress Indicator Bar */}
                   <div className="w-full bg-white/10 rounded-full h-1.5 overflow-hidden">
-                    <div className="bg-gradient-to-r from-indigo-500 via-purple-500 to-fuchsia-500 h-full w-3/4 animate-pulse rounded-full" />
+                    <div className="bg-slate-400 h-full w-3/4 animate-pulse rounded-full" />
                   </div>
-                  <span className="text-[11px] text-slate-400">
+                  <span className="text-[12.5px] text-slate-400">
                     Applying obsidian dark mode styling, charts &amp; tables directly to canvas
                   </span>
                 </div>
@@ -516,9 +516,9 @@ export const PDFPreviewModal: React.FC<PDFPreviewModalProps> = ({
                       className="relative flex flex-col items-center group"
                     >
                       {/* Page Label & Number Header Pill */}
-                      <div className="flex items-center justify-between w-full max-w-[760px] mb-2 px-2 text-[11px] text-slate-400">
+                      <div className="flex items-center justify-between w-full max-w-[760px] mb-2 px-2 text-[12.5px] text-slate-400">
                         <div className="flex items-center gap-2">
-                          <span className="px-2 py-0.5 rounded bg-white/[0.06] text-indigo-300 font-bold uppercase tracking-wider text-[9.5px] border border-white/10">
+                          <span className="px-2 py-0.5 rounded bg-white/[0.06] text-indigo-300 font-bold text-[12px] border border-white/10">
                             Page {p.pageNumber} of {totalPages}
                           </span>
                           <span className="text-slate-400 font-medium">
@@ -529,13 +529,13 @@ export const PDFPreviewModal: React.FC<PDFPreviewModalProps> = ({
                               : 'Admissions Odds Simulator & Target Universities'}
                           </span>
                         </div>
-                        <span className="text-[10px] text-slate-400">
+                        <span className="text-[12px] text-slate-400">
                           A4 • {Math.round(p.width)} × {Math.round(p.height)} pt
                         </span>
                       </div>
 
                       {/* Rendered Canvas Image Sheet */}
-                      <div className="relative rounded-lg overflow-hidden border border-white/15 shadow-[0_12px_40px_rgba(0,0,0,0.7)] bg-[#0b0f19]">
+                      <div className="relative rounded-lg overflow-hidden border border-white/15 shadow-[0_12px_40px_rgba(22,24,29,0.12)] bg-[var(--c-bg)]">
                         <img
                           src={p.dataUrl}
                           alt={`Admissions Dossier Page ${p.pageNumber}`}
@@ -550,7 +550,7 @@ export const PDFPreviewModal: React.FC<PDFPreviewModalProps> = ({
                 </div>
               ) : (
                 /* Fallback */
-                <div className="my-auto flex flex-col items-center justify-center gap-3 text-center p-8 bg-[#111728] rounded-xl border border-white/10">
+                <div className="my-auto flex flex-col items-center justify-center gap-3 text-center p-8 bg-[var(--c-surface)] rounded-xl border border-white/10">
                   <span className="material-symbols-outlined text-[32px] text-rose-400">
                     error_outline
                   </span>
@@ -559,7 +559,7 @@ export const PDFPreviewModal: React.FC<PDFPreviewModalProps> = ({
                   </p>
                   <button
                     onClick={handleDownload}
-                    className="px-4 py-2 glass-btn-primary rounded-xl text-[12px] font-semibold cursor-pointer"
+                    className="px-4 py-2 glass-btn-primary rounded-xl text-[13px] font-semibold cursor-pointer"
                   >
                     Download Dossier Directly
                   </button>
@@ -569,14 +569,14 @@ export const PDFPreviewModal: React.FC<PDFPreviewModalProps> = ({
           </div>
 
           {/* Modal Footer Controls */}
-          <div className="px-4 py-2.5 sm:px-6 border-t border-white/10 bg-[#101626] flex flex-wrap items-center justify-between gap-3 text-[12px] shrink-0">
+          <div className="px-4 py-2.5 sm:px-6 border-t border-white/10 bg-[var(--c-surface)] flex flex-wrap items-center justify-between gap-3 text-[13px] shrink-0">
             {/* Document Filename Info */}
             <div className="flex items-center gap-2">
               <span className="material-symbols-outlined text-[16px] text-indigo-400">
                 description
               </span>
-              <span className="text-slate-400 text-[11.5px] hidden sm:inline">Filename:</span>
-              <span className="font-mono text-[11.5px] text-slate-200 bg-white/[0.04] px-2 py-0.5 rounded border border-white/10">
+              <span className="text-slate-400 text-[12.5px] hidden sm:inline">Filename:</span>
+              <span className="font-mono text-[12.5px] text-slate-200 bg-white/[0.04] px-2 py-0.5 rounded border border-white/10">
                 {filename}
               </span>
             </div>
@@ -586,7 +586,7 @@ export const PDFPreviewModal: React.FC<PDFPreviewModalProps> = ({
               <button
                 type="button"
                 onClick={onClose}
-                className="px-4 py-1.5 rounded-xl glass-btn-secondary text-slate-300 hover:text-white cursor-pointer font-semibold text-[12px]"
+                className="px-4 py-1.5 rounded-xl glass-btn-secondary text-slate-300 hover:text-white cursor-pointer font-semibold text-[13px]"
               >
                 Close Preview
               </button>
@@ -594,7 +594,7 @@ export const PDFPreviewModal: React.FC<PDFPreviewModalProps> = ({
                 type="button"
                 onClick={handleDownload}
                 disabled={isCompiling || isDownloading}
-                className="px-4 py-1.5 rounded-xl glass-btn-primary font-bold text-white flex items-center gap-1.5 cursor-pointer shadow-md shadow-indigo-500/20 disabled:opacity-50 text-[12px]"
+                className="px-4 py-1.5 rounded-xl glass-btn-primary font-bold text-white flex items-center gap-1.5 cursor-pointer disabled:opacity-50 text-[13px]"
               >
                 <span className={`material-symbols-outlined text-[15px] ${isDownloading ? 'animate-spin' : ''}`}>
                   {isDownloading ? 'progress_activity' : 'download'}

@@ -199,15 +199,15 @@ export const AddUniversityModal: React.FC<AddUniversityModalProps> = ({
 
   return (
     <div 
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-fade-in"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[var(--c-scrim)] backdrop-blur-md animate-fade-in"
       onClick={onClose}
     >
       <div
-        className="glass-card rounded-2xl border border-white/20 bg-[#0d0d14] w-full max-w-4xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden"
+        className="glass-card rounded-xl border border-white/20 bg-[var(--c-bg)] w-full max-w-4xl max-h-[90vh] flex flex-col overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Header */}
-        <div className="p-5 md:p-6 border-b border-white/10 flex items-center justify-between gap-4 bg-gradient-to-r from-indigo-950/50 via-transparent to-transparent">
+        <div className="p-5 md:p-6 border-b border-white/10 flex items-center justify-between gap-4 bg-[var(--c-surface)] ">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-indigo-500/20 border border-indigo-500/40 flex items-center justify-center text-indigo-300 shrink-0">
               <span className="material-symbols-outlined text-[24px]">school</span>
@@ -217,11 +217,11 @@ export const AddUniversityModal: React.FC<AddUniversityModalProps> = ({
                 <h2 className="text-[19px] md:text-[21px] font-extrabold text-white tracking-tight">
                   Add Target University
                 </h2>
-                <span className="px-2 py-0.5 rounded-full text-[10.5px] font-extrabold uppercase tracking-wider bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+                <span className="px-2 py-0.5 rounded text-[12px] font-extrabold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
                   {existingColleges.length} in List
                 </span>
               </div>
-              <p className="text-[12.5px] text-slate-400">
+              <p className="text-[13px] text-slate-400">
                 Browse our curated Top 50 database or create a custom entry for any university worldwide.
               </p>
             </div>
@@ -278,7 +278,7 @@ export const AddUniversityModal: React.FC<AddUniversityModalProps> = ({
                     placeholder="Search by university name, location, or major (e.g. CS, Robotics, Business, Pre-Med)..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="input-minimal w-full pl-9 pr-3 py-2 text-[12.5px]"
+                    className="input-minimal w-full pl-9 pr-3 py-2 text-[13px]"
                     autoFocus
                   />
                   {searchQuery && (
@@ -295,7 +295,7 @@ export const AddUniversityModal: React.FC<AddUniversityModalProps> = ({
                 <div className="flex items-center gap-1.5 shrink-0">
                   <button
                     onClick={() => setCategoryFilter('all')}
-                    className={`px-3 py-1.5 rounded-xl text-[11.5px] font-bold transition-all cursor-pointer ${
+                    className={`px-3 py-1.5 rounded-xl text-[12.5px] font-bold transition-all cursor-pointer ${
                       categoryFilter === 'all'
                         ? 'bg-indigo-600 text-white shadow-sm'
                         : 'bg-white/[0.04] text-slate-400 hover:text-white'
@@ -305,7 +305,7 @@ export const AddUniversityModal: React.FC<AddUniversityModalProps> = ({
                   </button>
                   <button
                     onClick={() => setCategoryFilter('reach')}
-                    className={`px-3 py-1.5 rounded-xl text-[11.5px] font-bold transition-all cursor-pointer ${
+                    className={`px-3 py-1.5 rounded-xl text-[12.5px] font-bold transition-all cursor-pointer ${
                       categoryFilter === 'reach'
                         ? 'bg-rose-600 text-white shadow-sm'
                         : 'bg-rose-500/10 text-rose-300 hover:bg-rose-500/20'
@@ -315,7 +315,7 @@ export const AddUniversityModal: React.FC<AddUniversityModalProps> = ({
                   </button>
                   <button
                     onClick={() => setCategoryFilter('target')}
-                    className={`px-3 py-1.5 rounded-xl text-[11.5px] font-bold transition-all cursor-pointer ${
+                    className={`px-3 py-1.5 rounded-xl text-[12.5px] font-bold transition-all cursor-pointer ${
                       categoryFilter === 'target'
                         ? 'bg-indigo-600 text-white shadow-sm'
                         : 'bg-indigo-500/10 text-indigo-300 hover:bg-indigo-500/20'
@@ -325,7 +325,7 @@ export const AddUniversityModal: React.FC<AddUniversityModalProps> = ({
                   </button>
                   <button
                     onClick={() => setCategoryFilter('safety')}
-                    className={`px-3 py-1.5 rounded-xl text-[11.5px] font-bold transition-all cursor-pointer ${
+                    className={`px-3 py-1.5 rounded-xl text-[12.5px] font-bold transition-all cursor-pointer ${
                       categoryFilter === 'safety'
                         ? 'bg-emerald-600 text-white shadow-sm'
                         : 'bg-emerald-500/10 text-emerald-300 hover:bg-emerald-500/20'
@@ -344,7 +344,7 @@ export const AddUniversityModal: React.FC<AddUniversityModalProps> = ({
                     <p className="text-[13.5px]">No universities match "{searchQuery}".</p>
                     <button
                       onClick={() => setActiveTab('custom')}
-                      className="glass-btn-primary px-4 py-2 rounded-xl text-[12px] font-bold inline-flex items-center gap-1.5 cursor-pointer"
+                      className="glass-btn-primary px-4 py-2 rounded-xl text-[13px] font-bold inline-flex items-center gap-1.5 cursor-pointer"
                     >
                       <span className="material-symbols-outlined text-[15px]">add</span>
                       Add "{searchQuery}" as Custom University
@@ -384,19 +384,19 @@ export const AddUniversityModal: React.FC<AddUniversityModalProps> = ({
                               <h4 className="text-[14.5px] font-bold text-white leading-snug">
                                 {uni.name}
                               </h4>
-                              <div className="text-[11.5px] text-slate-400 mt-0.5 flex items-center gap-1">
+                              <div className="text-[12.5px] text-slate-400 mt-0.5 flex items-center gap-1">
                                 <span className="material-symbols-outlined text-[13px] text-slate-400">location_on</span>
                                 <span>{uni.location} • {uni.setting}</span>
                               </div>
                             </div>
 
-                            <span className={`px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase shrink-0 border ${tierClasses}`}>
+                            <span className={`px-2 py-0.5 rounded-md text-[12px] font-semibold shrink-0 border ${tierClasses}`}>
                               {currentChosenTier}
                             </span>
                           </div>
 
                           {/* Quick Stats Badges */}
-                          <div className="mt-2.5 flex flex-wrap gap-1.5 text-[11px] text-slate-300">
+                          <div className="mt-2.5 flex flex-wrap gap-1.5 text-[12.5px] text-slate-300">
                             <span className="bg-white/5 px-2 py-0.5 rounded border border-white/10">
                               Admit: <strong className="text-white">{uni.acceptanceRate}</strong>
                             </span>
@@ -408,7 +408,7 @@ export const AddUniversityModal: React.FC<AddUniversityModalProps> = ({
                             </span>
                           </div>
 
-                          <p className="text-[11.5px] text-slate-400 mt-2 line-clamp-2 leading-relaxed">
+                          <p className="text-[12.5px] text-slate-400 mt-2 line-clamp-2 leading-relaxed">
                             {uni.overview}
                           </p>
 
@@ -417,13 +417,13 @@ export const AddUniversityModal: React.FC<AddUniversityModalProps> = ({
                             <div className="mt-3 pt-2.5 border-t border-white/10 flex flex-wrap items-center justify-between gap-2">
                               {/* Tier Selector */}
                               <div className="flex items-center gap-1">
-                                <span className="text-[10px] font-bold uppercase text-slate-400 mr-1">Tier:</span>
+                                <span className="text-[12px] font-bold text-slate-400 mr-1">Tier:</span>
                                 {(['reach', 'target', 'safety'] as CollegeCategory[]).map((t) => (
                                   <button
                                     key={t}
                                     type="button"
                                     onClick={() => setSelectedTiers((prev) => ({ ...prev, [uni.id]: t }))}
-                                    className={`px-2 py-0.5 rounded text-[10px] font-extrabold uppercase transition-all cursor-pointer ${
+                                    className={`px-2 py-0.5 rounded text-[12px] font-semibold transition-all cursor-pointer ${
                                       currentChosenTier === t
                                         ? t === 'reach'
                                           ? 'bg-rose-500 text-white'
@@ -440,13 +440,13 @@ export const AddUniversityModal: React.FC<AddUniversityModalProps> = ({
 
                               {/* Application Round Selector */}
                               {hasEA && (
-                                <div className="flex items-center gap-1 text-[10.5px]">
+                                <div className="flex items-center gap-1 text-[12px]">
                                   <button
                                     type="button"
                                     onClick={() => setSelectedRounds((prev) => ({ ...prev, [uni.id]: 'ea_ed' }))}
                                     className={`px-2 py-0.5 rounded transition-all cursor-pointer font-medium ${
                                       currentRoundPref === 'ea_ed'
-                                        ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40'
+                                        ? 'bg-white/[0.03] text-amber-300 border border-[var(--c-line-strong)]'
                                         : 'text-slate-400 hover:text-white'
                                     }`}
                                   >
@@ -457,7 +457,7 @@ export const AddUniversityModal: React.FC<AddUniversityModalProps> = ({
                                     onClick={() => setSelectedRounds((prev) => ({ ...prev, [uni.id]: 'rd' }))}
                                     className={`px-2 py-0.5 rounded transition-all cursor-pointer font-medium ${
                                       currentRoundPref === 'rd'
-                                        ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40'
+                                        ? 'bg-white/[0.03] text-amber-300 border border-[var(--c-line-strong)]'
                                         : 'text-slate-400 hover:text-white'
                                     }`}
                                   >
@@ -470,17 +470,17 @@ export const AddUniversityModal: React.FC<AddUniversityModalProps> = ({
                         </div>
 
                         <div className="pt-2 border-t border-white/5 flex items-center justify-between">
-                          <span className="text-[11px] text-amber-300 font-medium truncate max-w-[180px]" title={displayedDeadline}>
+                          <span className="text-[12.5px] text-amber-300 font-medium truncate max-w-[180px]" title={displayedDeadline}>
                             Due: {displayedDeadline}
                           </span>
 
                           <button
                             onClick={() => handleAddFromDirectory(uni)}
                             disabled={isAdded}
-                            className={`px-3.5 py-1.5 rounded-lg text-[12px] font-bold flex items-center gap-1.5 cursor-pointer transition-all ${
+                            className={`px-3.5 py-1.5 rounded-lg text-[13px] font-bold flex items-center gap-1.5 cursor-pointer transition-all ${
                               isAdded
                                 ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 cursor-not-allowed'
-                                : 'glass-btn-primary shadow-sm hover:scale-[1.02]'
+                                : 'glass-btn-primary shadow-sm'
                             }`}
                           >
                             <span className="material-symbols-outlined text-[15px]">
@@ -498,7 +498,7 @@ export const AddUniversityModal: React.FC<AddUniversityModalProps> = ({
           ) : (
             /* TAB 2: Custom University Form */
             <form onSubmit={handleCreateCustom} className="space-y-4 animate-fade-in">
-              <div className="p-4 rounded-xl bg-indigo-950/30 border border-indigo-500/30 text-[12.5px] text-slate-300 flex items-start gap-2.5">
+              <div className="p-4 rounded-xl bg-indigo-950/30 border border-indigo-500/30 text-[13px] text-slate-300 flex items-start gap-2.5">
                 <span className="material-symbols-outlined text-indigo-400 text-[20px] shrink-0 mt-0.5">
                   info
                 </span>
@@ -509,7 +509,7 @@ export const AddUniversityModal: React.FC<AddUniversityModalProps> = ({
 
               {/* Quick Preset Chips */}
               <div>
-                <label className="block text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1.5">
+                <label className="block text-[12.5px] font-bold text-slate-400 mb-1.5">
                   Popular Global Presets (Click to autofill):
                 </label>
                 <div className="flex flex-wrap gap-1.5">
@@ -518,7 +518,7 @@ export const AddUniversityModal: React.FC<AddUniversityModalProps> = ({
                       key={preset.name}
                       type="button"
                       onClick={() => handleApplyPreset(preset)}
-                      className="px-2.5 py-1 rounded-lg text-[11.5px] bg-white/[0.04] hover:bg-white/10 text-slate-300 hover:text-white border border-white/10 transition-all cursor-pointer flex items-center gap-1"
+                      className="px-2.5 py-1 rounded-lg text-[12.5px] bg-white/[0.04] hover:bg-white/10 text-slate-300 hover:text-white border border-white/10 transition-all cursor-pointer flex items-center gap-1"
                     >
                       <span className="material-symbols-outlined text-[13px] text-indigo-400">bolt</span>
                       <span>{preset.name}</span>
@@ -529,7 +529,7 @@ export const AddUniversityModal: React.FC<AddUniversityModalProps> = ({
 
               <div className="grid grid-cols-1 sm:grid-cols-12 gap-3.5 pt-2">
                 <div className="sm:col-span-8">
-                  <label className="block text-[11.5px] text-slate-200 mb-1 font-semibold">
+                  <label className="block text-[12.5px] text-slate-200 mb-1 font-semibold">
                     University / College Name *
                   </label>
                   <input
@@ -537,20 +537,20 @@ export const AddUniversityModal: React.FC<AddUniversityModalProps> = ({
                     placeholder="e.g. University of Oxford, UCLA, Brown University..."
                     value={customName}
                     onChange={(e) => setCustomName(e.target.value)}
-                    className="input-minimal w-full px-3 py-2 text-[12.5px]"
+                    className="input-minimal w-full px-3 py-2 text-[13px]"
                     required
                     autoFocus
                   />
                 </div>
 
                 <div className="sm:col-span-4">
-                  <label className="block text-[11.5px] text-slate-200 mb-1 font-semibold">
+                  <label className="block text-[12.5px] text-slate-200 mb-1 font-semibold">
                     Admissions Tier *
                   </label>
                   <select
                     value={customCategory}
                     onChange={(e) => setCustomCategory(e.target.value as CollegeCategory)}
-                    className="input-minimal w-full px-2.5 py-2 text-[12.5px] bg-[#0a0a0f] text-white cursor-pointer"
+                    className="input-minimal w-full px-2.5 py-2 text-[13px] bg-[var(--c-bg)] text-white cursor-pointer"
                   >
                     <option value="reach">Reach (&lt; 20% Admit Rate)</option>
                     <option value="target">Target (20% - 55% Admit Rate)</option>
@@ -559,7 +559,7 @@ export const AddUniversityModal: React.FC<AddUniversityModalProps> = ({
                 </div>
 
                 <div className="sm:col-span-6">
-                  <label className="block text-[11.5px] text-slate-200 mb-1 font-semibold">
+                  <label className="block text-[12.5px] text-slate-200 mb-1 font-semibold">
                     Location (City, State / Country)
                   </label>
                   <input
@@ -567,12 +567,12 @@ export const AddUniversityModal: React.FC<AddUniversityModalProps> = ({
                     placeholder="e.g. Oxford, UK or Los Angeles, CA"
                     value={customLocation}
                     onChange={(e) => setCustomLocation(e.target.value)}
-                    className="input-minimal w-full px-3 py-2 text-[12.5px]"
+                    className="input-minimal w-full px-3 py-2 text-[13px]"
                   />
                 </div>
 
                 <div className="sm:col-span-3">
-                  <label className="block text-[11.5px] text-slate-200 mb-1 font-semibold">
+                  <label className="block text-[12.5px] text-slate-200 mb-1 font-semibold">
                     Acceptance Rate
                   </label>
                   <input
@@ -580,12 +580,12 @@ export const AddUniversityModal: React.FC<AddUniversityModalProps> = ({
                     placeholder="e.g. 14.5%"
                     value={customRate}
                     onChange={(e) => setCustomRate(e.target.value)}
-                    className="input-minimal w-full px-3 py-2 text-[12.5px]"
+                    className="input-minimal w-full px-3 py-2 text-[13px]"
                   />
                 </div>
 
                 <div className="sm:col-span-3">
-                  <label className="block text-[11.5px] text-slate-200 mb-1 font-semibold">
+                  <label className="block text-[12.5px] text-slate-200 mb-1 font-semibold">
                     Target Deadline
                   </label>
                   <input
@@ -593,12 +593,12 @@ export const AddUniversityModal: React.FC<AddUniversityModalProps> = ({
                     placeholder="e.g. Nov 30, Jan 1"
                     value={customDeadline}
                     onChange={(e) => setCustomDeadline(e.target.value)}
-                    className="input-minimal w-full px-3 py-2 text-[12.5px]"
+                    className="input-minimal w-full px-3 py-2 text-[13px]"
                   />
                 </div>
 
                 <div className="sm:col-span-6">
-                  <label className="block text-[11.5px] text-slate-200 mb-1 font-semibold">
+                  <label className="block text-[12.5px] text-slate-200 mb-1 font-semibold">
                     Application Round
                   </label>
                   <input
@@ -606,23 +606,23 @@ export const AddUniversityModal: React.FC<AddUniversityModalProps> = ({
                     placeholder="e.g. Regular Decision (RD), Early Action (EA), UCAS"
                     value={customRound}
                     onChange={(e) => setCustomRound(e.target.value)}
-                    className="input-minimal w-full px-3 py-2 text-[12.5px]"
+                    className="input-minimal w-full px-3 py-2 text-[13px]"
                   />
                 </div>
 
                 <div className="sm:col-span-6">
-                  <label className="block text-[11.5px] text-slate-200 mb-1 font-semibold">
+                  <label className="block text-[12.5px] text-slate-200 mb-1 font-semibold">
                     Intended Major / Specialization
                   </label>
                   <input
                     type="text"
                     placeholder="e.g. Computer Science, Economics, Bioengineering"
-                    className="input-minimal w-full px-3 py-2 text-[12.5px]"
+                    className="input-minimal w-full px-3 py-2 text-[13px]"
                   />
                 </div>
 
                 <div className="sm:col-span-12">
-                  <label className="block text-[11.5px] text-slate-200 mb-1 font-semibold">
+                  <label className="block text-[12.5px] text-slate-200 mb-1 font-semibold">
                     Admissions Strategy Notes &amp; Faculty Links (Optional)
                   </label>
                   <textarea
@@ -630,7 +630,7 @@ export const AddUniversityModal: React.FC<AddUniversityModalProps> = ({
                     placeholder="Specific professors, labs, or programs you plan to highlight in your essays..."
                     value={customNotes}
                     onChange={(e) => setCustomNotes(e.target.value)}
-                    className="input-minimal w-full p-2.5 text-[12.5px] rounded-xl resize-none"
+                    className="input-minimal w-full p-2.5 text-[13px] rounded-xl resize-none"
                   />
                 </div>
               </div>
@@ -639,13 +639,13 @@ export const AddUniversityModal: React.FC<AddUniversityModalProps> = ({
                 <button
                   type="button"
                   onClick={onClose}
-                  className="glass-btn-secondary px-4 py-2 rounded-xl text-[12.5px] font-semibold cursor-pointer"
+                  className="glass-btn-secondary px-4 py-2 rounded-xl text-[13px] font-semibold cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="glass-btn-primary px-5 py-2 rounded-xl text-[12.5px] font-bold flex items-center gap-1.5 cursor-pointer shadow-md shadow-indigo-500/20"
+                  className="glass-btn-primary px-5 py-2 rounded-xl text-[13px] font-bold flex items-center gap-1.5 cursor-pointer"
                 >
                   <span className="material-symbols-outlined text-[16px]">check</span>
                   <span>Save to {customCategory.toUpperCase()} List</span>
