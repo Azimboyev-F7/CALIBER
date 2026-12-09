@@ -71,18 +71,18 @@ export const ProfileBuilderView: React.FC<ProfileBuilderViewProps> = ({
             <h2 className="title-card text-[26px] text-white">Academic Snapshot</h2>
 
           {/* Row 1: GPA (Unweighted) & IELTS Score */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div className="grid grid-cols-2 items-end gap-3 sm:gap-3.5">
             <div>
-              <label className="flex items-center justify-between text-[12.5px] font-semibold text-slate-300 mb-1.5">
-                <span>GPA (Unweighted)</span>
+              <label className="flex items-center justify-between gap-1 text-[12.5px] font-semibold text-slate-300 mb-1.5">
+                <span>GPA<span className="hidden sm:inline"> (Unweighted)</span></span>
                 <select
                   aria-label="GPA scale"
                   value={userProfile.gpaScale || '4.0'}
                   onChange={(e) => handleFieldChange('gpaScale', e.target.value)}
                   className="bg-[var(--c-surface)] border border-white/10 rounded-lg px-1.5 py-0.5 text-[12.5px] text-slate-200 cursor-pointer"
                 >
-                  <option value="4.0">out of 4.0</option>
-                  <option value="5.0">out of 5.0</option>
+                  <option value="4.0">/ 4.0</option>
+                  <option value="5.0">/ 5.0</option>
                 </select>
               </label>
               <input
@@ -112,7 +112,7 @@ export const ProfileBuilderView: React.FC<ProfileBuilderViewProps> = ({
           </div>
 
           {/* Row 2: SAT Score & AP/IB/Honors Classes */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div className="grid grid-cols-2 gap-3 sm:gap-3.5">
             <div>
               <label className="block text-[12.5px] font-semibold text-slate-300 mb-1.5">
                 SAT Score
@@ -186,7 +186,7 @@ export const ProfileBuilderView: React.FC<ProfileBuilderViewProps> = ({
           </div>
 
           {/* Row 5: Intended Major & Graduation Year */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div className="grid grid-cols-[1.5fr_1fr] sm:grid-cols-2 gap-3 sm:gap-3.5">
             <div>
               <label className="block text-[12.5px] font-semibold text-slate-300 mb-1.5">
                 Intended Major
@@ -262,7 +262,7 @@ export const ProfileBuilderView: React.FC<ProfileBuilderViewProps> = ({
                           {onDeleteActivity && (
                             <button
                               onClick={() => onDeleteActivity(act.id)}
-                              className="text-slate-500 hover:text-rose-400 p-1 transition-colors cursor-pointer"
+                              className="text-slate-500 hover:text-rose-400 p-2.5 -m-1.5 md:p-1 md:m-0 transition-colors cursor-pointer"
                               title="Delete activity"
                             >
                               <span className="material-symbols-outlined text-[16px]">delete</span>
@@ -334,7 +334,7 @@ export const ProfileBuilderView: React.FC<ProfileBuilderViewProps> = ({
                         {onDeleteAward && (
                           <button
                             onClick={() => onDeleteAward(award.id)}
-                            className="text-slate-500 hover:text-rose-400 p-1 transition-colors cursor-pointer"
+                            className="text-slate-500 hover:text-rose-400 p-2.5 -m-1.5 md:p-1 md:m-0 transition-colors cursor-pointer"
                             title="Delete award"
                           >
                             <span className="material-symbols-outlined text-[15px]">delete</span>

@@ -146,7 +146,7 @@ export const UniversityCard: React.FC<UniversityCardProps> = ({
             <div className="relative">
               <button
                 onClick={() => setShowMenu(!showMenu)}
-                className="p-1 rounded-lg hover:bg-white/10 text-slate-400 hover:text-white transition-colors cursor-pointer"
+                className="p-2.5 -m-1 md:p-1 md:m-0 rounded-lg hover:bg-white/10 text-slate-400 hover:text-white transition-colors cursor-pointer"
                 title="More options"
               >
                 <span className="material-symbols-outlined text-[18px]">more_vert</span>

@@ -2,6 +2,7 @@ import { getStoredAuthUser } from '../lib/supabaseClient';
 import { getDirectoryCategory, filterUniversitiesByRate } from '../utils/universityDirectory';
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import ReactDOM from 'react-dom';
+import { motion } from 'motion/react';
 import { 
   UserProfile, 
   RecommendedCollege, 
@@ -10,6 +11,8 @@ import {
   CollegeCategory 
 } from '../types';
 import { getApiHeaders } from '../utils/apiClient';
+import { campusPhotoFor } from '../data/campusPhotos';
+import { shortUniversityName } from '../utils/universityShortName';
 import { calculateEstimatedRange, generateIntelligentCollegeRecommendations } from '../../services/scoring';
 
 interface AICollegeRecommendationsCardProps {
@@ -192,19 +195,22 @@ export const AICollegeRecommendationsCard: React.FC<AICollegeRecommendationsCard
               AI Admissions Matchmaker
             </span>
             {recommendations?.academicCompetitivenessTier && (
-              <span className="text-[12.5px] font-bold text-emerald-300 bg-emerald-500/15 px-2.5 py-0.5 rounded-md border border-emerald-500/30 flex items-center gap-1">
+              <span className="text-[12.5px] font-bold text-emerald-300 bg-emerald-500/15 px-2.5 py-0.5 rounded-md border border-emerald-500/30 hidden md:flex items-center gap-1">
                 <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
                 {recommendations.academicCompetitivenessTier}
               </span>
             )}
           </div>
           <h3 className="text-[20px] md:text-[22px] font-extrabold text-white tracking-tight flex items-center gap-2">
-            <span className="material-symbols-outlined text-indigo-400 text-[26px]" style={{ fontVariationSettings: "'FILL' 1" }}>
-              straighten
+            <span className="hidden md:inline-flex">
+              <span className="material-symbols-outlined text-indigo-400 text-[26px]" style={{ fontVariationSettings: "'FILL' 1" }} aria-hidden="true">
+                straighten
+              </span>
             </span>
-            Personalized University Recommendations &amp; Admit Odds
+            <span className="md:hidden">Recommended Universities</span>
+            <span className="hidden md:inline">Personalized University Recommendations &amp; Admit Odds</span>
           </h3>
-          <p className="text-[13px] text-slate-300">
+          <p className="hidden md:block text-[13px] text-slate-300">
             Intelligent recommendations factoring in your GPA ({userProfile.unweightedGpa || 'N/A'}), SAT ({userProfile.satScore || 'N/A'}), IELTS ({userProfile.ieltsScore || 'N/A'}), Budget ({userProfile.budgetPerYear || 'Flexible'}), and Extracurricular Spike.
           </p>
         </div>
@@ -236,83 +242,83 @@ export const AICollegeRecommendationsCard: React.FC<AICollegeRecommendationsCard
 
       {/* Summary Narrative Banner */}
       {recommendations?.summary && (
-        <div className="p-4 rounded-xl bg-[var(--c-surface)] border border-indigo-500/25 text-[13px] text-slate-200 flex items-start gap-3">
-          <div className="w-8 h-8 rounded-lg bg-indigo-500/20 border border-indigo-500/30 flex items-center justify-center shrink-0 mt-0.5">
+        <div className="p-4 rounded-xl bg-[var(--c-surface)] border border-indigo-500/25 text-[13px] text-slate-200 hidden md:flex items-start gap-3">
+          <div className="hidden md:flex w-8 h-8 rounded-lg bg-indigo-500/20 border border-indigo-500/30 items-center justify-center shrink-0 mt-0.5">
             <span className="material-symbols-outlined text-indigo-300 text-[18px]">insights</span>
           </div>
           <div className="flex-1 space-y-1">
             <div className="font-bold text-white flex items-center gap-2">
               Admissions Portfolio Diagnosis
-              <span className="text-[12.5px] font-normal text-indigo-300">
+              <span className="hidden md:inline text-[12.5px] font-normal text-indigo-300">
                 (Destination: {effectiveRegion} • Major: {effectiveMajor})
               </span>
             </div>
-            <p className="leading-relaxed text-slate-300">{recommendations.summary}</p>
+            <p className="leading-relaxed text-slate-300 line-clamp-4 md:line-clamp-none">{recommendations.summary}</p>
           </div>
         </div>
       )}
 
       {/* Tier Category Tabs */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pt-2">
-        <div className="flex items-center gap-1.5 bg-white/[0.04] p-1.5 rounded-xl border border-white/10 flex-wrap">
+        <div className="grid grid-cols-4 w-full sm:w-auto md:flex items-center gap-1 md:gap-1.5 bg-white/[0.04] p-1 md:p-1.5 rounded-xl border border-white/10 flex-wrap">
           <button
             onClick={() => setActiveTab('all')}
-            className={`px-3.5 py-1.5 rounded-lg text-[13px] font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
+            className={`px-1 md:px-3.5 py-2.5 md:py-1.5 rounded-lg text-[13px] font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
               activeTab === 'all'
                 ? 'bg-indigo-600 text-white shadow-md'
                 : 'text-slate-400 hover:text-white'
             }`}
           >
-            <span>All Matches</span>
-            <span className="px-1.5 py-0.2 rounded text-[12px] bg-white/20">
+            <span><span className="md:hidden">All</span><span className="hidden md:inline">All Matches</span></span>
+            <span className="hidden md:inline px-1.5 py-0.2 rounded text-[12px] bg-white/20">
               {reaches.length + targets.length + safeties.length}
             </span>
           </button>
 
           <button
             onClick={() => setActiveTab('reach')}
-            className={`px-3.5 py-1.5 rounded-lg text-[13px] font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
+            className={`px-1 md:px-3.5 py-2.5 md:py-1.5 rounded-lg text-[13px] font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
               activeTab === 'reach'
                 ? 'bg-rose-600 text-white shadow-md'
                 : 'text-rose-300/80 hover:text-white'
             }`}
           >
             <span>Reach</span>
-            <span className="px-1.5 py-0.2 rounded text-[12px] bg-rose-950/60 border border-rose-500/30">
+            <span className="hidden md:inline px-1.5 py-0.2 rounded text-[12px] bg-rose-950/60 border border-rose-500/30">
               {reaches.length}
             </span>
           </button>
 
           <button
             onClick={() => setActiveTab('target')}
-            className={`px-3.5 py-1.5 rounded-lg text-[13px] font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
+            className={`px-1 md:px-3.5 py-2.5 md:py-1.5 rounded-lg text-[13px] font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
               activeTab === 'target'
                 ? 'bg-indigo-600 text-white shadow-md'
                 : 'text-indigo-300/80 hover:text-white'
             }`}
           >
             <span>Target</span>
-            <span className="px-1.5 py-0.2 rounded text-[12px] bg-indigo-950/60 border border-indigo-500/30">
+            <span className="hidden md:inline px-1.5 py-0.2 rounded text-[12px] bg-indigo-950/60 border border-indigo-500/30">
               {targets.length}
             </span>
           </button>
 
           <button
             onClick={() => setActiveTab('safety')}
-            className={`px-3.5 py-1.5 rounded-lg text-[13px] font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
+            className={`px-1 md:px-3.5 py-2.5 md:py-1.5 rounded-lg text-[13px] font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
               activeTab === 'safety'
                 ? 'bg-emerald-600 text-white shadow-md'
                 : 'text-emerald-300/80 hover:text-white'
             }`}
           >
             <span>Safety</span>
-            <span className="px-1.5 py-0.2 rounded text-[12px] bg-emerald-950/60 border border-emerald-500/30">
+            <span className="hidden md:inline px-1.5 py-0.2 rounded text-[12px] bg-emerald-950/60 border border-emerald-500/30">
               {safeties.length}
             </span>
           </button>
         </div>
 
-        <div className="text-[13px] text-slate-400 flex items-center gap-1.5">
+        <div className="text-[13px] text-slate-400 hidden md:flex items-center gap-1.5">
           <span className="material-symbols-outlined text-amber-400 text-[16px]">verified</span>
           <span>Dual calculated rates (Official Admit Rate vs. Estimated Chance)</span>
         </div>
@@ -336,7 +342,7 @@ export const AICollegeRecommendationsCard: React.FC<AICollegeRecommendationsCard
           </p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="grid grid-cols-2 lg:grid-cols-3 gap-2.5 md:gap-4">
           {rawDisplayList.map((rec) => {
             const isAdded = isSchoolAdded(rec.name);
             const isReach = rec.category === 'reach';
@@ -363,114 +369,138 @@ export const AICollegeRecommendationsCard: React.FC<AICollegeRecommendationsCard
               ? 'hover:border-indigo-500/50'
               : 'hover:border-emerald-500/50';
 
+            const photo = campusPhotoFor(rec.name);
+            const photoFallback = isReach
+              ? 'from-rose-900/50 to-[#0e1433]'
+              : isTarget
+              ? 'from-indigo-900/60 to-[#0e1433]'
+              : 'from-emerald-900/50 to-[#0e1433]';
+
             return (
               <div
                 key={rec.id || rec.name}
-                className={`p-4 rounded-xl border border-white/10 bg-white/[0.03] hover:bg-white/[0.06] transition-all flex flex-col justify-between space-y-3.5 group ${cardBorder}`}
+                onClick={() => { if (!window.matchMedia('(min-width: 768px)').matches) setSelectedCollegeForDetail(rec); }}
+                className={`rounded-xl border border-white/10 bg-white/[0.03] hover:bg-white/[0.06] transition-all flex flex-col overflow-hidden cursor-pointer md:cursor-auto group ${cardBorder}`}
               >
-                {/* Header Information */}
-                <div className="space-y-2.5">
-                  <div className="flex items-start justify-between gap-2">
-                    <div className="flex-1 pr-1">
-                      <h4 className="text-[15.5px] font-extrabold text-white leading-snug group-hover:text-indigo-300 transition-colors">
-                        {rec.name}
-                      </h4>
-                      <p className="text-[12.5px] text-slate-400 flex items-center gap-1 mt-0.5">
+                {/* Campus photo with the tier on it */}
+                <div className="relative h-32 md:h-36 shrink-0 overflow-hidden bg-[var(--c-surface-2)]">
+                  {photo ? (
+                    <img src={photo.src} alt="" loading="lazy" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                  ) : (
+                    <div className={`w-full h-full flex items-center justify-center bg-gradient-to-br ${photoFallback}`}>
+                      <span className="material-symbols-outlined text-[40px] text-white/25" aria-hidden="true">account_balance</span>
+                    </div>
+                  )}
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#070b1f]/95 via-[#070b1f]/25 to-transparent" />
+                  <span className={`absolute top-2 left-2 px-2 py-0.5 rounded text-[11.5px] md:text-[12px] font-semibold border backdrop-blur-sm bg-[#070b1f]/80 ${tierBadge}`}>
+                    {rec.category}
+                  </span>
+                  <h4
+                    title={rec.name}
+                    className="md:hidden absolute inset-x-2.5 bottom-2 text-[15px] font-extrabold text-white leading-tight line-clamp-2 drop-shadow"
+                  >
+                    {shortUniversityName(rec.name)}
+                  </h4>
+                </div>
+
+                <div className="flex-1 flex flex-col gap-2.5 md:gap-3 p-3 md:p-4">
+                  <div className="hidden md:block min-w-0">
+                    <h4 className="text-[15.5px] font-extrabold text-white leading-snug group-hover:text-indigo-300 transition-colors">
+                      {rec.name}
+                    </h4>
+                    {rec.location && (
+                      <p className="text-[12.5px] text-slate-400 hidden md:flex items-center gap-1 mt-0.5">
                         <span className="material-symbols-outlined text-[13px] text-slate-500">location_on</span>
                         {rec.location}
                       </p>
-                    </div>
-                    <span className={`px-2.5 py-0.5 rounded text-[12px] font-semibold border shrink-0 ${tierBadge}`}>
-                      {rec.category}
-                    </span>
+                    )}
                   </div>
 
-                  {/* Data-Backed Admission Rate & Personalized Estimated Chance */}
-                  <div className="grid grid-cols-2 bg-[var(--c-surface)]/80 rounded-xl border border-white/10 overflow-hidden">
-                    <div className="p-3">
-                      <span className="text-[12px] text-slate-400 font-semibold block mb-1">
-                        General Admit Rate
+                  {/* Official admit rate next to the student's own estimated chance */}
+                  <div className="grid grid-cols-2 divide-x divide-white/10 md:rounded-xl md:bg-[var(--c-surface)]/80 md:border border-white/10">
+                    <div className="pr-2 md:p-3 min-w-0">
+                      <span className="text-[11.5px] md:text-[12px] text-slate-400 font-semibold block mb-1">
+                        <span className="md:hidden">Admit</span>
+                        <span className="hidden md:inline">General Admit Rate</span>
                       </span>
-                      <span className="text-[20px] font-bold text-slate-200 leading-none font-mono tabular-nums tracking-tight">
+                      <span className="text-[19px] md:text-[20px] font-bold text-slate-200 leading-none font-mono tabular-nums tracking-tight">
                         {rec.baselineAcceptanceRate}
                       </span>
                     </div>
-                    <div className="p-3 border-l border-white/10">
+                    <div className="pl-3 md:p-3 min-w-0">
                       <div className="flex items-center gap-1 mb-1">
-                        <span className="h-1.5 w-1.5 rounded-full bg-indigo-400 animate-pulse shrink-0" style={{ animationDuration: '0.9s' }}></span>
-                        <span className="text-[12px] text-indigo-300 font-bold">
-                          Your Est. Rate
+                        <span className="hidden md:block h-1.5 w-1.5 rounded-full bg-indigo-400 animate-pulse shrink-0" style={{ animationDuration: '0.9s' }}></span>
+                        <span className="text-[11.5px] md:text-[12px] text-indigo-300 font-bold">
+                          <span className="md:hidden">Your odds</span>
+                          <span className="hidden md:inline">Your Est. Rate</span>
                         </span>
-                        {/* <span
-                          className="material-symbols-outlined text-[13px] text-indigo-400/70 cursor-help"
-                          title="An estimate based on your percentile position relative to this school's admitted-class data. Shows ~ when full CDS data isn't available. Not a guaranteed outcome."
-                        >
-                          info
-                        </span> */}
                       </div>
                       {effectiveRange && midpointChance !== null ? (
-                        <span className="text-[20px] font-extrabold text-indigo-300 leading-none font-mono tabular-nums tracking-tight">
+                        <span className="text-[19px] md:text-[20px] font-extrabold text-indigo-300 leading-none font-mono tabular-nums tracking-tight">
                           {midpointChance}%
                         </span>
                       ) : (
-                        <span className="text-[12px] text-slate-400 italic leading-tight block mt-1">
-                          {hasSatAndGpa ? 'CDS data unavailable' : 'Add SAT & GPA'}
+                        <span className="text-[12px] text-slate-400 italic leading-tight block">
+                          {hasSatAndGpa ? 'No data' : 'Add SAT & GPA'}
                         </span>
                       )}
                     </div>
                   </div>
 
-                  {/* Why it Fits */}
-                  <div className="space-y-1">
-                    <span className="text-[12px] font-bold text-slate-400">
-                      Why It Fits Your Profile:
-                    </span>
-                    <p className="text-[13px] text-slate-300 leading-relaxed line-clamp-3">
-                      {rec.whyFit}
-                    </p>
+                  {/* Longer explanation: desktop only, phones get it in the detail popup */}
+                  <div className="hidden md:block space-y-1">
+                    <span className="block text-[12px] font-bold text-slate-400">Why It Fits Your Profile:</span>
+                    <p className="text-[13px] text-slate-300 leading-relaxed line-clamp-3">{rec.whyFit}</p>
                   </div>
 
-                  {/* Key Admissions Deciding Factor */}
-                  <div className="text-[12.5px] text-amber-200/90 bg-white/[0.03] p-2.5 rounded-xl border border-[var(--c-line-strong)] flex items-start gap-2">
-                    <span className="material-symbols-outlined text-[15px] text-amber-400 shrink-0 mt-0.5">
-                      key
-                    </span>
+                  <div className="hidden md:flex text-[12.5px] text-amber-200/90 bg-white/[0.03] p-2.5 rounded-xl border border-[var(--c-line-strong)] items-start gap-2">
+                    <span className="material-symbols-outlined text-[15px] text-amber-400 shrink-0 mt-0.5">key</span>
                     <span className="leading-snug">
                       <strong className="text-amber-300">Admissions Edge:</strong> {rec.keyFactor}
                     </span>
                   </div>
-                </div>
 
-                {/* Card Footer Actions */}
-                <div className="pt-3 border-t border-white/10 flex items-center justify-between gap-2">
-                  <div className="text-[12.5px] text-slate-400 truncate flex items-center gap-1">
-                    <span className="material-symbols-outlined text-[13px] text-indigo-400">event</span>
-                    <span>{rec.round} ({rec.deadline})</span>
-                  </div>
+                  {/* Actions */}
+                  <div className="mt-auto md:pt-3 md:border-t border-white/10 flex flex-wrap items-center justify-between gap-2.5">
+                    <div className="text-[12.5px] text-slate-400 truncate hidden md:flex items-center gap-1 min-w-0">
+                      <span className="material-symbols-outlined text-[13px] text-indigo-400">event</span>
+                      <span>{rec.round} ({rec.deadline})</span>
+                    </div>
 
-                  <div className="flex items-center gap-1.5 shrink-0">
-                    <button
-                      onClick={() => setSelectedCollegeForDetail(rec)}
-                      className="p-1.5 rounded-lg glass-btn-secondary text-slate-300 hover:text-white cursor-pointer"
-                      title="View Details"
-                    >
-                      <span className="material-symbols-outlined text-[16px]">visibility</span>
-                    </button>
+                    <div className="flex items-center gap-1.5 w-full md:w-auto md:shrink-0">
+                      <button
+                        onClick={(e) => { e.stopPropagation(); setSelectedCollegeForDetail(rec); }}
+                        className="hidden md:block p-1.5 rounded-lg glass-btn-secondary text-slate-300 hover:text-white cursor-pointer"
+                        title="View Details"
+                      >
+                        <span className="material-symbols-outlined text-[16px]">visibility</span>
+                      </button>
 
-                    <button
-                      onClick={() => handleAddSchool(rec)}
-                      disabled={isAdded}
-                      className={`px-3 py-1.5 rounded-lg text-[12.5px] font-bold flex items-center gap-1 transition-all cursor-pointer ${
-                        isAdded
-                          ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 cursor-default font-semibold'
-                          : 'glass-btn-primary hover:bg-indigo-600 text-white'
-                      }`}
-                    >
-                      <span className="material-symbols-outlined text-[14px]">
-                        {isAdded ? 'check_circle' : 'add'}
-                      </span>
-                      <span>{isAdded ? 'In Portfolio' : 'Add to List'}</span>
-                    </button>
+                      <button
+                        onClick={(e) => { e.stopPropagation(); handleAddSchool(rec); }}
+                        disabled={isAdded}
+                        className={`md:hidden flex-1 justify-center py-2 rounded-lg text-[13px] font-bold flex items-center gap-1 transition-colors cursor-pointer border ${
+                          isAdded
+                            ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30 cursor-default'
+                            : 'bg-indigo-500/15 text-indigo-200 border-indigo-400/30 hover:bg-indigo-500/25'
+                        }`}
+                      >
+                        <span className="material-symbols-outlined text-[16px]" aria-hidden="true">{isAdded ? 'check' : 'add'}</span>
+                        {isAdded ? 'Added' : 'Add'}
+                      </button>
+                      <button
+                        onClick={(e) => { e.stopPropagation(); handleAddSchool(rec); }}
+                        disabled={isAdded}
+                        className={`hidden md:flex px-3 py-1.5 rounded-lg text-[12.5px] font-bold items-center gap-1 transition-all cursor-pointer ${
+                          isAdded
+                            ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 cursor-default font-semibold'
+                            : 'glass-btn-primary hover:bg-indigo-600 text-white'
+                        }`}
+                      >
+                        <span className="material-symbols-outlined text-[16px]">{isAdded ? 'check_circle' : 'add'}</span>
+                        <span>{isAdded ? 'In Portfolio' : 'Add to List'}</span>
+                      </button>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -500,7 +530,11 @@ export const AICollegeRecommendationsCard: React.FC<AICollegeRecommendationsCard
       {/* Detailed Modal for Recommended College */}
       {selectedCollegeForDetail && ReactDOM.createPortal(
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[var(--c-scrim)] backdrop-blur-md animate-fade-in">
-          <div className="bg-[var(--c-surface)] border border-indigo-500/40 rounded-xl max-w-xl w-full p-6 space-y-5 relative">
+          <motion.div
+            initial={{ opacity: 0, y: 48, scale: 0.97 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ type: 'spring', duration: 0.5, bounce: 0 }}
+            className="bg-[var(--c-surface)] border border-indigo-500/40 rounded-xl max-w-xl w-full max-h-[calc(100dvh-2rem)] overflow-y-auto p-5 md:p-6 space-y-5 relative">
             <button
               onClick={() => setSelectedCollegeForDetail(null)}
               className="absolute top-4 right-4 text-slate-400 hover:text-white p-1.5 rounded-lg bg-white/5 hover:bg-white/10 transition-colors"
@@ -650,7 +684,7 @@ export const AICollegeRecommendationsCard: React.FC<AICollegeRecommendationsCard
                 <span>{isSchoolAdded(selectedCollegeForDetail.name) ? 'Already Added' : 'Add to My Colleges'}</span>
               </button>
             </div>
-          </div>
+          </motion.div>
         </div>,
         document.body
       )}

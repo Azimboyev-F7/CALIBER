@@ -262,7 +262,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
               ) : (
                 <button
                   onClick={() => setIsConfirmingReset(true)}
-                  className="text-[13px] text-rose-300 hover:text-rose-200 hover:underline cursor-pointer"
+                  className="text-[13px] text-rose-300 hover:text-rose-200 hover:underline cursor-pointer py-2.5 md:py-0"
                 >
                   Reset to Sample Dataset
                 </button>

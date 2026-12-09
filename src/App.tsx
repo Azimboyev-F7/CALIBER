@@ -512,7 +512,7 @@ function StudentApp() {
 
   return (
     <CoachChatProvider key={currentUser?.id || 'guest'} userProfile={userProfile} analysis={analysisResult} storageScope={currentUser?.id || 'guest'}>
-      <div className="min-h-screen bg-[var(--c-bg)] text-[var(--c-ink)] flex flex-col font-sans relative selection:bg-indigo-500/30 selection:text-white">
+      <div className="min-h-dvh bg-[var(--c-bg)] text-[var(--c-ink)] flex flex-col font-sans relative selection:bg-indigo-500/30 selection:text-white">
         {needsTermsAcceptance(currentUser) && (
           <TermsAcceptanceModal onAccepted={handleAccountChange} onDecline={handleSignOut} />
         )}
@@ -557,7 +557,7 @@ function StudentApp() {
           </div>
         ) : (
           /* App view with top navigation */
-          <div className="flex flex-col h-screen overflow-hidden bg-[var(--c-bg)] relative">
+          <div className="flex flex-col h-dvh overflow-hidden bg-[var(--c-bg)] relative">
             <AppNav
               currentScreen={activeScreen}
               onNavigate={handleNavigate}
@@ -577,12 +577,12 @@ function StudentApp() {
 
             <div className="flex-1 min-h-0 flex flex-col relative">
               {/* Main Content Area */}
-              <main key={activeScreen} className="flex-1 min-h-0 overflow-y-auto bg-transparent">
+              <main key={activeScreen} className="flex-1 min-h-0 overflow-y-auto bg-transparent pb-20 md:pb-0">
                 <motion.div
-                  className="h-full"
-                  initial={{ opacity: 0, y: 14 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                  className="h-full page-enter"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
                 >
                 {activeScreen === 'dashboard' && (
                   <DashboardView

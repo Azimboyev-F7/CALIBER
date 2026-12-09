@@ -259,15 +259,15 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
         >
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div>
-              <p className="text-[16px] text-slate-300">
+              <p className="hidden md:block text-[16px] text-slate-300">
                 {[
                   `Welcome back${userProfile.name ? `, ${userProfile.name.split(' ')[0]}` : ''}.`,
                   userProfile.graduationYear && `Class of '${userProfile.graduationYear.slice(-2)}.`,
                   userProfile.intendedMajor && `Aiming for ${userProfile.intendedMajor}.`,
                 ].filter(Boolean).join(' ')}
               </p>
-              <h1 className="title-card mt-3 text-[clamp(2.5rem,6vw,5.25rem)] text-white">{analysis.overallRating}</h1>
-              <p className="mt-4 text-[17px] text-slate-300 flex items-center gap-2 flex-wrap">
+              <h1 className="title-card md:mt-3 text-[clamp(2.5rem,6vw,5.25rem)] text-white">{analysis.overallRating}</h1>
+              <p className="hidden md:flex mt-4 text-[17px] text-slate-300 items-center gap-2 flex-wrap">
                 <span>Your narrative spike is <strong className="text-white">{analysis.spikeCategory}</strong>.</span>
                 <ScoreEvaluationBadge type="ai-evaluated" />
               </p>
@@ -434,7 +434,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
 
                 <button
                   onClick={() => setShowCompletenessDetails(!showCompletenessDetails)}
-                  className="text-[12.5px] text-slate-400 hover:text-indigo-300 transition-colors flex items-center gap-0.5 cursor-pointer"
+                  className="text-[12.5px] text-slate-400 hover:text-indigo-300 transition-colors flex items-center gap-0.5 cursor-pointer py-2.5 md:py-0"
                   title="Toggle section completeness breakdown"
                 >
                   <span>{showCompletenessDetails ? 'Hide breakdown' : 'Details'}</span>
@@ -536,18 +536,18 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             </ul>
           )}
           <div className="flex flex-wrap gap-x-6 gap-y-2 text-[14px] font-medium">
-            <button onClick={onOpenContextNotes} className="underline underline-offset-4 cursor-pointer">Context notes</button>
-            <button onClick={onOpenReviewDrafts} className="underline underline-offset-4 cursor-pointer">Review drafts</button>
-            <button onClick={() => onNavigate('results')} className="underline underline-offset-4 cursor-pointer">Detailed roadmap</button>
+            <button onClick={onOpenContextNotes} className="underline underline-offset-4 cursor-pointer py-2.5 md:py-0">Context notes</button>
+            <button onClick={onOpenReviewDrafts} className="underline underline-offset-4 cursor-pointer py-2.5 md:py-0">Review drafts</button>
+            <button onClick={() => onNavigate('results')} className="underline underline-offset-4 cursor-pointer py-2.5 md:py-0">Detailed roadmap</button>
           </div>
         </div>
       </section>
 
       <p className="flex flex-wrap items-center gap-x-8 gap-y-2 text-[14px] text-slate-400">
-        <button onClick={() => onNavigate('activities')} className="hover:text-white cursor-pointer">{totalPursuits} activities logged</button>
-        <button onClick={() => onNavigate('builder')} className="hover:text-white cursor-pointer">{totalAwards} honors and awards</button>
+        <button onClick={() => onNavigate('activities')} className="hover:text-white cursor-pointer py-2.5 md:py-0">{totalPursuits} activities logged</button>
+        <button onClick={() => onNavigate('builder')} className="hover:text-white cursor-pointer py-2.5 md:py-0">{totalAwards} honors and awards</button>
         {userProfile.lastAnalyzedDate && (
-          <button onClick={() => onNavigate('results')} className="hover:text-white cursor-pointer">Last evaluation: {userProfile.lastAnalyzedDate}</button>
+          <button onClick={() => onNavigate('results')} className="hover:text-white cursor-pointer py-2.5 md:py-0">Last evaluation: {userProfile.lastAnalyzedDate}</button>
         )}
       </p>
 

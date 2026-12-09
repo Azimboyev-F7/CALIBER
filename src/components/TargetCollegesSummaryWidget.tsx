@@ -209,7 +209,7 @@ export const TargetCollegesSummaryWidget: React.FC<TargetCollegesSummaryWidgetPr
             <div className="text-center pt-1">
               <button
                 onClick={() => onNavigate('colleges')}
-                className="text-[13px] text-indigo-400 hover:text-indigo-300 font-semibold cursor-pointer"
+                className="text-[13px] text-indigo-400 hover:text-indigo-300 font-semibold cursor-pointer py-3 md:py-0"
               >
                 + View all {colleges.length} universities in your list →
               </button>
