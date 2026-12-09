@@ -245,7 +245,7 @@ export const AdmissionsCoachChat: React.FC<AdmissionsCoachChatProps> = ({
                   {isCoach && (
                     <button
                       onClick={() => handleCopyText(msg.id, msg.text)}
-                      className="opacity-0 group-hover:opacity-100 transition-opacity text-slate-400 hover:text-white flex items-center gap-1 cursor-pointer"
+                      className="[@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100 transition-opacity text-slate-400 hover:text-white flex items-center gap-1 cursor-pointer py-2.5 md:py-0"
                     >
                       <span className="material-symbols-outlined text-[13px]">
                         {copiedId === msg.id ? 'check' : 'content_copy'}

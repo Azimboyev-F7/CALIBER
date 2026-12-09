@@ -27,6 +27,9 @@ interface CollegeApplicationTimelineProps {
   className?: string;
 }
 
+/** Phones show the nearest milestones first; the rest sit behind "Show all". */
+const PHONE_LIMIT = 4;
+
 export const CollegeApplicationTimeline: React.FC<CollegeApplicationTimelineProps> = ({
   userProfile,
   onNavigate,
@@ -36,6 +39,7 @@ export const CollegeApplicationTimeline: React.FC<CollegeApplicationTimelineProp
   const [filter, setFilter] = useState<'all' | 'upcoming' | 'early' | 'regular' | 'submitted'>('all');
   const [viewMode, setViewMode] = useState<'timeline' | 'cards'>('timeline');
   const [selectedMilestoneId, setSelectedMilestoneId] = useState<string | null>(null);
+  const [showAll, setShowAll] = useState(false);
   const [isAddingCustom, setIsAddingCustom] = useState(false);
   const [customTitle, setCustomTitle] = useState('');
   const [customDate, setCustomDate] = useState('');
@@ -201,8 +205,11 @@ export const CollegeApplicationTimeline: React.FC<CollegeApplicationTimelineProp
       });
     });
 
-    // Sort chronologically by date
-    return list.sort((a, b) => a.calculatedDate.getTime() - b.calculatedDate.getTime());
+    // Upcoming first (soonest at the top), passed deadlines after them.
+    return list.sort((a, b) => {
+      if (a.isPast !== b.isPast) return a.isPast ? 1 : -1;
+      return a.calculatedDate.getTime() - b.calculatedDate.getTime();
+    });
   }, [userProfile.targetColleges, customMilestones, today]);
 
   // Filtered milestones
@@ -325,7 +332,7 @@ export const CollegeApplicationTimeline: React.FC<CollegeApplicationTimelineProp
                 {milestones.length} Milestones
               </span>
             </div>
-            <p className="text-[13px] text-slate-400">
+            <p className="hidden md:block text-[13px] text-slate-400">
               Real-time countdown relative to current date ({today.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}).
             </p>
           </div>
@@ -333,10 +340,10 @@ export const CollegeApplicationTimeline: React.FC<CollegeApplicationTimelineProp
 
         {/* View Mode & Actions */}
         <div className="flex items-center gap-2 flex-wrap shrink-0 self-start md:self-auto">
-          <div className="flex items-center bg-white/[0.04] p-0.5 rounded-xl border border-white/10">
+          <div className="hidden md:flex items-center bg-white/[0.04] p-0.5 rounded-xl border border-white/10">
             <button
               onClick={() => setViewMode('timeline')}
-              className={`px-2.5 py-1 rounded-lg text-[12.5px] font-semibold transition-all flex items-center gap-1 cursor-pointer ${
+              className={`px-3 py-2 md:px-2.5 md:py-1 rounded-lg text-[12.5px] font-semibold transition-all flex items-center gap-1 cursor-pointer ${
                 viewMode === 'timeline'
                   ? 'bg-indigo-600 text-white shadow-sm'
                   : 'text-slate-400 hover:text-white'
@@ -348,7 +355,7 @@ export const CollegeApplicationTimeline: React.FC<CollegeApplicationTimelineProp
             </button>
             <button
               onClick={() => setViewMode('cards')}
-              className={`px-2.5 py-1 rounded-lg text-[12.5px] font-semibold transition-all flex items-center gap-1 cursor-pointer ${
+              className={`px-3 py-2 md:px-2.5 md:py-1 rounded-lg text-[12.5px] font-semibold transition-all flex items-center gap-1 cursor-pointer ${
                 viewMode === 'cards'
                   ? 'bg-indigo-600 text-white shadow-sm'
                   : 'text-slate-400 hover:text-white'
@@ -380,7 +387,7 @@ export const CollegeApplicationTimeline: React.FC<CollegeApplicationTimelineProp
 
       {/* Next Priority Alert Banner */}
       {nextUrgentDeadline && (
-        <div className="p-3.5 md:p-4 rounded-xl bg-[var(--c-surface)] border border-indigo-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="hidden md:flex p-3.5 md:p-4 rounded-xl bg-[var(--c-surface)] border border-indigo-500/30 flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <div className="w-9 h-9 rounded-xl bg-indigo-500/20 border border-indigo-400/30 flex items-center justify-center shrink-0">
               <span className="material-symbols-outlined text-indigo-300 text-[20px]">
@@ -423,7 +430,7 @@ export const CollegeApplicationTimeline: React.FC<CollegeApplicationTimelineProp
         <div className="flex items-center gap-1.5">
           <button
             onClick={() => setFilter('all')}
-            className={`px-3 py-1 rounded-lg font-bold transition-all cursor-pointer whitespace-nowrap ${
+            className={`px-3 py-2.5 md:py-1 rounded-lg font-bold transition-all cursor-pointer whitespace-nowrap ${
               filter === 'all'
                 ? 'bg-white/15 text-white border border-white/20'
                 : 'text-slate-400 hover:text-white hover:bg-white/5'
@@ -433,7 +440,7 @@ export const CollegeApplicationTimeline: React.FC<CollegeApplicationTimelineProp
           </button>
           <button
             onClick={() => setFilter('upcoming')}
-            className={`px-3 py-1 rounded-lg font-bold transition-all cursor-pointer whitespace-nowrap ${
+            className={`px-3 py-2.5 md:py-1 rounded-lg font-bold transition-all cursor-pointer whitespace-nowrap ${
               filter === 'upcoming'
                 ? 'bg-indigo-600 text-white shadow-sm'
                 : 'text-slate-400 hover:text-white hover:bg-white/5'
@@ -443,7 +450,7 @@ export const CollegeApplicationTimeline: React.FC<CollegeApplicationTimelineProp
           </button>
           <button
             onClick={() => setFilter('early')}
-            className={`px-3 py-1 rounded-lg font-bold transition-all cursor-pointer whitespace-nowrap ${
+            className={`px-3 py-2.5 md:py-1 rounded-lg font-bold transition-all cursor-pointer whitespace-nowrap ${
               filter === 'early'
                 ? 'bg-purple-600 text-white shadow-sm'
                 : 'text-slate-400 hover:text-white hover:bg-white/5'
@@ -453,7 +460,7 @@ export const CollegeApplicationTimeline: React.FC<CollegeApplicationTimelineProp
           </button>
           <button
             onClick={() => setFilter('regular')}
-            className={`px-3 py-1 rounded-lg font-bold transition-all cursor-pointer whitespace-nowrap ${
+            className={`px-3 py-2.5 md:py-1 rounded-lg font-bold transition-all cursor-pointer whitespace-nowrap ${
               filter === 'regular'
                 ? 'bg-indigo-600 text-white shadow-sm'
                 : 'text-slate-400 hover:text-white hover:bg-white/5'
@@ -463,7 +470,7 @@ export const CollegeApplicationTimeline: React.FC<CollegeApplicationTimelineProp
           </button>
           <button
             onClick={() => setFilter('submitted')}
-            className={`px-3 py-1 rounded-lg font-bold transition-all cursor-pointer whitespace-nowrap ${
+            className={`px-3 py-2.5 md:py-1 rounded-lg font-bold transition-all cursor-pointer whitespace-nowrap ${
               filter === 'submitted'
                 ? 'bg-emerald-600 text-white shadow-sm'
                 : 'text-slate-400 hover:text-white hover:bg-white/5'
@@ -580,7 +587,7 @@ export const CollegeApplicationTimeline: React.FC<CollegeApplicationTimelineProp
               No milestones found matching the selected filter.
             </div>
           ) : (
-            filteredMilestones.map((item) => {
+            filteredMilestones.map((item, index) => {
               const urgency = getUrgencyBadge(item.daysRemaining, item.status);
               const isSelected = selectedMilestoneId === item.id;
 
@@ -590,7 +597,7 @@ export const CollegeApplicationTimeline: React.FC<CollegeApplicationTimelineProp
                   layout
                   initial={{ opacity: 0, x: -10 }}
                   animate={{ opacity: 1, x: 0 }}
-                  className={`relative group p-4 rounded-xl border transition-all cursor-pointer ${
+                  className={`relative group p-3 md:p-4 rounded-xl border transition-all cursor-pointer ${index >= PHONE_LIMIT && !showAll ? 'hidden md:block' : ''} ${
                     isSelected
                       ? 'bg-white/[0.08] border-indigo-400/50 shadow-lg'
                       : 'bg-white/[0.03] hover:bg-white/[0.06] border-white/10 hover:border-white/20'
@@ -637,7 +644,7 @@ export const CollegeApplicationTimeline: React.FC<CollegeApplicationTimelineProp
                             </span>
                           )}
                           {item.category && item.category !== 'general' && (
-                            <span className={`px-2 py-0.2 rounded text-[12px] font-semibold ${
+                            <span className={`hidden md:inline px-2 py-0.2 rounded text-[12px] font-semibold ${
                               item.category === 'reach' ? 'bg-rose-500/20 text-rose-300' :
                               item.category === 'target' ? 'bg-indigo-500/20 text-indigo-300' : 'bg-emerald-500/20 text-emerald-300'
                             }`}>
@@ -646,18 +653,18 @@ export const CollegeApplicationTimeline: React.FC<CollegeApplicationTimelineProp
                           )}
                         </div>
 
-                        <p className="text-[13px] text-slate-300 mt-0.5 line-clamp-1">
+                        <p className="hidden md:block text-[13px] text-slate-300 mt-0.5 line-clamp-1">
                           {item.description}
                         </p>
                       </div>
                     </div>
 
-                    <div className="flex items-center gap-2.5 shrink-0 self-end sm:self-auto">
-                      <div className="text-right">
+                    <div className="flex items-center justify-between sm:justify-end gap-2.5 shrink-0 sm:self-auto pl-11 sm:pl-0">
+                      <div className="text-left sm:text-right">
                         <span className="text-[13px] font-bold text-white block">
                           {item.dateStr}
                         </span>
-                        <span className="text-[12px] text-slate-400 block">
+                        <span className="hidden md:block text-[12px] text-slate-400">
                           {item.calculatedDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
                         </span>
                       </div>
@@ -728,6 +735,14 @@ export const CollegeApplicationTimeline: React.FC<CollegeApplicationTimelineProp
                 </motion.div>
               );
             })
+          )}
+          {filteredMilestones.length > PHONE_LIMIT && (
+            <button
+              onClick={() => setShowAll((v) => !v)}
+              className="md:hidden w-full py-2.5 rounded-xl border border-white/15 text-[13px] font-bold text-slate-200 cursor-pointer"
+            >
+              {showAll ? 'Show fewer' : `Show all ${filteredMilestones.length}`}
+            </button>
           )}
         </div>
       )}

@@ -19,7 +19,6 @@ export const AddActivityModal: React.FC<AddActivityModalProps> = ({
   const [isLeadership, setIsLeadership] = useState(false);
   const [tier, setTier] = useState<1 | 2 | 3 | 4>(2);
   const [description, setDescription] = useState('');
-  const [accentColor, setAccentColor] = useState<'tertiary' | 'secondary' | 'primary'>('tertiary');
 
   if (!isOpen) return null;
 
@@ -35,8 +34,7 @@ export const AddActivityModal: React.FC<AddActivityModalProps> = ({
       hoursPerWeek: Number(hoursPerWeek) || 5,
       isLeadership,
       tier,
-      description: description.trim(),
-      accentColor
+      description: description.trim()
     };
 
     onAdd(newActivity);
@@ -45,13 +43,13 @@ export const AddActivityModal: React.FC<AddActivityModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 bg-[var(--c-bg)]/80 backdrop-blur-md flex items-center justify-center p-4">
-      <div className="glass-modal max-w-md w-full p-5 md:p-6 space-y-4 shadow-2xl animate-fade-up">
+      <div className="glass-modal max-w-md w-full max-h-[calc(100dvh-2rem)] overflow-y-auto p-5 md:p-6 space-y-4 shadow-2xl animate-fade-up">
         <div className="flex items-center justify-between border-b border-white/10 pb-3">
           <div className="flex items-center gap-2">
             <span className="material-symbols-outlined text-indigo-400 text-[20px]">add_circle</span>
-            <h3 className="text-[16px] font-bold text-white">Add New Extracurricular</h3>
+            <h3 className="text-[16px] font-bold text-white">Add Activity</h3>
           </div>
-          <button onClick={onClose} className="text-slate-400 hover:text-white p-1 cursor-pointer">
+          <button onClick={onClose} className="text-slate-400 hover:text-white p-2.5 -m-2 md:p-1 md:m-0 cursor-pointer" aria-label="Close">
             <span className="material-symbols-outlined text-[18px]">close</span>
           </button>
         </div>
@@ -59,7 +57,7 @@ export const AddActivityModal: React.FC<AddActivityModalProps> = ({
         <form onSubmit={handleSubmit} className="space-y-3 text-left">
           <div>
             <label className="block text-[13px] text-slate-300 font-medium mb-1">
-              Activity Name / Organization
+              Activity / Organization
             </label>
             <input
               type="text"
@@ -74,11 +72,11 @@ export const AddActivityModal: React.FC<AddActivityModalProps> = ({
           <div className="grid grid-cols-2 gap-3">
             <div>
               <label className="block text-[13px] text-slate-300 font-medium mb-1">
-                Your Position / Role
+                Role
               </label>
               <input
                 type="text"
-                placeholder="e.g. President / Captain"
+                placeholder="e.g. President"
                 value={role}
                 onChange={(e) => setRole(e.target.value)}
                 className="input-minimal w-full px-3 py-2 text-[13px]"
@@ -122,42 +120,28 @@ export const AddActivityModal: React.FC<AddActivityModalProps> = ({
               />
             </div>
 
-            <div>
-              <label className="block text-[13px] text-slate-300 font-medium mb-1">
-                Accent Highlight Color
-              </label>
-              <select
-                value={accentColor}
-                onChange={(e) => setAccentColor(e.target.value as any)}
-                className="input-minimal w-full px-3 py-2 text-[13px] bg-[var(--c-bg)] text-white cursor-pointer"
-              >
-                <option value="tertiary">Amber / Gold</option>
-                <option value="secondary">Slate / Silver</option>
-                <option value="primary">Electric Indigo</option>
-              </select>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-2 pt-0.5">
-            <input
-              type="checkbox"
-              id="leadershipCheck"
-              checked={isLeadership}
-              onChange={(e) => setIsLeadership(e.target.checked)}
-              className="rounded text-indigo-400 focus:ring-indigo-400 w-3.5 h-3.5 bg-white/10"
-            />
-            <label htmlFor="leadershipCheck" className="text-[13px] text-slate-200 font-medium cursor-pointer">
-              Mark as Leadership / Officer Position
+            <label
+              htmlFor="leadershipCheck"
+              className="input-minimal flex items-center gap-2 px-3 py-2 text-[13px] text-slate-200 font-medium cursor-pointer self-end"
+            >
+              <input
+                type="checkbox"
+                id="leadershipCheck"
+                checked={isLeadership}
+                onChange={(e) => setIsLeadership(e.target.checked)}
+                className="rounded text-indigo-400 focus:ring-indigo-400 w-4 h-4 bg-white/10"
+              />
+              Leadership
             </label>
           </div>
 
           <div>
             <label className="block text-[13px] text-slate-300 font-medium mb-1">
-              Short Description / Key Accomplishments (Optional)
+              Description (optional)
             </label>
             <textarea
               rows={2}
-              placeholder="e.g. Led team of 15; organized annual conference with 200+ attendees."
+              placeholder="Key accomplishments, e.g. led a team of 15"
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               className="input-minimal w-full p-2.5 text-[13px]"
@@ -168,13 +152,13 @@ export const AddActivityModal: React.FC<AddActivityModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="px-3.5 py-1.5 text-[13px] text-slate-300 hover:text-white cursor-pointer"
+              className="px-3.5 py-2.5 md:py-1.5 text-[13px] text-slate-300 hover:text-white cursor-pointer"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="px-4 py-2 glass-btn-primary font-bold rounded-xl text-[13px] cursor-pointer"
+              className="px-4 py-2.5 md:py-2 glass-btn-primary font-bold rounded-xl text-[13px] cursor-pointer"
             >
               Add Activity
             </button>

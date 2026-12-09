@@ -423,7 +423,7 @@ export const CoachRadarChart: React.FC<CoachRadarChartProps> = React.memo(({
         <button
           type="button"
           onClick={() => setShowStudent(!showStudent)}
-          className={`flex items-center gap-2 cursor-pointer px-2.5 py-1 rounded-lg transition-all ${
+          className={`flex items-center gap-2 cursor-pointer px-2.5 py-2.5 md:py-1 rounded-lg transition-all ${
             showStudent ? 'text-indigo-300 bg-indigo-500/15 border border-indigo-500/30' : 'text-slate-500 opacity-60'
           }`}
         >
@@ -434,7 +434,7 @@ export const CoachRadarChart: React.FC<CoachRadarChartProps> = React.memo(({
         <button
           type="button"
           onClick={() => setShowBenchmark(!showBenchmark)}
-          className={`flex items-center gap-2 cursor-pointer px-2.5 py-1 rounded-lg transition-all ${
+          className={`flex items-center gap-2 cursor-pointer px-2.5 py-2.5 md:py-1 rounded-lg transition-all ${
             showBenchmark ? 'text-purple-300 bg-purple-500/15 border border-purple-500/30' : 'text-slate-500 opacity-60'
           }`}
         >

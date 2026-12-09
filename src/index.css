@@ -783,3 +783,67 @@ html.caliber .profile-fields select:not([aria-label="GPA scale"]) {
   font-size: 16px;
   border-color: var(--c-line-strong);
 }
+
+/* Phone ergonomics: iOS zooms the page when a focused field is under 16px,
+   and small fields are hard to tap. Applies to touch devices only. */
+@media (pointer: coarse) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  select {
+    min-height: 44px;
+  }
+}
+
+/* Keep fixed UI clear of the notch and home indicator. */
+body {
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+
+/* Phones: scale every rem-based size (spacing, padding, gaps, icons, text)
+   down ~10% so more fits per row without touching any asset. Form fields keep
+   16px above so iOS doesn't zoom. */
+@media (max-width: 767px) {
+  html {
+    font-size: 14.4px;
+  }
+}
+
+/* Motion: each screen's sections rise in one after another with a soft
+   ease-out, and presses give a small tactile squeeze. Skipped entirely when
+   the device asks for reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes rise-in {
+    from { opacity: 0; transform: translateY(20px) scale(0.985); }
+    to   { opacity: 1; transform: none; }
+  }
+  .page-enter [class*="max-w-[1320px]"] > * {
+    animation: rise-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+  .page-enter [class*="max-w-[1320px]"] > *:nth-child(2) { animation-delay: 70ms; }
+  .page-enter [class*="max-w-[1320px]"] > *:nth-child(3) { animation-delay: 140ms; }
+  .page-enter [class*="max-w-[1320px]"] > *:nth-child(4) { animation-delay: 210ms; }
+  .page-enter [class*="max-w-[1320px]"] > *:nth-child(5) { animation-delay: 280ms; }
+  .page-enter [class*="max-w-[1320px]"] > *:nth-child(n+6) { animation-delay: 340ms; }
+
+  button:not(:disabled):active,
+  [role="button"]:active {
+    transform: scale(0.97);
+  }
+  main { scroll-behavior: smooth; }
+}
+
+/* Touch: tappable cards give under the finger and spring back. */
+@media (hover: none) and (prefers-reduced-motion: no-preference) {
+  .group.cursor-pointer {
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .group.cursor-pointer:active {
+    transform: scale(0.98);
+    transition-duration: 0.12s;
+  }
+}

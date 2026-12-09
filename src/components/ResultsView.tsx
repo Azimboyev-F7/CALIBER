@@ -386,7 +386,7 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
         <div className="flex items-center bg-white/[0.04] p-0.5 rounded-xl border border-white/10 shrink-0">
           <button
             onClick={() => setBenchmarkTarget('t20')}
-            className={`px-2.5 py-1 rounded-lg text-[12.5px] font-bold transition-all cursor-pointer ${
+            className={`px-3 py-2.5 md:px-2.5 md:py-1 rounded-lg text-[12.5px] font-bold transition-all cursor-pointer ${
               benchmarkTarget === 't20' ? 'bg-[var(--c-surface-2)] text-white' : 'text-slate-400 hover:text-white'
             }`}
           >
@@ -394,7 +394,7 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
           </button>
           <button
             onClick={() => setBenchmarkTarget('t50')}
-            className={`px-2.5 py-1 rounded-lg text-[12.5px] font-bold transition-all cursor-pointer ${
+            className={`px-3 py-2.5 md:px-2.5 md:py-1 rounded-lg text-[12.5px] font-bold transition-all cursor-pointer ${
               benchmarkTarget === 't50' ? 'bg-[var(--c-surface-2)] text-white' : 'text-slate-400 hover:text-white'
             }`}
           >
@@ -402,7 +402,7 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
           </button>
           <button
             onClick={() => setBenchmarkTarget('liberalArts')}
-            className={`px-2.5 py-1 rounded-lg text-[12.5px] font-bold transition-all cursor-pointer ${
+            className={`px-3 py-2.5 md:px-2.5 md:py-1 rounded-lg text-[12.5px] font-bold transition-all cursor-pointer ${
               benchmarkTarget === 'liberalArts' ? 'bg-[var(--c-surface-2)] text-white' : 'text-slate-400 hover:text-white'
             }`}
           >
@@ -1094,7 +1094,7 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
               </h3>
               <button
                 onClick={() => onNavigate('coach')}
-                className="text-[12px] font-bold text-rose-300 hover:text-white bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 px-2 py-0.5 rounded-full transition-all flex items-center gap-0.5 cursor-pointer"
+                className="text-[12px] font-bold text-rose-300 hover:text-white bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 px-2.5 py-2 md:px-2 md:py-0.5 rounded-full transition-all flex items-center gap-0.5 cursor-pointer"
               >
                 <span>Coach</span>
                 <span className="material-symbols-outlined text-[12.5px]">arrow_forward</span>
@@ -1137,7 +1137,7 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
               </h3>
               <button
                 onClick={() => setIsAddingStep(!isAddingStep)}
-                className="text-[12.5px] text-indigo-400 hover:text-indigo-300 flex items-center gap-0.5 font-semibold cursor-pointer"
+                className="text-[12.5px] text-indigo-400 hover:text-indigo-300 flex items-center gap-0.5 font-semibold cursor-pointer py-2.5 md:py-0"
               >
                 <span className="material-symbols-outlined text-[13px]">add</span>
                 Add Step
@@ -1215,7 +1215,7 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
             </span>
             <button
               onClick={() => onNavigate('coach')}
-              className="text-[12.5px] font-semibold text-indigo-400 hover:text-indigo-300 flex items-center gap-1 cursor-pointer"
+              className="text-[12.5px] font-semibold text-indigo-400 hover:text-indigo-300 flex items-center gap-1 cursor-pointer py-2.5 md:py-0"
             >
               <span>Strategize with Coach</span>
               <span className="material-symbols-outlined text-[13px]">arrow_forward</span>

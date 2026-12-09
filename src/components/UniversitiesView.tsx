@@ -310,7 +310,7 @@ export const UniversitiesView: React.FC<UniversitiesViewProps> = ({
                       </span>
                       <button
                         onClick={() => handleOpenAddModal('reach')}
-                        className="px-2.5 py-1 rounded-lg text-[12.5px] font-bold bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30 transition-all flex items-center gap-1 cursor-pointer"
+                        className="px-3 py-2 md:px-2.5 md:py-1 rounded-lg text-[12.5px] font-bold bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30 transition-all flex items-center gap-1 cursor-pointer"
                       >
                         <span className="material-symbols-outlined text-[14px]">add</span>
                         <span>Add Reach</span>
@@ -371,7 +371,7 @@ export const UniversitiesView: React.FC<UniversitiesViewProps> = ({
                       </span>
                       <button
                         onClick={() => handleOpenAddModal('target')}
-                        className="px-2.5 py-1 rounded-lg text-[12.5px] font-bold bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-300 border border-indigo-500/30 transition-all flex items-center gap-1 cursor-pointer"
+                        className="px-3 py-2 md:px-2.5 md:py-1 rounded-lg text-[12.5px] font-bold bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-300 border border-indigo-500/30 transition-all flex items-center gap-1 cursor-pointer"
                       >
                         <span className="material-symbols-outlined text-[14px]">add</span>
                         <span>Add Target</span>
@@ -432,7 +432,7 @@ export const UniversitiesView: React.FC<UniversitiesViewProps> = ({
                       </span>
                       <button
                         onClick={() => handleOpenAddModal('safety')}
-                        className="px-2.5 py-1 rounded-lg text-[12.5px] font-bold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 transition-all flex items-center gap-1 cursor-pointer"
+                        className="px-3 py-2 md:px-2.5 md:py-1 rounded-lg text-[12.5px] font-bold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 transition-all flex items-center gap-1 cursor-pointer"
                       >
                         <span className="material-symbols-outlined text-[14px]">add</span>
                         <span>Add Safety</span>

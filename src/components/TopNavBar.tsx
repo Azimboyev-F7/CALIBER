@@ -36,7 +36,7 @@ export const TopNavBar: React.FC<TopNavBarProps> = ({
       <div className="flex justify-between items-center w-full px-5 md:px-10 max-w-[1320px] mx-auto h-16">
         <button
           type="button"
-          className="wordmark text-[14px] cursor-pointer hover:opacity-80 transition-opacity"
+          className="wordmark text-[14px] cursor-pointer hover:opacity-80 transition-opacity py-2.5 md:py-0"
           onClick={() => onNavigate('landing')}
         >
           Caliber
@@ -74,7 +74,7 @@ export const TopNavBar: React.FC<TopNavBarProps> = ({
 
               <button
                 onClick={() => onNavigate('dashboard')}
-                className="font-semibold text-[13px] glass-btn-primary px-3.5 py-1.5 rounded-lg cursor-pointer"
+                className="font-semibold text-[13px] glass-btn-primary px-3.5 py-2.5 md:py-1.5 rounded-lg cursor-pointer"
               >
                 Dashboard
               </button>

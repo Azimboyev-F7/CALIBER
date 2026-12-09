@@ -174,19 +174,19 @@ export const LandingView: React.FC<LandingViewProps> = ({
           <div className="flex flex-wrap gap-6">
             <button
               onClick={() => alert(PRIVACY_SUMMARY)}
-              className="text-[13px] text-slate-400 hover:text-white transition-colors cursor-pointer"
+              className="text-[13px] text-slate-400 hover:text-white transition-colors cursor-pointer py-2.5 md:py-0"
             >
               Privacy Policy
             </button>
             <button
               onClick={() => window.open('/terms', '_blank', 'noopener')}
-              className="text-[13px] text-slate-400 hover:text-white transition-colors cursor-pointer"
+              className="text-[13px] text-slate-400 hover:text-white transition-colors cursor-pointer py-2.5 md:py-0"
             >
               Terms of Service
             </button>
             <button
               onClick={() => alert('Contact our admissions advisory team: contact@caliber.ai')}
-              className="text-[13px] text-slate-400 hover:text-white transition-colors cursor-pointer"
+              className="text-[13px] text-slate-400 hover:text-white transition-colors cursor-pointer py-2.5 md:py-0"
             >
               Contact Advisory Team
             </button>

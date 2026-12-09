@@ -350,7 +350,7 @@ export const FloatingCoachWidget: React.FC<FloatingCoachWidgetProps> = ({
   const countdownPercent = Math.max(0, Math.min(100, (timeRemainingMs / PROACTIVE_DISPLAY_DURATION_MS) * 100));
 
   return (
-    <div className="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-3 text-left pointer-events-auto">
+    <div className="fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] right-5 z-40 flex flex-col items-end gap-3 text-left pointer-events-auto">
       {/* Floating Chat Drawer Popover */}
       {isOpen && (
         <div className="glass-modal w-[calc(100vw-2.5rem)] sm:w-[440px] max-h-[min(590px,80vh)] rounded-xl overflow-hidden flex flex-col animate-fade-up">
