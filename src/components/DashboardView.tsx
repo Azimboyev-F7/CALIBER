@@ -13,6 +13,8 @@ import { ScoreStage } from './dashboard/ScoreStage';
 import { ScoreEvaluationBadge } from './ScoreEvaluationBadge';
 import { exportProfileToPDF } from '../utils/exportProfilePDF';
 
+import { EssayNudge } from './EssayPromo';
+
 interface DashboardViewProps {
   userProfile: UserProfile;
   analysis: AdmissionsAnalysis;
@@ -506,6 +508,8 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
       </section>
 
       {/* Highest-leverage move */}
+      <EssayNudge narrativeScore={analysis.narrativeCohesionScore} onStart={() => onNavigate('essays')} />
+
       <section className="rounded-[1.75rem] bg-[#2436b8] text-white p-6 md:p-12 grid gap-8 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:gap-16">
         <div className="flex flex-col items-start gap-5">
           <h2 className="title-card text-[clamp(1.75rem,3.6vw,3.25rem)]">{highestLeverageMove.title}</h2>
