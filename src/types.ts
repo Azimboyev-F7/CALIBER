@@ -1,4 +1,4 @@
-export type ActiveScreen = 'landing' | 'dashboard' | 'builder' | 'activities' | 'results' | 'settings' | 'coach' | 'colleges' | 'admin' | 'auth';
+export type ActiveScreen = 'landing' | 'dashboard' | 'builder' | 'activities' | 'results' | 'settings' | 'coach' | 'colleges' | 'essays' | 'admin' | 'auth';
 
 export interface AuthUser {
   id: string;
