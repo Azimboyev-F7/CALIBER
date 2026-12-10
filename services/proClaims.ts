@@ -49,3 +49,19 @@ export async function activeProUntil(client: SupabaseClient, userId: string, now
   const until = await existingClaim(client, userId);
   return until && new Date(until) > now ? until : null;
 }
+
+export interface ProRecord {
+  active: boolean;
+  until: string;
+  campaign: string;
+}
+
+/** Every account that has claimed Pro, or null when that can't be read (so the admin sees "unknown", not "no"). */
+export async function listProByUser(client: SupabaseClient, now = new Date()): Promise<Map<string, ProRecord> | null> {
+  const { data, error } = await client.from('pro_claims').select('user_id, pro_until, campaign');
+  if (error || !data) return null;
+  return new Map(data.map((row: any) => [
+    row.user_id,
+    { active: new Date(row.pro_until) > now, until: row.pro_until, campaign: row.campaign },
+  ]));
+}

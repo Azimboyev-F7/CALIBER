@@ -21,6 +21,7 @@ const items: Array<{ id: ActiveScreen; label: string; icon: string }> = [
   { id: 'results', label: 'Results', icon: 'insights' },
   { id: 'colleges', label: 'Universities', icon: 'school' },
   { id: 'coach', label: 'Coach', icon: 'psychology' },
+  { id: 'essays', label: 'Essays', icon: 'edit_document' },
   { id: 'settings', label: 'Settings', icon: 'settings' },
 ];
 
@@ -54,7 +55,7 @@ export const AppNav: React.FC<AppNavProps> = ({
           Caliber
         </button>
 
-        <nav aria-label="Main" className="hidden lg:flex self-stretch items-stretch gap-1">
+        <nav aria-label="Main" className="hidden xl:flex self-stretch items-stretch gap-1">
           {items.map((item) => {
             const active = currentScreen === item.id;
             return (
@@ -86,11 +87,11 @@ export const AppNav: React.FC<AppNavProps> = ({
             Upgrade to Pro
           </button>
           {currentUser ? (
-            <button onClick={onSignOut} className={`hidden lg:flex ${iconButton}`} title={`Sign out ${displayName}`} aria-label="Sign out">
+            <button onClick={onSignOut} className={`hidden xl:flex ${iconButton}`} title={`Sign out ${displayName}`} aria-label="Sign out">
               <Icon name="logout" />
             </button>
           ) : (
-            <button onClick={() => onNavigate('auth')} className="hidden lg:block glass-btn-primary px-4 py-1.5 text-[13px] font-semibold cursor-pointer">
+            <button onClick={() => onNavigate('auth')} className="hidden xl:block glass-btn-primary px-4 py-1.5 text-[13px] font-semibold cursor-pointer">
               Sign In
             </button>
           )}
@@ -102,7 +103,7 @@ export const AppNav: React.FC<AppNavProps> = ({
           />
           <button
             onClick={() => setMenuOpen((open) => !open)}
-            className={`lg:hidden ${iconButton}`}
+            className={`xl:hidden ${iconButton}`}
             aria-label="Toggle navigation menu"
             aria-expanded={menuOpen}
           >
@@ -112,7 +113,7 @@ export const AppNav: React.FC<AppNavProps> = ({
       </div>
 
       {menuOpen && (
-        <nav aria-label="Main" className="lg:hidden fixed inset-x-0 top-16 bottom-0 bg-[var(--c-bg)] px-4 py-4 flex flex-col overflow-y-auto">
+        <nav aria-label="Main" className="xl:hidden fixed inset-x-0 top-16 bottom-0 bg-[var(--c-bg)] px-4 py-4 flex flex-col overflow-y-auto">
           {items.map((item) => (
             <button
               key={item.id}

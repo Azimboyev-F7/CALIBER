@@ -10,6 +10,7 @@ export type AdminUserRow = {
   role: string;
   createdAt: string | null;
   lastSignInAt: string | null;
+  pro: { active: boolean; until: string; campaign: string } | null;
 };
 
 const formatDate = (value: string | null) =>
@@ -22,6 +23,8 @@ const formatDate = (value: string | null) =>
 export const AdminUsers: React.FC = () => {
   const [users, setUsers] = useState<AdminUserRow[]>([]);
   const [query, setQuery] = useState('');
+  const [proOnly, setProOnly] = useState(false);
+  const [proAvailable, setProAvailable] = useState(true);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -35,6 +38,7 @@ export const AdminUsers: React.FC = () => {
         const body = await response.json().catch(() => ({}));
         if (!response.ok) throw new Error(body.error || 'Unable to load users.');
         setUsers(body.users || []);
+        setProAvailable(body.proAvailable !== false);
       })
       .catch((reason) => {
         if (!controller.signal.aborted) {
@@ -54,11 +58,13 @@ export const AdminUsers: React.FC = () => {
   const normalizedQuery = query.trim().toLowerCase();
   const filteredUsers = users.filter(
     (user) =>
-      !normalizedQuery ||
-      [user.email, user.username, user.name].some((value) =>
-        value.toLowerCase().includes(normalizedQuery)
-      )
+      (!proOnly || user.pro?.active) &&
+      (!normalizedQuery ||
+        [user.email, user.username, user.name].some((value) =>
+          value.toLowerCase().includes(normalizedQuery)
+        ))
   );
+  const proCount = users.filter((u) => u.pro?.active).length;
 
   const adminCount = users.filter((u) => u.role === 'admin').length;
   const studentCount = users.length - adminCount;
@@ -127,7 +133,20 @@ export const AdminUsers: React.FC = () => {
             <span>Students:</span>
             <span className="font-mono font-bold text-white">{studentCount}</span>
           </div>
-          {query && (
+          <button
+            onClick={() => setProOnly((v) => !v)}
+            disabled={!proAvailable}
+            aria-pressed={proOnly}
+            title="Show only Pro users"
+            className={`flex items-center gap-2 px-3 py-1.5 rounded-xl border cursor-pointer disabled:cursor-default ${
+              proOnly ? 'bg-amber-500/25 border-amber-400/60 text-amber-200' : 'bg-amber-500/10 border-amber-400/20 text-amber-300'
+            }`}
+          >
+            <span className="material-symbols-outlined text-[16px]">workspace_premium</span>
+            <span>Pro:</span>
+            <span className="font-mono font-bold text-white">{proAvailable ? proCount : '?'}</span>
+          </button>
+          {(query || proOnly) && (
             <div className="text-xs text-slate-400 ml-auto">
               Showing <span className="font-bold text-white">{filteredUsers.length}</span> matching search
             </div>
@@ -159,13 +178,14 @@ export const AdminUsers: React.FC = () => {
       {/* Users Table */}
       {!loading && !error && (
         <div className="overflow-x-auto rounded-2xl border border-white/10 bg-[#0e0e18]/80 backdrop-blur-xl shadow-2xl">
-          <table className="w-full min-w-[850px] text-left">
+          <table className="w-full min-w-[980px] text-left">
             <thead className="border-b border-white/10 text-[11px] uppercase tracking-wider text-slate-400 bg-black/20">
               <tr>
                 <th className="px-6 py-4 font-bold">User</th>
                 <th className="px-5 py-4 font-bold">Username</th>
                 <th className="px-5 py-4 font-bold">Intended Major</th>
                 <th className="px-5 py-4 font-bold">Role</th>
+                <th className="px-5 py-4 font-bold">Plan</th>
                 <th className="px-5 py-4 font-bold">Joined</th>
                 <th className="px-5 py-4 font-bold">Last Active</th>
               </tr>
@@ -217,6 +237,23 @@ export const AdminUsers: React.FC = () => {
                         {user.role || 'student'}
                       </span>
                     </td>
+                    <td className="px-5 py-4">
+                      {!proAvailable ? (
+                        <span className="text-slate-500">Unknown</span>
+                      ) : user.pro?.active ? (
+                        <div>
+                          <span className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] uppercase font-bold tracking-wider bg-amber-500/20 text-amber-300 border border-amber-400/30">
+                            <span className="material-symbols-outlined text-[12px]">workspace_premium</span>
+                            Pro
+                          </span>
+                          <div className="text-[11px] text-slate-400 mt-1">
+                            until {formatDate(user.pro.until)} · {user.pro.campaign}
+                          </div>
+                        </div>
+                      ) : (
+                        <span className="text-slate-500">{user.pro ? `Expired ${formatDate(user.pro.until)}` : 'Free'}</span>
+                      )}
+                    </td>
                     <td className="px-5 py-4 text-slate-400 font-mono">
                       {formatDate(user.createdAt)}
                     </td>
@@ -232,12 +269,14 @@ export const AdminUsers: React.FC = () => {
           {filteredUsers.length === 0 && (
             <div className="p-12 text-center text-slate-500 space-y-3">
               <span className="material-symbols-outlined text-4xl text-slate-600">search_off</span>
-              <div className="text-sm font-medium text-slate-400">No users match "{query}"</div>
+              <div className="text-sm font-medium text-slate-400">
+                {query ? `No users match "${query}"` : 'No Pro users yet'}
+              </div>
               <button
-                onClick={() => setQuery('')}
+                onClick={() => { setQuery(''); setProOnly(false); }}
                 className="text-xs text-indigo-400 hover:underline cursor-pointer"
               >
-                Clear search query
+                Show all users
               </button>
             </div>
           )}

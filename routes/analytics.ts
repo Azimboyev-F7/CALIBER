@@ -2,6 +2,7 @@ import { Router } from 'express';
 import rateLimit from 'express-rate-limit';
 import { getServiceClient, invalidateSchoolCache } from '../services/supabaseServer';
 import { MILESTONE_EVENTS, recordUsage, recordDeviceVisit, isValidDeviceId, type UsageEvent } from '../services/analytics';
+import { listProByUser } from '../services/proClaims';
 import { hasAcceptanceEvidence, hasInternationalAcceptanceEvidence, manualUniversityDraft, normalizeUniversityRequest, researchUniversity, findLocalUniversityDraft } from '../services/universityResearch';
 
 export const analyticsRouter = Router();
@@ -102,6 +103,7 @@ analyticsRouter.get('/admin/users', limiter, async (_req, res) => {
 
     const { data, error } = await client.auth.admin.listUsers({ page: 1, perPage: 1000 });
     if (error) throw error;
+    const pro = await listProByUser(client);
     const users = data.users.map((user) => ({
       id: user.id,
       email: user.email || '',
@@ -111,8 +113,9 @@ analyticsRouter.get('/admin/users', limiter, async (_req, res) => {
       role: String(user.user_metadata?.role || ''),
       createdAt: user.created_at || null,
       lastSignInAt: user.last_sign_in_at || null,
+      pro: pro?.get(user.id) ?? null,
     }));
-    return res.json({ users });
+    return res.json({ users, proAvailable: pro !== null });
   } catch {
     return res.status(503).json({ error: 'User data unavailable' });
   }

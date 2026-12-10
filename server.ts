@@ -13,6 +13,7 @@ import { collegesRouter } from './routes/colleges';
 import { analyticsRouter } from './routes/analytics';
 import { authRouter } from './routes/auth';
 import { proRouter } from './routes/pro';
+import { essaysRouter } from './routes/essays';
 import { trackSuccessfulAction } from './services/analytics';
 
 /**
@@ -49,6 +50,7 @@ export function createApp() {
   app.use('/api', trackSuccessfulAction);
   app.use('/api', analyticsRouter);
   app.use('/api', proRouter);
+  app.use('/api', essaysRouter);
 
   // Mount API route modules
   app.use('/api', chatRouter);

@@ -18,6 +18,7 @@ import { AddAwardModal } from './components/AddAwardModal';
 import { ContextNotesModal } from './components/ContextNotesModal';
 import { ReviewDraftsModal } from './components/ReviewDraftsModal';
 import { UpgradeModal } from './components/UpgradeModal';
+import { EssaysView } from './components/EssaysView';
 import { SaveStatusIndicator } from './components/SaveStatusIndicator';
 import { ProfileGateOverlay } from './components/ProfileGateOverlay';
 import { CoachChatProvider } from './context/CoachChatContext';
@@ -648,6 +649,8 @@ function StudentApp() {
                     onNavigate={handleNavigate}
                   />
                 )}
+
+                {activeScreen === 'essays' && <EssaysView onOpenUpgrade={() => setIsUpgradeOpen(true)} />}
 
                 {activeScreen === 'settings' && (
                   <SettingsView
