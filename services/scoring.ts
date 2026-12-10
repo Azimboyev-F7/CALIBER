@@ -359,6 +359,8 @@ To stand out for **${major}**, your personal statement must showcase **how you t
 3. **The Interdisciplinary Bridge:**
    * Connecting **${major}** with an unexpected personal interest to show multidimensional perspective.
 
+For a guided start, open **Essays** in the menu: Step 1 is *How to start the Personal Statement* (video lessons are part of Caliber Pro).
+
 [Suggested Follow-ups: "Give me an outline for Angle 1" | "Review my opening hook idea" | "What Common App clichés should I avoid?"]`;
   }
 

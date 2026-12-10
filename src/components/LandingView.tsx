@@ -8,6 +8,8 @@ import { UniversityMarquee } from './landing/UniversityMarquee';
 import { JourneyStack } from './landing/JourneyStack';
 import { PhotoCredits } from './landing/PhotoCredits';
 
+import { EssayShowcase } from './EssayPromo';
+
 interface LandingViewProps {
   onNavigate: (screen: ActiveScreen) => void;
   onOpenUpgrade: () => void;
@@ -62,6 +64,7 @@ export const LandingView: React.FC<LandingViewProps> = ({
         <UniversityMarquee />
         <CollegeDiscoveryExplorer onNavigate={onNavigate} />
         <JourneyStack onNavigate={onNavigate} />
+        <EssayShowcase onOpen={() => onNavigate('essays')} />
 
         {/* Comparison */}
         <section id="features" className="py-24 md:py-36 border-t border-[var(--c-line)] scroll-mt-16">

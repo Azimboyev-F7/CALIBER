@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { getApiHeaders } from '../utils/apiClient';
-import { getSupabaseClient } from '../lib/supabaseClient';
+import * as tus from 'tus-js-client';
+import { resumableOptions } from '../utils/resumableUpload';
 import { EssayVideo, fetchEssayVideos } from '../utils/essayVideos';
 import { ESSAY_CATEGORIES, EssayCategory } from '../utils/essayCategories';
 
@@ -11,18 +12,39 @@ const api = async (url: string, init: RequestInit) => {
   return body as any;
 };
 
-/** Sends the file straight to storage, then records it with its title. */
-const uploadVideo = async (file: File, title: string, description: string, category: EssayCategory) => {
-  const client = getSupabaseClient();
-  if (!client) throw new Error('Storage is not configured.');
+interface PendingUpload {
+  file: File;
+  path: string;
+  upload: tus.Upload;
+  /** The file is in storage; only saving its title is left. */
+  sent: boolean;
+}
+
+/** Asks the server where to put the file, and prepares a chunked upload straight to storage. */
+const prepareUpload = async (file: File): Promise<PendingUpload> => {
+  const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
+  if (!supabaseUrl) throw new Error('Storage is not configured.');
   const { path, token } = await api('/api/admin/essay-videos/upload-url', {
     method: 'POST',
     body: JSON.stringify({ contentType: file.type }),
   });
-  const { error } = await client.storage.from('essay-videos').uploadToSignedUrl(path, token, file, { contentType: file.type });
-  if (error) throw new Error(`Upload failed: ${error.message}`);
-  await api('/api/admin/essay-videos', { method: 'POST', body: JSON.stringify({ title, description, category, path }) });
+  const upload = new tus.Upload(file, resumableOptions({ supabaseUrl, bucket: 'essay-videos', path, token, contentType: file.type }));
+  return { file, path, upload, sent: false };
 };
+
+/** Starts, or carries on from where it stopped, calling back with percent sent. */
+const send = (pending: PendingUpload, onProgress: (percent: number) => void) =>
+  new Promise<void>((resolve, reject) => {
+    pending.upload.options.onProgress = (sent, total) => onProgress(Math.floor((sent / total) * 100));
+    pending.upload.options.onSuccess = () => resolve();
+    pending.upload.options.onError = (error) => {
+      const status = (error as tus.DetailedError).originalResponse?.getStatus();
+      reject(new Error(status === 413
+        ? 'This video is larger than your Supabase plan allows.'
+        : 'The upload was interrupted. Press "Resume upload" to carry on.'));
+    };
+    pending.upload.start();
+  });
 
 const field = 'w-full rounded-xl border border-white/10 bg-[#12121e]/90 px-3 py-2.5 text-sm text-white placeholder:text-slate-500 outline-none focus:border-indigo-400/60';
 
@@ -33,6 +55,9 @@ export const AdminEssays: React.FC = () => {
   const [file, setFile] = useState<File | null>(null);
   const [category, setCategory] = useState<EssayCategory>('start');
   const [busy, setBusy] = useState(false);
+  const [progress, setProgress] = useState<number | null>(null);
+  // Kept after a failure so the next press resumes instead of starting over.
+  const pending = useRef<PendingUpload | null>(null);
   const [error, setError] = useState<string | null>(null);
   const fileInput = useRef<HTMLInputElement>(null);
 
@@ -50,7 +75,16 @@ export const AdminEssays: React.FC = () => {
     setBusy(true);
     setError(null);
     try {
-      await uploadVideo(file, title, description, category);
+      if (pending.current?.file !== file) pending.current = await prepareUpload(file);
+      const current = pending.current;
+      if (!current.sent) {
+        setProgress((value) => value ?? 0);
+        await send(current, setProgress);
+        current.sent = true;
+      }
+      await api('/api/admin/essay-videos', { method: 'POST', body: JSON.stringify({ title, description, category, path: current.path }) });
+      pending.current = null;
+      setProgress(null);
       setTitle('');
       setDescription('');
       setFile(null);
@@ -93,11 +127,24 @@ export const AdminEssays: React.FC = () => {
           accept="video/mp4,video/webm,video/quicktime"
           required
           aria-label="Video file"
-          onChange={(e) => setFile(e.target.files?.[0] ?? null)}
+          onChange={(e) => {
+            setFile(e.target.files?.[0] ?? null);
+            pending.current = null;
+            setProgress(null);
+            setError(null);
+          }}
           className="block w-full text-sm text-slate-300 file:mr-3 file:rounded-lg file:border-0 file:bg-indigo-500/20 file:px-3 file:py-2 file:text-indigo-200"
         />
+        {progress !== null && (
+          <div className="flex items-center gap-3">
+            <div role="progressbar" aria-label="Upload progress" aria-valuenow={progress} aria-valuemin={0} aria-valuemax={100} className="flex-1 h-2 rounded-full bg-white/10 overflow-hidden">
+              <div className="h-full bg-indigo-400 transition-[width]" style={{ width: `${progress}%` }} />
+            </div>
+            <span className="text-xs text-slate-300 font-mono w-10 text-right">{progress}%</span>
+          </div>
+        )}
         <button type="submit" disabled={busy} className="px-4 py-2.5 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white text-sm font-semibold cursor-pointer disabled:opacity-60">
-          {busy ? 'Uploading… keep this tab open' : 'Upload video'}
+          {busy ? 'Uploading… keep this tab open' : progress !== null ? 'Resume upload' : 'Upload video'}
         </button>
       </form>
 

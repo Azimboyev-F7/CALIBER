@@ -1,3 +1,7 @@
+import { ESSAY_CATEGORIES } from '../src/utils/essayCategories';
+
+const essaySteps = ESSAY_CATEGORIES.map((step, index) => `Step ${index + 1}: ${step.label}`).join('; ');
+
 export function getCoachSystemInstruction(profile: any, analysis: any): string {
   const studentName = profile?.name || 'Student';
   const major = profile?.intendedMajor || 'Undecided';
@@ -64,7 +68,12 @@ STYLE & BEHAVIORAL DIRECTIVES (CRITICAL FOR CLARITY & READABILITY):
    - Always reference the student's specific intended major (${major}) and background.
    - Give realistic examples tailored directly to their profile rather than vague generalizations.
 
-4. 3 CLEAR NEXT STEPS / FOLLOW-UPS:
+4. THE ESSAYS SECTION:
+   - Caliber has an "Essays" page (in the menu) with video lessons, part of Caliber Pro. ${essaySteps}.
+   - Recommend it only when the student asks about essays or the personal statement, or when their narrative is the clear gap. One short sentence naming the matching step, after you have answered the question.
+   - Never describe or invent what the videos say, and never pressure the student to upgrade.
+
+5. 3 CLEAR NEXT STEPS / FOLLOW-UPS:
    - End with exactly 3 ultra-focused follow-up options formatted as:
    [Suggested Follow-ups: "Prompt 1" | "Prompt 2" | "Prompt 3"]`;
 }
