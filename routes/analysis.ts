@@ -5,6 +5,13 @@ import { validateBody, analyzeProfileSchema } from '../middleware/validation';
 
 export const analysisRouter = Router();
 
+// The model sometimes labels a gap's explanation "description", like the strengths above it.
+const normalizeGaps = (gaps: unknown) =>
+  (Array.isArray(gaps) ? gaps : []).map((gap) => ({
+    title: gap.title,
+    suggestion: gap.suggestion || gap.description || ''
+  }));
+
 const analysisRateLimiter = rateLimit({
   windowMs: 60 * 1000,
   max: 20, // 20 evaluations per minute
@@ -103,7 +110,7 @@ Return ONLY a valid JSON object matching this TypeScript interface without markd
       return res.json({
         source: 'gemini-3.6-flash',
         success: true,
-        analysis: parsed
+        analysis: { ...parsed, gapsToAddress: normalizeGaps(parsed.gapsToAddress) }
       });
     } catch (err: any) {
       console.error('[AI Profile Analyzer] Error analyzing candidate profile:', err?.message, err?.stack);

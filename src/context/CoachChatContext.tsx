@@ -2,6 +2,7 @@ import React, { createContext, useContext, useState, useEffect, useCallback, use
 import { UserProfile, AnalysisResult } from '../types';
 import { getAdmissionsRadarDimensions } from '../utils/scoringEngine';
 import { getApiHeaders } from '../utils/apiClient';
+import { formatRedFlags } from '../utils/redFlags';
 
 export interface ChatMessage {
   id: string;
@@ -91,7 +92,7 @@ ${chartJson}
 ---
 
 ### ⚠️ Priority Red Flags to Address:
-${gapsList.map((gap, i) => `${i + 1}. **${gap.title}** — *${gap.suggestion}*`).join('\n')}
+${formatRedFlags(gapsList)}
 
 ${ana.priorityRecommendation?.title ? `> 🎯 **Key Strategy:** ${ana.priorityRecommendation.title} — *${ana.priorityRecommendation.description}*` : ''}
 
